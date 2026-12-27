@@ -22,7 +22,7 @@ files:
   - GEO413E_CSRS-PPP-Report_ISTA_2026-020.pdf | CSRS-PPP processing report for ISTA, day 020 of 2026 (Natural Resources Canada)
   - GEO415E_AUSPOS-Report_ISTA_2025-358.pdf | AUSPOS processing report for ISTA, day 358 of 2025
   - GEO415E_CSRS-PPP-Report_ISTA_2025-358.pdf | CSRS-PPP processing report for ISTA, day 358 of 2025
-cv_order: 3
+cv_order: 4
 cv_title: Static GNSS at the ISTA reference station
 cv_sub: Navigation Systems and Methods; Geodetic Satellites — individual
 cv:

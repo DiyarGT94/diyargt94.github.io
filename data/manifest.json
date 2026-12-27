@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T14:33:18+00:00",
+ "generated": "2026-12-27T15:36:20+00:00",
  "site": {
   "name": "Diyar Öztürk",
   "handle": "GT94",
@@ -420,8 +420,8 @@
    },
    {
     "name": "gt94-rtk",
-    "text": "RTK positioning with its own NTRIP client.",
-    "facts": "",
+    "text": "Geodazi: static points, RTK and network adjustment in the browser, checked against CSRS-PPP, AUSPOS and PROJ.",
+    "facts": "JavaScript, 27 tests",
     "page": "2026-12-rtk-gnss"
    },
    {
@@ -1219,15 +1219,15 @@
    "automation": null
   },
   {
-   "slug": "2026-12-gis-rtk-tractor",
-   "title": "GIS-based RTK tractor guidance",
-   "subtitle": "Real-time centimetre positioning and GIS field maps, so that a tractor can follow planned lines across a field.",
+   "slug": "2026-12-rtk-gnss",
+   "title": "Geodazi — GNSS and RTK software of my own",
+   "subtitle": "From a receiver’s raw observations to a coordinate, a network and a line in a field. It runs in the browser, and its results are checked against CSRS-PPP, AUSPOS and RTKLIB.",
    "date": "2026-12",
    "end": "",
    "term": "",
    "course": "",
    "programme": "",
-   "category": "Agri-tech",
+   "category": "Geodesy and GNSS",
    "tags": [],
    "team": "Individual",
    "role": "",
@@ -1240,37 +1240,173 @@
    "drawings_note": "",
    "studio": true,
    "status": "In development",
-   "folder": "content/projects/2026-12-gis-rtk-tractor",
-   "files": [],
+   "folder": "content/projects/2026-12-rtk-gnss",
+   "files": [
+    "01-geodazi.jpg",
+    "02-static-point.jpg",
+    "03-convergence.jpg",
+    "04-gnss-network.jpg",
+    "05-live-network.jpg",
+    "06-field-plan.jpg",
+    "07-phone-screens.jpg",
+    "Geodazi_ISTA-2025-358.pdf",
+    "Geodazi_ISTA-2025-358.xlsx",
+    "from-signal-to-coordinate.png"
+   ],
    "hidden": [],
    "thesis": false,
    "order": 1,
-   "summary": "",
-   "facts": [],
-   "links": [
+   "summary": "Twenty-four hours at the ISTA reference station, solved by my own program, land 0.9 mm from CSRS-PPP horizontally and 4.3 mm in height.",
+   "facts": [
     [
-     "The positioning software",
-     "project.html?p=2026-12-rtk-gnss"
+     "Static point, 24 hours",
+     "0.9 mm horizontally and 4.3 mm in height from CSRS-PPP; 3.6 mm and 11.6 mm from AUSPOS"
     ],
     [
-     "Related: COP31 agri-tech proposal",
-     "project.html?p=2026-11-cop31-agri-tech"
+     "Moving receiver",
+     "u-blox F9P on a car roof: 93 % of the epochs fixed, and a median horizontal difference of 1 mm to RTKLIB"
+    ],
+    [
+     "Networks",
+     "GNSS baselines, directions and distances, traverses, levelling, local geoid, datum transformation"
+    ],
+    [
+     "Reports",
+     "Every result as PDF, Excel or HTML, in Turkish and English"
+    ],
+    [
+     "Your files",
+     "Read and computed on your own computer, never uploaded"
+    ],
+    [
+     "Tested",
+     "27 automatic tests at every change, against CSRS-PPP, AUSPOS, PROJ and the test cases of the IERS"
+    ]
+   ],
+   "links": [
+    [
+     "Open the app",
+     "apps/rtk/"
+    ],
+    [
+     "Try the phone screens",
+     "apps/rtk/phone.html"
+    ],
+    [
+     "Where it will be used: the RTK tractor",
+     "project.html?p=2026-12-gis-rtk-tractor"
+    ],
+    [
+     "The same station with CSRS-PPP and AUSPOS",
+     "project.html?p=2026-12-gnss-ista-station"
     ]
    ],
    "note": "",
-   "cv": [],
+   "cv": [
+    "Static points, RTK and networks in the browser; 24 hours at ISTA agree with CSRS-PPP to 1 mm horizontally and 4 mm in height."
+   ],
    "cv_section": "projects",
-   "cv_order": 99,
-   "cv_title": "",
-   "cv_sub": "",
-   "body": "RTK GNSS gives a moving receiver its position to about two centimetres in real time, by correcting it against a reference station. A GIS holds the field itself: its boundary, the planned passes and the zones that need different treatment. This project joins the two, so that a tractor can be guided along planned lines and every pass is recorded on the map.\n\nIt is in development. The positioning software, an RTK engine with its own NTRIP client, has [a page of its own](project.html?p=2026-12-rtk-gnss). Hardware, field maps and test results will be published on this page as the work progresses.",
-   "cover": null,
-   "images": [],
-   "documents": [],
+   "cv_order": 3,
+   "cv_title": "Geodazi — GNSS and RTK software, in development",
+   "cv_sub": "Personal project, written with Claude — diyargt94.github.io/apps/rtk",
+   "body": "A satellite receiver on its own knows its position to a few metres. The carrier wave under the signal could give millimetres, but only after the orbits, the clocks, the air, the tides of the solid Earth and the antenna have been dealt with. Services such as CSRS-PPP and AUSPOS do all of that behind a form: a file goes in, a report comes back. I wanted to see what happens in between, so I am building a program that does it on my own computer and shows every step.\n\n[Open the app](apps/rtk/) and press “Try the example day”. It loads a public recording of the ISTA station on ITU’s Ayazağa campus and solves it within seconds.\n\n## How close does it get?\n\nThe comparisons use the same observation files. Differences are in millimetres.\n\n| Comparison | East | North | Up |\n|---|---|---|---|\n| Geodazi − CSRS-PPP, one receiver, 24 hours | 0.8 | 0.5 | −4.3 |\n| Geodazi − AUSPOS, the same day | 1.0 | 3.4 | −11.6 |\n| CSRS-PPP − AUSPOS: how far the two services are apart | 0.2 | 2.9 | −7.3 |\n| Geodazi − RTKLIB, baseline of 3.3 km, one hour | 1.3 | −0.3 | −3.6 |\n| Geodazi − RTKLIB, receiver on a moving car, root mean square | 7.3 | 9.6 | 14.1 |\n\nThe first two rows are repeated by an automatic test at every change of the code. The program’s own page “Formulas and validation” holds the full list, including what shorter sessions cost: one hour of GPS instead of twenty-four leaves a scatter of 4 cm in the east and 3 cm in height.\n\n![How the solution settles over the day, and the zenith delay of the troposphere beside that of CSRS-PPP](03-convergence.jpg)\n\n## From one point to a network\n\n![The two paths from a signal to a coordinate](from-signal-to-coordinate.png)\n\nThe coordinate of one point is rarely the end. Geodazi carries it on to networks of GNSS baselines, directions and distances, to traverses and levelling, to a local geoid and to the Turkish datum. The observations of my [Geomatics Project III](project.html?p=2026-06-geomatics-project-20) come with it as an example, with the tests of the adjustment and the limits of the Turkish survey regulation.\n\nUnder a roof, where no satellite is visible, it carries coordinates in from two points outside with whatever is at hand, from a total station to a tape.\n\n## For the tractor\n\nIn a field the same mathematics has to run every second. A base stands on a known point and sends its observations through a closed network, encrypted and signed; the machine solves its own position from them. A second solution, started from nothing, has to find the same place before the machine gets permission to steer.\n\n![Rehearsal of the live network on real satellites: two machines follow their lines, two bases check each other](05-live-network.jpg)\n\nSo far the tractor moves in the computer only. Its path is calculated and laid over the real observations of a day, so the true position is known at every second. In 2,400 seconds with healthy data, and again with cycle slips that the receiver does not report, the position that was allowed to steer was never more than 1.3 cm off. With a faulty Doppler, 99 wrong positions appeared, and none of them got permission.\n\nThe limit is known too. With five times the usual noise the checks are not enough: 3 of 2,400 seconds got permission while the position was more than 10 cm off. That has to be solved before a machine is steered with it.\n\n## What is still missing\n\n- The NTRIP client that will fetch corrections from public reference stations\n- The phone app and the helper for the computer, which carry the live network; here they can only be rehearsed\n- Whole-number ambiguities in the solution for a single receiver\n- Tests in a real field, with a real machine\n\nI set the goals and check the results; the code is written together with Claude, Anthropic’s AI model. The search for the whole numbers is adapted from RTKLIB, and the tides of the solid Earth from the software of the IERS. The [repository](https://github.com/DiyarGT94/gt94-rtk) lists every source.",
+   "cover": {
+    "src": "content/projects/2026-12-rtk-gnss/01-geodazi.jpg",
+    "thumb": "data/thumbs/74f334ad08faee-900.jpg",
+    "size": [
+     2002,
+     1195
+    ]
+   },
+   "images": [
+    {
+     "src": "content/projects/2026-12-rtk-gnss/02-static-point.jpg",
+     "thumb": "data/thumbs/0b993899450660-900.jpg",
+     "size": [
+      2000,
+      1250
+     ],
+     "caption": "The coordinate of ISTA from 24 hours, with its standard deviations"
+    },
+    {
+     "src": "content/projects/2026-12-rtk-gnss/03-convergence.jpg",
+     "thumb": "data/thumbs/d6a5426822dd67-900.jpg",
+     "size": [
+      2000,
+      1250
+     ],
+     "caption": "How the solution settles, and the zenith delay beside the one from CSRS-PPP"
+    },
+    {
+     "src": "content/projects/2026-12-rtk-gnss/04-gnss-network.jpg",
+     "thumb": "data/thumbs/e1c40472531734-900.jpg",
+     "size": [
+      2000,
+      1250
+     ],
+     "caption": "The campus network of Geomatics Project III, adjusted from its six baselines; error ellipses at 1 mm scale"
+    },
+    {
+     "src": "content/projects/2026-12-rtk-gnss/05-live-network.jpg",
+     "thumb": "data/thumbs/19802ae81f9941-900.jpg",
+     "size": [
+      2000,
+      1250
+     ],
+     "caption": "Rehearsal of the live network: two machines, two bases, one plan"
+    },
+    {
+     "src": "content/projects/2026-12-rtk-gnss/06-field-plan.jpg",
+     "thumb": "data/thumbs/9c05edea4c61d6-900.jpg",
+     "size": [
+      2000,
+      1250
+     ],
+     "caption": "Field plan with a no-go zone and the turning strips"
+    },
+    {
+     "src": "content/projects/2026-12-rtk-gnss/07-phone-screens.jpg",
+     "thumb": "data/thumbs/8c70dfcc1237d4-900.jpg",
+     "size": [
+      2000,
+      1333
+     ],
+     "caption": "The screens of the phone app, played back in the browser from the recorded day"
+    },
+    {
+     "src": "content/projects/2026-12-rtk-gnss/from-signal-to-coordinate.png",
+     "thumb": "data/thumbs/cd1091e43b4642-900.jpg",
+     "size": [
+      2310,
+      1400
+     ],
+     "caption": "The two paths from a signal to a coordinate; the green parts belong to this project"
+    }
+   ],
+   "documents": [
+    {
+     "src": "content/projects/2026-12-rtk-gnss/Geodazi_ISTA-2025-358.pdf",
+     "name": "Geodazi_ISTA-2025-358.pdf",
+     "title": "Report written by the program for the example day (5 pages)",
+     "ext": "PDF",
+     "bytes": 197513,
+     "kind": "report",
+     "pages": 5,
+     "thumb": "data/thumbs/f9bea1a9b2a751-420.jpg"
+    },
+    {
+     "src": "content/projects/2026-12-rtk-gnss/Geodazi_ISTA-2025-358.xlsx",
+     "name": "Geodazi_ISTA-2025-358.xlsx",
+     "title": "The same result as an Excel workbook",
+     "ext": "XLSX",
+     "bytes": 9789,
+     "kind": "sheet"
+    }
+   ],
    "models": [],
    "videos": [],
    "code": [],
-   "code_note": "",
+   "code_note": "Written together with Claude, Anthropic’s AI model.",
    "repo": "",
    "terrain": null,
    "widget": "",
@@ -1764,6 +1900,64 @@
    }
   },
   {
+   "slug": "2026-12-gis-rtk-tractor",
+   "title": "GIS-based RTK tractor guidance",
+   "subtitle": "Real-time centimetre positioning and GIS field maps, so that a tractor can follow planned lines across a field.",
+   "date": "2026-12",
+   "end": "",
+   "term": "",
+   "course": "",
+   "programme": "",
+   "category": "Agri-tech",
+   "tags": [],
+   "team": "Individual",
+   "role": "",
+   "supervisor": "",
+   "instructor": "",
+   "featured": false,
+   "highlight": 0,
+   "kicker": "",
+   "credit": "",
+   "drawings_note": "",
+   "studio": true,
+   "status": "In development",
+   "folder": "content/projects/2026-12-gis-rtk-tractor",
+   "files": [],
+   "hidden": [],
+   "thesis": false,
+   "order": 2,
+   "summary": "",
+   "facts": [],
+   "links": [
+    [
+     "The positioning software",
+     "project.html?p=2026-12-rtk-gnss"
+    ],
+    [
+     "Related: COP31 agri-tech proposal",
+     "project.html?p=2026-11-cop31-agri-tech"
+    ]
+   ],
+   "note": "",
+   "cv": [],
+   "cv_section": "projects",
+   "cv_order": 99,
+   "cv_title": "",
+   "cv_sub": "",
+   "body": "RTK GNSS gives a moving receiver its position to about two centimetres in real time, by correcting it against a reference station. A GIS holds the field itself: its boundary, the planned passes and the zones that need different treatment. This project joins the two, so that a tractor can be guided along planned lines and every pass is recorded on the map.\n\nIt is in development. The positioning software already runs and has [a page of its own](project.html?p=2026-12-rtk-gnss); there the tractor drives its lines in a rehearsal over real satellite data. Hardware, field maps and test results will be published on this page as the work progresses.",
+   "cover": null,
+   "images": [],
+   "documents": [],
+   "models": [],
+   "videos": [],
+   "code": [],
+   "code_note": "",
+   "repo": "",
+   "terrain": null,
+   "widget": "",
+   "automation": null
+  },
+  {
    "slug": "2026-12-drone-mapping",
    "title": "Drone mapping",
    "subtitle": "Licensed UAV pilot. Drone image blocks are the raw material for most of my photogrammetry.",
@@ -1791,7 +1985,7 @@
    ],
    "hidden": [],
    "thesis": false,
-   "order": 2,
+   "order": 3,
    "summary": "",
    "facts": [],
    "links": [
@@ -1824,300 +2018,6 @@
    "repo": "",
    "terrain": null,
    "widget": "",
-   "automation": null
-  },
-  {
-   "slug": "2026-12-rtk-gnss",
-   "title": "RTK and GNSS software of my own",
-   "subtitle": "An RTK engine, the NTRIP client that feeds it, and a service that processes recorded files, in the manner of AUSPOS and CSRS-PPP.",
-   "date": "2026-12",
-   "end": "",
-   "term": "",
-   "course": "",
-   "programme": "",
-   "category": "Geodesy and GNSS",
-   "tags": [],
-   "team": "Individual",
-   "role": "",
-   "supervisor": "",
-   "instructor": "",
-   "featured": false,
-   "highlight": 0,
-   "kicker": "",
-   "credit": "",
-   "drawings_note": "",
-   "studio": true,
-   "status": "In development",
-   "folder": "content/projects/2026-12-rtk-gnss",
-   "files": [
-    "from-signal-to-coordinate.png"
-   ],
-   "hidden": [],
-   "thesis": false,
-   "order": 2,
-   "summary": "",
-   "facts": [
-    [
-     "NTRIP client",
-     "Fetches the corrections of a reference station over the internet"
-    ],
-    [
-     "RTK engine",
-     "Joins them with the observations of a moving receiver and fixes the ambiguities"
-    ],
-    [
-     "Processing service",
-     "Takes a recorded observation file and returns coordinates with a report, in the manner of AUSPOS and CSRS-PPP"
-    ]
-   ],
-   "links": [
-    [
-     "Where it will be used: the RTK tractor",
-     "project.html?p=2026-12-gis-rtk-tractor"
-    ],
-    [
-     "Related: static GNSS at the ISTA station",
-     "project.html?p=2026-12-gnss-ista-station"
-    ]
-   ],
-   "note": "",
-   "cv": [],
-   "cv_section": "projects",
-   "cv_order": 99,
-   "cv_title": "",
-   "cv_sub": "",
-   "body": "A satellite receiver on its own knows its position to a few metres. The carrier wave under the signal could give millimetres, but the receiver cannot tell how many whole waves lie between it and the satellite. RTK solves this with a second receiver on a known point: the errors that both share cancel, the unknown counts turn out to be whole numbers, and the position holds to a centimetre or two.\n\nThe same mathematics also works afterwards. A recorded file, together with the precise orbits and clocks that become available later, gives better coordinates than a field solution. Services such as AUSPOS and CSRS-PPP do this for everyone; writing one shows what happens between the file and the report.\n\nThe software is being written in these three parts. The first tested version will be published here with its source code, its test data and the differences from known coordinates.",
-   "cover": {
-    "src": "content/projects/2026-12-rtk-gnss/from-signal-to-coordinate.png",
-    "thumb": "data/thumbs/8022a829e82e20-900.jpg",
-    "size": [
-     2310,
-     1221
-    ]
-   },
-   "images": [
-    {
-     "src": "content/projects/2026-12-rtk-gnss/from-signal-to-coordinate.png",
-     "thumb": "data/thumbs/8022a829e82e20-900.jpg",
-     "size": [
-      2310,
-      1221
-     ],
-     "caption": "The two paths from a signal to a coordinate; the green parts belong to this project"
-    }
-   ],
-   "documents": [],
-   "models": [],
-   "videos": [],
-   "code": [],
-   "code_note": "",
-   "repo": "",
-   "terrain": null,
-   "widget": "",
-   "automation": null
-  },
-  {
-   "slug": "2026-12-hamle-chess-coach",
-   "title": "Hamle — an explainable chess-coaching app",
-   "subtitle": "Stockfish runs in the browser, every move gets a reason in plain language, and the king may be Hagia Sophia or a sultan.",
-   "date": "2026-12",
-   "end": "",
-   "term": "",
-   "course": "Personal software project",
-   "programme": "",
-   "category": "Software",
-   "tags": [],
-   "team": "Individual",
-   "role": "",
-   "supervisor": "",
-   "instructor": "",
-   "featured": false,
-   "highlight": 0,
-   "kicker": "",
-   "credit": "",
-   "drawings_note": "",
-   "studio": true,
-   "status": "Working prototype",
-   "folder": "content/projects/2026-12-hamle-chess-coach",
-   "files": [
-    "01-game-review.jpg",
-    "02-home.jpg",
-    "03-opponent-profile.jpg",
-    "04-play-against-a-clone.jpg",
-    "05-mobile.jpg",
-    "06-3d-studio.jpg",
-    "07-opera-game-landmarks.jpg",
-    "08-soldiers.jpg",
-    "09-landmarks.jpg",
-    "Hamle_Technical-Report.pdf",
-    "cover.jpg"
-   ],
-   "hidden": [
-    "fig-01.jpg",
-    "fig-02.jpg"
-   ],
-   "thesis": false,
-   "order": 3,
-   "summary": "Paste a game and Hamle says why each move was good or bad, in Turkish or English. Its other half is on the board — landmarks, soldiers and animals, all modelled in code.",
-   "facts": [
-    [
-     "Engine",
-     "Stockfish 19 as WebAssembly, on the player’s own device"
-    ],
-    [
-     "Speed",
-     "A 40-ply game is reviewed in about 16 seconds"
-    ],
-    [
-     "Judgement",
-     "11 move classes from an expected-points model, each with an explanation"
-    ],
-    [
-     "Pieces",
-     "Five sets modelled in code, no 3D files — landmarks, soldiers, animals, royal, classic"
-    ],
-    [
-     "Runs on",
-     "Web, macOS and Android, without an account"
-    ],
-    [
-     "Tested",
-     "23 automatic tests at every change, with the real engine"
-    ]
-   ],
-   "links": [
-    [
-     "Open the app",
-     "apps/hamle/"
-    ],
-    [
-     "See the pieces",
-     "apps/hamle/pieces.html"
-    ],
-    [
-     "Source code on GitHub",
-     "https://github.com/DiyarGT94/hamle"
-    ]
-   ],
-   "note": "",
-   "cv": [
-    "Cross-platform chess-coaching app (web, Android): Stockfish 19 in WebAssembly, an expected-points move classifier, rule-based explanations in Turkish and English, and five 3D piece sets modelled in code."
-   ],
-   "cv_section": "projects",
-   "cv_order": 7,
-   "cv_title": "",
-   "cv_sub": "Personal project — diyargt94.github.io/apps/hamle",
-   "body": "Hamle helps a player understand their own games. Paste one from chess.com or lichess, and Stockfish evaluates every position inside the browser. The evaluations become winning chances, the drop in winning chances is the price of a move, and a rule-based generator turns that into sentences: why the move was good or bad, what to play instead, and what the opponent would have answered.\n\n## Who stands for whom\n\nIn Turkish the bishop is called *fil*, an elephant. The knight is *at*, a horse; the rook is *kale*, a fortress; the king is *şah*, a ruler. The figure sets take those names at their word.\n\n**Landmarks.** Hagia Sophia is the king and the Eiffel Tower the queen. Galata Tower, Big Ben and the Tower of Pisa hold the back rank, behind eight pyramids of Giza.\n\n**Soldiers.** A sultan and his general, siege towers on wheels, archers, cavalry and a line of spearmen.\n\n![The landmarks set, in white marble](09-landmarks.jpg)\n\n![The soldiers set](08-soldiers.jpg)\n\nThere is an animal set too, where the elephant really is an elephant, and two sets in the Staunton pattern: boxwood against ebony, and gold against obsidian. No 3D file is loaded for any of them. A small modelling kit builds each piece from lathes, cylinders and extruded outlines, and finishes the figures as white marble with gold leaf or as dark bronze. The border of the board is drawn after the tiles of Kütahya.\n\n![The Opera Game, Morphy 1858: the queen, here the Eiffel Tower, is sacrificed on b8 and the coach explains the mate](07-opera-game-landmarks.jpg)\n\n## Beyond the single move\n\nHamle also builds a style profile of the opponent and plays on in that style, so a critical moment can be replayed three ways: as the engine would, as this opponent probably would, and as it really happened. The player’s own mistakes become puzzles.\n\nThe technical report documents the architecture, the evaluation method and the tests. The software and the report were written with the help of AI assistants, as the report declares. None of it is surveying — but it is where I learnt how a complete piece of software is designed, tested and shipped.",
-   "cover": {
-    "src": "content/projects/2026-12-hamle-chess-coach/07-opera-game-landmarks.jpg",
-    "thumb": "data/thumbs/264a8780b87e74-900.jpg",
-    "size": [
-     2016,
-     1260
-    ]
-   },
-   "images": [
-    {
-     "src": "content/projects/2026-12-hamle-chess-coach/01-game-review.jpg",
-     "thumb": "data/thumbs/ab6dfe62664ff9-900.jpg",
-     "size": [
-      1440,
-      900
-     ],
-     "caption": "Review of a blunder: the reason, the better move and the engine’s lines"
-    },
-    {
-     "src": "content/projects/2026-12-hamle-chess-coach/02-home.jpg",
-     "thumb": "data/thumbs/74d24bf371e070-900.jpg",
-     "size": [
-      1440,
-      900
-     ],
-     "caption": "The start page"
-    },
-    {
-     "src": "content/projects/2026-12-hamle-chess-coach/03-opponent-profile.jpg",
-     "thumb": "data/thumbs/92bf2dc06ef3eb-900.jpg",
-     "size": [
-      1440,
-      900
-     ],
-     "caption": "A style profile built from the opponent’s decisions"
-    },
-    {
-     "src": "content/projects/2026-12-hamle-chess-coach/04-play-against-a-clone.jpg",
-     "thumb": "data/thumbs/e9446cf7e4c1c5-900.jpg",
-     "size": [
-      1440,
-      900
-     ],
-     "caption": "Playing on against a clone of the opponent"
-    },
-    {
-     "src": "content/projects/2026-12-hamle-chess-coach/05-mobile.jpg",
-     "thumb": "data/thumbs/4c4c2af79692c5-900.jpg",
-     "size": [
-      1800,
-      743
-     ],
-     "caption": "The same app on a phone"
-    },
-    {
-     "src": "content/projects/2026-12-hamle-chess-coach/06-3d-studio.jpg",
-     "thumb": "data/thumbs/56a463147c9e4b-900.jpg",
-     "size": [
-      1440,
-      900
-     ],
-     "caption": "The 3D studio, where boards, frames and pieces are chosen"
-    },
-    {
-     "src": "content/projects/2026-12-hamle-chess-coach/08-soldiers.jpg",
-     "thumb": "data/thumbs/e7598ce375b1f4-900.jpg",
-     "size": [
-      1800,
-      569
-     ],
-     "caption": "The soldiers set"
-    },
-    {
-     "src": "content/projects/2026-12-hamle-chess-coach/09-landmarks.jpg",
-     "thumb": "data/thumbs/363656c890d361-900.jpg",
-     "size": [
-      1800,
-      569
-     ],
-     "caption": "The landmarks set"
-    },
-    {
-     "src": "content/projects/2026-12-hamle-chess-coach/cover.jpg",
-     "thumb": "data/thumbs/b78d585dc1ad46-900.jpg",
-     "size": [
-      1476,
-      1416
-     ],
-     "caption": "Title page of the technical report"
-    }
-   ],
-   "documents": [
-    {
-     "src": "content/projects/2026-12-hamle-chess-coach/Hamle_Technical-Report.pdf",
-     "name": "Hamle_Technical-Report.pdf",
-     "title": "Technical report",
-     "ext": "PDF",
-     "bytes": 3669216,
-     "kind": "report",
-     "pages": 62,
-     "thumb": "data/thumbs/a14e722a4a0578-420.jpg"
-    }
-   ],
-   "models": [],
-   "videos": [],
-   "code": [],
-   "code_note": "",
-   "repo": "",
-   "terrain": null,
-   "widget": "chess-pieces",
    "automation": null
   },
   {
@@ -2631,15 +2531,15 @@
    "automation": null
   },
   {
-   "slug": "2026-12-cinesphere-short-films",
-   "title": "Cinesphere — a home for short films",
-   "subtitle": "A web platform for short films, growing from my 2025 interface prototype into a full site.",
+   "slug": "2026-12-hamle-chess-coach",
+   "title": "Hamle — an explainable chess-coaching app",
+   "subtitle": "Stockfish runs in the browser, every move gets a reason in plain language, and the king may be Hagia Sophia or a sultan.",
    "date": "2026-12",
    "end": "",
    "term": "",
-   "course": "",
+   "course": "Personal software project",
    "programme": "",
-   "category": "Web",
+   "category": "Software",
    "tags": [],
    "team": "Individual",
    "role": "",
@@ -2651,226 +2551,187 @@
    "credit": "",
    "drawings_note": "",
    "studio": true,
-   "status": "Coming soon",
-   "folder": "content/projects/2026-12-cinesphere-short-films",
-   "files": [],
-   "hidden": [],
+   "status": "Working prototype",
+   "folder": "content/projects/2026-12-hamle-chess-coach",
+   "files": [
+    "01-game-review.jpg",
+    "02-home.jpg",
+    "03-opponent-profile.jpg",
+    "04-play-against-a-clone.jpg",
+    "05-mobile.jpg",
+    "06-3d-studio.jpg",
+    "07-opera-game-landmarks.jpg",
+    "08-soldiers.jpg",
+    "09-landmarks.jpg",
+    "Hamle_Technical-Report.pdf",
+    "cover.jpg"
+   ],
+   "hidden": [
+    "fig-01.jpg",
+    "fig-02.jpg"
+   ],
    "thesis": false,
    "order": 4,
-   "summary": "",
-   "facts": [],
-   "links": [],
+   "summary": "Paste a game and Hamle says why each move was good or bad, in Turkish or English. Its other half is on the board — landmarks, soldiers and animals, all modelled in code.",
+   "facts": [
+    [
+     "Engine",
+     "Stockfish 19 as WebAssembly, on the player’s own device"
+    ],
+    [
+     "Speed",
+     "A 40-ply game is reviewed in about 16 seconds"
+    ],
+    [
+     "Judgement",
+     "11 move classes from an expected-points model, each with an explanation"
+    ],
+    [
+     "Pieces",
+     "Five sets modelled in code, no 3D files — landmarks, soldiers, animals, royal, classic"
+    ],
+    [
+     "Runs on",
+     "Web, macOS and Android, without an account"
+    ],
+    [
+     "Tested",
+     "23 automatic tests at every change, with the real engine"
+    ]
+   ],
+   "links": [
+    [
+     "Open the app",
+     "apps/hamle/"
+    ],
+    [
+     "See the pieces",
+     "apps/hamle/pieces.html"
+    ],
+    [
+     "Source code on GitHub",
+     "https://github.com/DiyarGT94/hamle"
+    ]
+   ],
    "note": "",
-   "cv": [],
+   "cv": [
+    "Judges every move with Stockfish 19 in the browser and explains it in Turkish or English; five 3D piece sets modelled in code."
+   ],
    "cv_section": "projects",
-   "cv_order": 99,
+   "cv_order": 8,
    "cv_title": "",
-   "cv_sub": "",
-   "body": "Cinesphere is a site for watching and presenting short films. The first interface prototype dates from 2025, and the full site is now being built. The link will appear on this page when it opens.",
-   "cover": null,
-   "images": [],
-   "documents": [],
+   "cv_sub": "Personal project — diyargt94.github.io/apps/hamle",
+   "body": "Hamle helps a player understand their own games. Paste one from chess.com or lichess, and Stockfish evaluates every position inside the browser. The evaluations become winning chances, the drop in winning chances is the price of a move, and a rule-based generator turns that into sentences: why the move was good or bad, what to play instead, and what the opponent would have answered.\n\n## Who stands for whom\n\nIn Turkish the bishop is called *fil*, an elephant. The knight is *at*, a horse; the rook is *kale*, a fortress; the king is *şah*, a ruler. The figure sets take those names at their word.\n\n**Landmarks.** Hagia Sophia is the king and the Eiffel Tower the queen. Galata Tower, Big Ben and the Tower of Pisa hold the back rank, behind eight pyramids of Giza.\n\n**Soldiers.** A sultan and his general, siege towers on wheels, archers, cavalry and a line of spearmen.\n\n![The landmarks set, in white marble](09-landmarks.jpg)\n\n![The soldiers set](08-soldiers.jpg)\n\nThere is an animal set too, where the elephant really is an elephant, and two sets in the Staunton pattern: boxwood against ebony, and gold against obsidian. No 3D file is loaded for any of them. A small modelling kit builds each piece from lathes, cylinders and extruded outlines, and finishes the figures as white marble with gold leaf or as dark bronze. The border of the board is drawn after the tiles of Kütahya.\n\n![The Opera Game, Morphy 1858: the queen, here the Eiffel Tower, is sacrificed on b8 and the coach explains the mate](07-opera-game-landmarks.jpg)\n\n## Beyond the single move\n\nHamle also builds a style profile of the opponent and plays on in that style, so a critical moment can be replayed three ways: as the engine would, as this opponent probably would, and as it really happened. The player’s own mistakes become puzzles.\n\nThe technical report documents the architecture, the evaluation method and the tests. The software and the report were written with the help of AI assistants, as the report declares. None of it is surveying — but it is where I learnt how a complete piece of software is designed, tested and shipped.",
+   "cover": {
+    "src": "content/projects/2026-12-hamle-chess-coach/07-opera-game-landmarks.jpg",
+    "thumb": "data/thumbs/264a8780b87e74-900.jpg",
+    "size": [
+     2016,
+     1260
+    ]
+   },
+   "images": [
+    {
+     "src": "content/projects/2026-12-hamle-chess-coach/01-game-review.jpg",
+     "thumb": "data/thumbs/ab6dfe62664ff9-900.jpg",
+     "size": [
+      1440,
+      900
+     ],
+     "caption": "Review of a blunder: the reason, the better move and the engine’s lines"
+    },
+    {
+     "src": "content/projects/2026-12-hamle-chess-coach/02-home.jpg",
+     "thumb": "data/thumbs/74d24bf371e070-900.jpg",
+     "size": [
+      1440,
+      900
+     ],
+     "caption": "The start page"
+    },
+    {
+     "src": "content/projects/2026-12-hamle-chess-coach/03-opponent-profile.jpg",
+     "thumb": "data/thumbs/92bf2dc06ef3eb-900.jpg",
+     "size": [
+      1440,
+      900
+     ],
+     "caption": "A style profile built from the opponent’s decisions"
+    },
+    {
+     "src": "content/projects/2026-12-hamle-chess-coach/04-play-against-a-clone.jpg",
+     "thumb": "data/thumbs/e9446cf7e4c1c5-900.jpg",
+     "size": [
+      1440,
+      900
+     ],
+     "caption": "Playing on against a clone of the opponent"
+    },
+    {
+     "src": "content/projects/2026-12-hamle-chess-coach/05-mobile.jpg",
+     "thumb": "data/thumbs/4c4c2af79692c5-900.jpg",
+     "size": [
+      1800,
+      743
+     ],
+     "caption": "The same app on a phone"
+    },
+    {
+     "src": "content/projects/2026-12-hamle-chess-coach/06-3d-studio.jpg",
+     "thumb": "data/thumbs/56a463147c9e4b-900.jpg",
+     "size": [
+      1440,
+      900
+     ],
+     "caption": "The 3D studio, where boards, frames and pieces are chosen"
+    },
+    {
+     "src": "content/projects/2026-12-hamle-chess-coach/08-soldiers.jpg",
+     "thumb": "data/thumbs/e7598ce375b1f4-900.jpg",
+     "size": [
+      1800,
+      569
+     ],
+     "caption": "The soldiers set"
+    },
+    {
+     "src": "content/projects/2026-12-hamle-chess-coach/09-landmarks.jpg",
+     "thumb": "data/thumbs/363656c890d361-900.jpg",
+     "size": [
+      1800,
+      569
+     ],
+     "caption": "The landmarks set"
+    },
+    {
+     "src": "content/projects/2026-12-hamle-chess-coach/cover.jpg",
+     "thumb": "data/thumbs/b78d585dc1ad46-900.jpg",
+     "size": [
+      1476,
+      1416
+     ],
+     "caption": "Title page of the technical report"
+    }
+   ],
+   "documents": [
+    {
+     "src": "content/projects/2026-12-hamle-chess-coach/Hamle_Technical-Report.pdf",
+     "name": "Hamle_Technical-Report.pdf",
+     "title": "Technical report",
+     "ext": "PDF",
+     "bytes": 3669216,
+     "kind": "report",
+     "pages": 62,
+     "thumb": "data/thumbs/a14e722a4a0578-420.jpg"
+    }
+   ],
    "models": [],
    "videos": [],
    "code": [],
    "code_note": "",
    "repo": "",
    "terrain": null,
-   "widget": "",
-   "automation": null
-  },
-  {
-   "slug": "2026-12-tozduman-kart",
-   "title": "TozDuman — a kart festival in the browser",
-   "subtitle": "Fifteen racers, six tracks and a road without an end. Every tree, engine sound and rooster is made by code.",
-   "date": "2026-12",
-   "end": "",
-   "term": "",
-   "course": "Personal game project",
-   "programme": "",
-   "category": "Software",
-   "tags": [],
-   "team": "Individual",
-   "role": "",
-   "supervisor": "",
-   "instructor": "",
-   "featured": false,
-   "highlight": 0,
-   "kicker": "",
-   "credit": "Directed, designed and tested by me; programmed together with Claude, Anthropic’s AI model.",
-   "drawings_note": "",
-   "studio": true,
-   "status": "Playable",
-   "folder": "content/projects/2026-12-tozduman-kart",
-   "files": [
-    "01-title.jpg",
-    "02-red-canyon.jpg",
-    "03-glacier-peak.jpg",
-    "04-volcano-island.jpg",
-    "05-autumn-forest.jpg",
-    "06-harbor-town.jpg",
-    "07-endless-road.jpg",
-    "08-split-screen.jpg",
-    "09-racers.jpg",
-    "10-garage.jpg",
-    "11-story-mode.jpg",
-    "tozduman-gameplay.jpg",
-    "tozduman-gameplay.mp4"
-   ],
-   "hidden": [],
-   "thesis": false,
-   "order": 4,
-   "summary": "A 3D kart racing game that loads in one megabyte. There is not a single image or sound file in it — models, landscapes, music and effects are all generated while you play.",
-   "facts": [
-    [
-     "Racers",
-     "15 characters with a power of their own; five are bosses to beat first"
-    ],
-    [
-     "Tracks",
-     "Meadow Valley, Autumn Forest, Glacier Peak, Harbor Town, Red Canyon, Volcano Island"
-    ],
-    [
-     "Modes",
-     "Story in 6 chapters, quick race, cup, time trial against your ghost, split screen"
-    ],
-    [
-     "Endless road",
-     "11 regions that flow into each other, with day and night"
-    ],
-    [
-     "Built with",
-     "JavaScript and three.js, about 9,800 lines; keyboard, gamepad and touch"
-    ]
-   ],
-   "links": [
-    [
-     "Play in the browser",
-     "apps/tozduman/?lang=en"
-    ]
-   ],
-   "note": "",
-   "cv": [],
-   "cv_section": "projects",
-   "cv_order": 99,
-   "cv_title": "",
-   "cv_sub": "",
-   "body": "*Toz duman* is what a dirt road looks like after the karts have gone by: dust and smoke. The game started as a question — how much of a racing game can be generated instead of drawn? — and ended with a festival.\n\n![Red Canyon, first lap](02-red-canyon.jpg) ![Glacier Peak: a drift charging its boost on the ice](03-glacier-peak.jpg)\n\n## Landscape from noise\n\nThe part closest to my own field is the ground. Each track starts from a centre line; the terrain around it is built from noise functions, flattened where the road passes and planted by rules, so that windmills stand in the meadow and cacti in the canyon. The endless road does this continuously: eleven regions follow one another, from the meadow over a mountain pass to the glacier, the harbour, the steppe and the volcano, and the next kilometre is generated while the last one is being forgotten.\n\n## The race\n\nDrifting charges a boost in three steps, eight items change the order, and every racer has a power of their own — the capybara brings a hot spring, the raccoon steals. Upgrades are visible: a stronger engine grows out of the kart, and its exhausts multiply. The music of each region and the engine sound are synthesised in the browser.\n\n![Volcano Island](04-volcano-island.jpg) ![Two players on one screen](08-split-screen.jpg)\n\nThe version here runs on a computer or a phone, alone or on a split screen. Racing against others on the same Wi-Fi needs the small server of the desktop package.",
-   "cover": {
-    "src": "content/projects/2026-12-tozduman-kart/01-title.jpg",
-    "thumb": "data/thumbs/873d3d52f9671c-900.jpg",
-    "size": [
-     1600,
-     900
-    ]
-   },
-   "images": [
-    {
-     "src": "content/projects/2026-12-tozduman-kart/02-red-canyon.jpg",
-     "thumb": "data/thumbs/995bbaccc6e8dc-900.jpg",
-     "size": [
-      1280,
-      720
-     ],
-     "caption": "Red Canyon, first lap"
-    },
-    {
-     "src": "content/projects/2026-12-tozduman-kart/03-glacier-peak.jpg",
-     "thumb": "data/thumbs/60dfec286f8a57-900.jpg",
-     "size": [
-      1280,
-      720
-     ],
-     "caption": "Glacier Peak: a drift charging its boost on the ice"
-    },
-    {
-     "src": "content/projects/2026-12-tozduman-kart/04-volcano-island.jpg",
-     "thumb": "data/thumbs/26e521ec6603b5-900.jpg",
-     "size": [
-      1280,
-      720
-     ],
-     "caption": "Volcano Island"
-    },
-    {
-     "src": "content/projects/2026-12-tozduman-kart/05-autumn-forest.jpg",
-     "thumb": "data/thumbs/708a76568d5789-900.jpg",
-     "size": [
-      1280,
-      720
-     ],
-     "caption": "Autumn Forest"
-    },
-    {
-     "src": "content/projects/2026-12-tozduman-kart/06-harbor-town.jpg",
-     "thumb": "data/thumbs/c2bdd5c38b690c-900.jpg",
-     "size": [
-      1280,
-      720
-     ],
-     "caption": "Harbor Town, three karts into the same corner"
-    },
-    {
-     "src": "content/projects/2026-12-tozduman-kart/07-endless-road.jpg",
-     "thumb": "data/thumbs/32ba2ac9602281-900.jpg",
-     "size": [
-      1280,
-      720
-     ],
-     "caption": "The endless road, in the mountain pass before the glacier"
-    },
-    {
-     "src": "content/projects/2026-12-tozduman-kart/08-split-screen.jpg",
-     "thumb": "data/thumbs/5544a5f0836b33-900.jpg",
-     "size": [
-      1280,
-      720
-     ],
-     "caption": "Two players on one screen"
-    },
-    {
-     "src": "content/projects/2026-12-tozduman-kart/09-racers.jpg",
-     "thumb": "data/thumbs/1226d51cbae01c-900.jpg",
-     "size": [
-      1280,
-      720
-     ],
-     "caption": "Choosing a racer"
-    },
-    {
-     "src": "content/projects/2026-12-tozduman-kart/10-garage.jpg",
-     "thumb": "data/thumbs/49c66dcb47fd72-900.jpg",
-     "size": [
-      1280,
-      720
-     ],
-     "caption": "The garage: bodies, paint and upgrades that change the kart you see"
-    },
-    {
-     "src": "content/projects/2026-12-tozduman-kart/11-story-mode.jpg",
-     "thumb": "data/thumbs/be937a65a7c8ba-900.jpg",
-     "size": [
-      1280,
-      720
-     ],
-     "caption": "The six chapters of the story"
-    }
-   ],
-   "documents": [],
-   "models": [],
-   "videos": [
-    {
-     "src": "content/projects/2026-12-tozduman-kart/tozduman-gameplay.mp4",
-     "title": "Seventeen seconds on five tracks",
-     "bytes": 10119596,
-     "poster": "content/projects/2026-12-tozduman-kart/tozduman-gameplay.jpg"
-    }
-   ],
-   "code": [],
-   "code_note": "",
-   "repo": "",
-   "terrain": null,
-   "widget": "",
+   "widget": "chess-pieces",
    "automation": null
   },
   {
@@ -3234,15 +3095,15 @@
    "automation": null
   },
   {
-   "slug": "2026-12-mtb-boutique",
-   "title": "Elite mountain-bike boutique",
-   "subtitle": "A boutique for high-end mountain bikes.",
+   "slug": "2026-12-cinesphere-short-films",
+   "title": "Cinesphere — a home for short films",
+   "subtitle": "A web platform for short films, growing from my 2025 interface prototype into a full site.",
    "date": "2026-12",
    "end": "",
    "term": "",
    "course": "",
    "programme": "",
-   "category": "Venture",
+   "category": "Web",
    "tags": [],
    "team": "Individual",
    "role": "",
@@ -3254,8 +3115,8 @@
    "credit": "",
    "drawings_note": "",
    "studio": true,
-   "status": "In development",
-   "folder": "content/projects/2026-12-mtb-boutique",
+   "status": "Coming soon",
+   "folder": "content/projects/2026-12-cinesphere-short-films",
    "files": [],
    "hidden": [],
    "thesis": false,
@@ -3269,7 +3130,7 @@
    "cv_order": 99,
    "cv_title": "",
    "cv_sub": "",
-   "body": "A boutique business for high-end mountain bikes, now in development. Details will be added as the project takes shape.",
+   "body": "Cinesphere is a site for watching and presenting short films. The first interface prototype dates from 2025, and the full site is now being built. The link will appear on this page when it opens.",
    "cover": null,
    "images": [],
    "documents": [],
@@ -3347,7 +3208,7 @@
     "Processed daily RINEX and IGS SP3 data for the ISTA reference station: code-pseudorange least-squares solutions compared with CSRS-PPP and AUSPOS (services agree within 4.35 mm in 3D)."
    ],
    "cv_section": "projects",
-   "cv_order": 3,
+   "cv_order": 4,
    "cv_title": "Static GNSS at the ISTA reference station",
    "cv_sub": "Navigation Systems and Methods; Geodetic Satellites — individual",
    "body": "Both reports work with the same permanent station, ISTA in Istanbul, and with raw data downloaded from NASA CDDIS: daily RINEX observations at 30 s, IGS final precise orbits (SP3), broadcast navigation messages and meteorological files.\n\n**Navigation Systems and Methods (English).** For 20 January 2026 (day 020, GPS week 2402), four GPS epochs were solved separately from C1C and C2W code pseudoranges and then in joint four-epoch adjustments. The same day was processed with the Canadian CSRS-PPP service and with Geoscience Australia's AUSPOS. The two precise services agree to 4.35 mm in 3D, while the simplified code-only solutions differ from the reference by tens of metres — which is the point of the exercise: it shows why carrier-phase processing and precise products matter.\n\n**Geodetic Satellites (Turkish).** For 24 December 2025, the first four GPS records at 12:00 GPST gave a position 12.97 m from the ITRF2020 reference, mostly in the vertical (−11.75 m). Daily static solutions from AUSPOS and CSRS-PPP came within 6.8 cm and 6.6 cm. The report discusses why a satellite near the horizon inflates tropospheric and multipath errors, and why a single-epoch solution cannot drop that satellite and still solve for position and receiver clock.",
@@ -3475,15 +3336,209 @@
    "automation": null
   },
   {
-   "slug": "2026-12-clothing-design",
-   "title": "Clothing design",
-   "subtitle": "Designing my own clothing.",
+   "slug": "2026-12-tozduman-kart",
+   "title": "TozDuman — a kart festival in the browser",
+   "subtitle": "Fifteen racers, six tracks and a road without an end. Every tree, engine sound and rooster is made by code.",
+   "date": "2026-12",
+   "end": "",
+   "term": "",
+   "course": "Personal game project",
+   "programme": "",
+   "category": "Software",
+   "tags": [],
+   "team": "Individual",
+   "role": "",
+   "supervisor": "",
+   "instructor": "",
+   "featured": false,
+   "highlight": 0,
+   "kicker": "",
+   "credit": "Directed, designed and tested by me; programmed together with Claude, Anthropic’s AI model.",
+   "drawings_note": "",
+   "studio": true,
+   "status": "Playable",
+   "folder": "content/projects/2026-12-tozduman-kart",
+   "files": [
+    "01-title.jpg",
+    "02-red-canyon.jpg",
+    "03-glacier-peak.jpg",
+    "04-volcano-island.jpg",
+    "05-autumn-forest.jpg",
+    "06-harbor-town.jpg",
+    "07-endless-road.jpg",
+    "08-split-screen.jpg",
+    "09-racers.jpg",
+    "10-garage.jpg",
+    "11-story-mode.jpg",
+    "tozduman-gameplay.jpg",
+    "tozduman-gameplay.mp4"
+   ],
+   "hidden": [],
+   "thesis": false,
+   "order": 5,
+   "summary": "A 3D kart racing game that loads in one megabyte. There is not a single image or sound file in it — models, landscapes, music and effects are all generated while you play.",
+   "facts": [
+    [
+     "Racers",
+     "15 characters with a power of their own; five are bosses to beat first"
+    ],
+    [
+     "Tracks",
+     "Meadow Valley, Autumn Forest, Glacier Peak, Harbor Town, Red Canyon, Volcano Island"
+    ],
+    [
+     "Modes",
+     "Story in 6 chapters, quick race, cup, time trial against your ghost, split screen"
+    ],
+    [
+     "Endless road",
+     "11 regions that flow into each other, with day and night"
+    ],
+    [
+     "Built with",
+     "JavaScript and three.js, about 9,800 lines; keyboard, gamepad and touch"
+    ]
+   ],
+   "links": [
+    [
+     "Play in the browser",
+     "apps/tozduman/?lang=en"
+    ]
+   ],
+   "note": "",
+   "cv": [],
+   "cv_section": "projects",
+   "cv_order": 99,
+   "cv_title": "",
+   "cv_sub": "",
+   "body": "*Toz duman* is what a dirt road looks like after the karts have gone by: dust and smoke. The game started as a question — how much of a racing game can be generated instead of drawn? — and ended with a festival.\n\n![Red Canyon, first lap](02-red-canyon.jpg) ![Glacier Peak: a drift charging its boost on the ice](03-glacier-peak.jpg)\n\n## Landscape from noise\n\nThe part closest to my own field is the ground. Each track starts from a centre line; the terrain around it is built from noise functions, flattened where the road passes and planted by rules, so that windmills stand in the meadow and cacti in the canyon. The endless road does this continuously: eleven regions follow one another, from the meadow over a mountain pass to the glacier, the harbour, the steppe and the volcano, and the next kilometre is generated while the last one is being forgotten.\n\n## The race\n\nDrifting charges a boost in three steps, eight items change the order, and every racer has a power of their own — the capybara brings a hot spring, the raccoon steals. Upgrades are visible: a stronger engine grows out of the kart, and its exhausts multiply. The music of each region and the engine sound are synthesised in the browser.\n\n![Volcano Island](04-volcano-island.jpg) ![Two players on one screen](08-split-screen.jpg)\n\nThe version here runs on a computer or a phone, alone or on a split screen. Racing against others on the same Wi-Fi needs the small server of the desktop package.",
+   "cover": {
+    "src": "content/projects/2026-12-tozduman-kart/01-title.jpg",
+    "thumb": "data/thumbs/873d3d52f9671c-900.jpg",
+    "size": [
+     1600,
+     900
+    ]
+   },
+   "images": [
+    {
+     "src": "content/projects/2026-12-tozduman-kart/02-red-canyon.jpg",
+     "thumb": "data/thumbs/995bbaccc6e8dc-900.jpg",
+     "size": [
+      1280,
+      720
+     ],
+     "caption": "Red Canyon, first lap"
+    },
+    {
+     "src": "content/projects/2026-12-tozduman-kart/03-glacier-peak.jpg",
+     "thumb": "data/thumbs/60dfec286f8a57-900.jpg",
+     "size": [
+      1280,
+      720
+     ],
+     "caption": "Glacier Peak: a drift charging its boost on the ice"
+    },
+    {
+     "src": "content/projects/2026-12-tozduman-kart/04-volcano-island.jpg",
+     "thumb": "data/thumbs/26e521ec6603b5-900.jpg",
+     "size": [
+      1280,
+      720
+     ],
+     "caption": "Volcano Island"
+    },
+    {
+     "src": "content/projects/2026-12-tozduman-kart/05-autumn-forest.jpg",
+     "thumb": "data/thumbs/708a76568d5789-900.jpg",
+     "size": [
+      1280,
+      720
+     ],
+     "caption": "Autumn Forest"
+    },
+    {
+     "src": "content/projects/2026-12-tozduman-kart/06-harbor-town.jpg",
+     "thumb": "data/thumbs/c2bdd5c38b690c-900.jpg",
+     "size": [
+      1280,
+      720
+     ],
+     "caption": "Harbor Town, three karts into the same corner"
+    },
+    {
+     "src": "content/projects/2026-12-tozduman-kart/07-endless-road.jpg",
+     "thumb": "data/thumbs/32ba2ac9602281-900.jpg",
+     "size": [
+      1280,
+      720
+     ],
+     "caption": "The endless road, in the mountain pass before the glacier"
+    },
+    {
+     "src": "content/projects/2026-12-tozduman-kart/08-split-screen.jpg",
+     "thumb": "data/thumbs/5544a5f0836b33-900.jpg",
+     "size": [
+      1280,
+      720
+     ],
+     "caption": "Two players on one screen"
+    },
+    {
+     "src": "content/projects/2026-12-tozduman-kart/09-racers.jpg",
+     "thumb": "data/thumbs/1226d51cbae01c-900.jpg",
+     "size": [
+      1280,
+      720
+     ],
+     "caption": "Choosing a racer"
+    },
+    {
+     "src": "content/projects/2026-12-tozduman-kart/10-garage.jpg",
+     "thumb": "data/thumbs/49c66dcb47fd72-900.jpg",
+     "size": [
+      1280,
+      720
+     ],
+     "caption": "The garage: bodies, paint and upgrades that change the kart you see"
+    },
+    {
+     "src": "content/projects/2026-12-tozduman-kart/11-story-mode.jpg",
+     "thumb": "data/thumbs/be937a65a7c8ba-900.jpg",
+     "size": [
+      1280,
+      720
+     ],
+     "caption": "The six chapters of the story"
+    }
+   ],
+   "documents": [],
+   "models": [],
+   "videos": [
+    {
+     "src": "content/projects/2026-12-tozduman-kart/tozduman-gameplay.mp4",
+     "title": "Seventeen seconds on five tracks",
+     "bytes": 10119596,
+     "poster": "content/projects/2026-12-tozduman-kart/tozduman-gameplay.jpg"
+    }
+   ],
+   "code": [],
+   "code_note": "",
+   "repo": "",
+   "terrain": null,
+   "widget": "",
+   "automation": null
+  },
+  {
+   "slug": "2026-12-mtb-boutique",
+   "title": "Elite mountain-bike boutique",
+   "subtitle": "A boutique for high-end mountain bikes.",
    "date": "2026-12",
    "end": "",
    "term": "",
    "course": "",
    "programme": "",
-   "category": "Design",
+   "category": "Venture",
    "tags": [],
    "team": "Individual",
    "role": "",
@@ -3495,8 +3550,8 @@
    "credit": "",
    "drawings_note": "",
    "studio": true,
-   "status": "Side project",
-   "folder": "content/projects/2026-12-clothing-design",
+   "status": "In development",
+   "folder": "content/projects/2026-12-mtb-boutique",
    "files": [],
    "hidden": [],
    "thesis": false,
@@ -3510,7 +3565,7 @@
    "cv_order": 99,
    "cv_title": "",
    "cv_sub": "",
-   "body": "A design side project. Sketches and finished pieces will be shown on this page.",
+   "body": "A boutique business for high-end mountain bikes, now in development. Details will be added as the project takes shape.",
    "cover": null,
    "images": [],
    "documents": [],
@@ -3584,7 +3639,7 @@
     "Compared the satellite-only GOCO06s and combined EIGEN-6C4 models on 11,651 ICGEM grid points over Türkiye (weighted RMS difference 0.384 m) and stated the limits of the comparison."
    ],
    "cv_section": "projects",
-   "cv_order": 4,
+   "cv_order": 5,
    "cv_title": "GOCO06s and EIGEN-6C4 geoid heights over Türkiye",
    "cv_sub": "Physical Geodesy, individual",
    "body": "A global geopotential model describes the Earth's gravity field with spherical-harmonic coefficients; the higher the degree, the shorter the wavelengths it can represent. GOCO06s is built from satellite data only and stops at degree 300. EIGEN-6C4 combines satellite data with surface gravity and reaches degree 2190.\n\nGeoid heights from both models were computed with the ICGEM calculation service on the same 0.1° grid over Türkiye. The maps share almost identical regional patterns (correlation 0.9984), but the differences between them are spatially variable and reach metre scale. The weighted mean difference of 6 mm hides an RMS of about 38 cm: positive and negative deviations cancel in the regional average.\n\nThe report is careful about interpretation. The two grids differ not only in maximum degree but also in tide system (tide-free versus zero-tide), observations and estimation procedures, so the comparison describes agreement between the supplied model outputs — not the isolated effect of surface gravity data, and not absolute geoid accuracy.",
@@ -3638,15 +3693,15 @@
    "automation": null
   },
   {
-   "slug": "2026-12-small-batch-brewing",
-   "title": "Small-batch beer and wine",
-   "subtitle": "Brewing beer and making wine at home, in small batches.",
+   "slug": "2026-12-clothing-design",
+   "title": "Clothing design",
+   "subtitle": "Designing my own clothing.",
    "date": "2026-12",
    "end": "",
    "term": "",
    "course": "",
    "programme": "",
-   "category": "Craft",
+   "category": "Design",
    "tags": [],
    "team": "Individual",
    "role": "",
@@ -3659,7 +3714,7 @@
    "drawings_note": "",
    "studio": true,
    "status": "Side project",
-   "folder": "content/projects/2026-12-small-batch-brewing",
+   "folder": "content/projects/2026-12-clothing-design",
    "files": [],
    "hidden": [],
    "thesis": false,
@@ -3673,7 +3728,7 @@
    "cv_order": 99,
    "cv_title": "",
    "cv_sub": "",
-   "body": "A craft side project. Brewing rewards the same habits as surveying: careful measurement, good records and patience.",
+   "body": "A design side project. Sketches and finished pieces will be shown on this page.",
    "cover": null,
    "images": [],
    "documents": [],
@@ -3766,7 +3821,7 @@
     "Classified Istanbul from Landsat 8 in three scenarios (best 86.7 %, κ 0.82) and compared Sentinel-2 with calibrated, speckle-filtered Sentinel-1 at Lake İznik, class by class."
    ],
    "cv_section": "projects",
-   "cv_order": 6,
+   "cv_order": 7,
    "cv_title": "",
    "cv_sub": "Remote Sensing II, individual",
    "body": "Two assignments, one question: what does a sensor actually let you separate? The first keeps the sensor and changes the input bands; the second keeps the place and changes the sensor. Everything was done in ESA SNAP and finished in QGIS, and the resulting rasters are in the Files panel — they open in the page with coordinates and class names under the pointer.\n\n## Istanbul: three scenarios\n\nA 1000 × 1000 pixel subset around the Bosphorus was resampled and reprojected, explored with scatter plots, and extended with new bands: NDVI, Tasseled Cap greenness and the first two principal components. Between 10 and 15 training polygons per class went into a maximum likelihood classifier, and 60 separate pins — 15 per class, checked on high-resolution imagery — into the validation.\n\n| Scenario | Input bands | Overall accuracy | κ |\n| --- | --- | --- | --- |\n| A | RGB + NDVI + greenness | 86.7 % | 0.82 |\n| B | RGB only | 80.0 % | 0.73 |\n| C | RGB + PC1 + PC2 | 83.3 % | 0.78 |\n\n![Istanbul on 23 July 2022: natural colour, NDVI, and the land-cover map of scenario A](fig-istanbul-landsat8-land-cover.jpg)\n\nThe vegetation bands help most where RGB alone confuses forest, fields and built-up land; what stays difficult is bare soil against concrete. Four pins of sixty separate the best scenario from the worst, so the ranking is an indication, not a proof. Wetlands were dropped as a class: at 30 m the small patches dissolve into mixed pixels.\n\n## İznik: the same ground in light and in radar\n\nThe second assignment calibrates a Sentinel-1 image to σ⁰, converts it to decibels, compares Lee and Frost speckle filters at 3 × 3 and 5 × 5, and sets it against a Sentinel-2 image of the same spring. Reading both at the same five points shows why they disagree:\n\n| Point | VV | VH | Near-infrared reflectance |\n| --- | --- | --- | --- |\n| Water | −20.1 dB | −28.4 dB | 0.03 |\n| Forest | −17.3 dB | −19.5 dB | 0.19 |\n| Agricultural | −8.4 dB | −16.1 dB | 0.25 |\n| Wetland | −6.3 dB | −15.7 dB | 0.33 |\n| Artificial surface | −4.7 dB | −13.9 dB | 0.28 |\n\n![Lake İznik from Sentinel-2 and Sentinel-1, and the two land-cover maps](fig-iznik-optical-radar.jpg)\n\nBoth images were then classified with the same method, minimum distance. The lake comes out almost identically. On land the radar map breaks up: slopes facing the sensor are bright and slopes facing away are dark, so relief is mistaken for land cover, and two intensity bands are not enough to find a town.\n\n![Where the radar map puts each optical class](fig-optical-radar-agreement.png)\n\nThese areas were recounted for this page from the saved rasters, with the class codes stored in the SNAP products and the true size of each pixel. They replace the area table in section 6 of the report, which had read those codes in the wrong order. The conclusion holds and gets sharper: radar intensity alone maps water well and settlements poorly, and the two sensors are better combined than ranked.",
@@ -4221,6 +4276,55 @@
    "automation": null
   },
   {
+   "slug": "2026-12-small-batch-brewing",
+   "title": "Small-batch beer and wine",
+   "subtitle": "Brewing beer and making wine at home, in small batches.",
+   "date": "2026-12",
+   "end": "",
+   "term": "",
+   "course": "",
+   "programme": "",
+   "category": "Craft",
+   "tags": [],
+   "team": "Individual",
+   "role": "",
+   "supervisor": "",
+   "instructor": "",
+   "featured": false,
+   "highlight": 0,
+   "kicker": "",
+   "credit": "",
+   "drawings_note": "",
+   "studio": true,
+   "status": "Side project",
+   "folder": "content/projects/2026-12-small-batch-brewing",
+   "files": [],
+   "hidden": [],
+   "thesis": false,
+   "order": 8,
+   "summary": "",
+   "facts": [],
+   "links": [],
+   "note": "",
+   "cv": [],
+   "cv_section": "projects",
+   "cv_order": 99,
+   "cv_title": "",
+   "cv_sub": "",
+   "body": "A craft side project. Brewing rewards the same habits as surveying: careful measurement, good records and patience.",
+   "cover": null,
+   "images": [],
+   "documents": [],
+   "models": [],
+   "videos": [],
+   "code": [],
+   "code_note": "",
+   "repo": "",
+   "terrain": null,
+   "widget": "",
+   "automation": null
+  },
+  {
    "slug": "2026-04-istanbul-flood-exposure",
    "title": "Flood exposure on Istanbul’s European side",
    "subtitle": "Where low ground meets water, what stands on it, and why the district at the top of the first ranking does not belong there. From a QGIS buffer to a PostGIS database.",
@@ -4543,7 +4647,7 @@
     "Point-cloud processing of USGS airborne LiDAR (CloudCompare, QGIS) and a calibrated close-range photogrammetric model of a 10–15 cm object (Agisoft Metashape)."
    ],
    "cv_section": "projects",
-   "cv_order": 5,
+   "cv_order": 6,
    "cv_title": "Airborne LiDAR and close-range photogrammetry",
    "cv_sub": "Photogrammetry II, individual",
    "body": "**Airborne LiDAR.** Eleven USGS LiDAR tiles over Baltimore Harbor were screened in CloudCompare and nine were kept for analysis — an area chosen for its mix of port infrastructure, high-rise buildings and open water. The report verifies the metadata, processes and merges the tiles, and maps elevation and return intensity in QGIS to read what each surface type reflects.\n\n**Close-range photogrammetry.** The second task builds a metric 3D model of an object only 10–15 cm across. A Samsung Galaxy S25 Ultra camera was calibrated and used at fixed focus, images were captured around the object, and Agisoft Metashape produced the point cloud and mesh before the model was scaled to real dimensions — a small exercise in why interior orientation decides metric accuracy.",

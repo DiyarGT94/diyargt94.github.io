@@ -16,7 +16,7 @@ facts:
   - Range of differences | −2.214 m to +1.898 m; central 90 % within ±0.63 m
 files:
   - GEO401E_Geopotential-Models_GOCO06s-vs-EIGEN-6C4.pdf | Report
-cv_order: 4
+cv_order: 5
 cv_title: GOCO06s and EIGEN-6C4 geoid heights over Türkiye
 cv_sub: Physical Geodesy, individual
 cv:

@@ -33,7 +33,7 @@ hide:
   - fig-01.jpg
   - fig-02.jpg
   - fig-03.jpg
-cv_order: 6
+cv_order: 7
 cv_sub: Remote Sensing II, individual
 cv:
   - Classified Istanbul from Landsat 8 in three scenarios (best 86.7 %, κ 0.82) and compared Sentinel-2 with calibrated, speckle-filtered Sentinel-1 at Lake İznik, class by class.

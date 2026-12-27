@@ -7,7 +7,7 @@ category: Software
 team: Individual
 studio: true
 status: Playable
-order: 4
+order: 5
 cover: 01-title.jpg
 summary: A 3D kart racing game that loads in one megabyte. There is not a single image or sound file in it — models, landscapes, music and effects are all generated while you play.
 facts:

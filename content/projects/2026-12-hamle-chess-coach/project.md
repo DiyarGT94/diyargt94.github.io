@@ -7,7 +7,7 @@ category: Software
 team: Individual
 studio: true
 status: Working prototype
-order: 3
+order: 4
 cover: 07-opera-game-landmarks.jpg
 widget: chess-pieces
 summary: Paste a game and Hamle says why each move was good or bad, in Turkish or English. Its other half is on the board — landmarks, soldiers and animals, all modelled in code.
@@ -38,10 +38,10 @@ links:
   - Source code on GitHub | https://github.com/DiyarGT94/hamle
 files:
   - Hamle_Technical-Report.pdf | Technical report
-cv_order: 7
+cv_order: 8
 cv_sub: Personal project — diyargt94.github.io/apps/hamle
 cv:
-  - Cross-platform chess-coaching app (web, Android): Stockfish 19 in WebAssembly, an expected-points move classifier, rule-based explanations in Turkish and English, and five 3D piece sets modelled in code.
+  - Judges every move with Stockfish 19 in the browser and explains it in Turkish or English; five 3D piece sets modelled in code.
 ---
 Hamle helps a player understand their own games. Paste one from chess.com or lichess, and Stockfish evaluates every position inside the browser. The evaluations become winning chances, the drop in winning chances is the price of a move, and a rule-based generator turns that into sentences: why the move was good or bad, what to play instead, and what the opponent would have answered.
 

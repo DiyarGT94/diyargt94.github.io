@@ -418,8 +418,8 @@
     },
     {
       "name": "gt94-rtk",
-      "text": "RTK positioning with its own NTRIP client.",
-      "facts": "",
+      "text": "Geodazi: static points, RTK and network adjustment in the browser, checked against CSRS-PPP, AUSPOS and PROJ.",
+      "facts": "JavaScript, 27 tests",
       "page": "2026-12-rtk-gnss"
     },
     {

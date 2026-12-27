@@ -8,7 +8,7 @@ f219680d599d1357bf6544d708e9731c6b6503eb44bf002c9441f227046c0645  content/certif
 bd6d7e70ae90db34858b3021c6630493a37e75d3283906cb2c5dec1eabbcf97c  content/certificates/maritime/2023-12_Ministry-of-Transport-and-Infrastructure_Amateur-Seamans-Certificate.pdf
 2ddb12fe670a12701bc5462ea164dd859b1d69e95414ca6e47236f753e26a340  content/certificates/maritime/2023-12_Ministry-of-Transport-and-Infrastructure_Short-Range-Radio-Operator-Certificate.pdf
 3e19b0279cea921aeef885a99b8a19600c5c49091823f7879ef7c2ca526fa839  content/certificates/professional/2025-10_Esri_GIS-Basics-Web-Course.pdf
-aeddda559271d7ed8c2dcde079017a240fcc3752b323cea3e38c076523c36a0d  content/cv/Diyar-Ozturk-CV.pdf
+b1197fb0d55ce3fd05920b548ae59d528a76c670459c4ee3de5cec2f8fd1cc67  content/cv/Diyar-Ozturk-CV.pdf
 49bd3b6fffed7f35fdaf42d35c48933406afb961c0d2463609cc490fd327adeb  content/fieldwork/2025-05_UAV-nadir-image_Ayazaga-campus-1.jpg
 ad42d470f0d8c25b2934e429c258701b0b07d2caa3894865f1d10bda9e40526f  content/fieldwork/2025-05_UAV-nadir-image_Ayazaga-campus-2.jpg
 c90271c37273473e41a6a65f91f6ad8aff454178f319d58f32e2cfdbfb0a3ead  content/fieldwork/2025-05_UAV-nadir-image_Ayazaga-campus-3.jpg
@@ -354,7 +354,16 @@ ff20baa599b5a077c20606ead0ef7b0252951d693c4d8e61c3715ccbcea08298  content/projec
 4c8d0fb1918ede7fb47c988bf099382109f617719229d80f4a3c57c6e48f7df1  content/projects/2026-12-parcelling-haracci/netcad-sheet-15.jpg
 92ab8840b41e51dc71aa9cf6eb6a874d7cf8cc944e0774dd31dac02e2cc103dd  content/projects/2026-12-parcelling-haracci/netcad-sheet-17.jpg
 068c4502f9fb00fe19b9591fd02348516b51ada59a54313803e775ef0bab53c5  content/projects/2026-12-parcelling-haracci/netcad-sheet-18.jpg
-700c973f76ff22f9e0fc27966d6a01056956571abf9468a91cc7a0dabcf42933  content/projects/2026-12-rtk-gnss/from-signal-to-coordinate.png
+c78973c6f3edc39c0010269a55efc6b8de6b01095d470494414bdb51b3f7050e  content/projects/2026-12-rtk-gnss/01-geodazi.jpg
+095a5f0cf798086f98b441ad4150341604945ae47b7234847aec0eab34bd49bc  content/projects/2026-12-rtk-gnss/02-static-point.jpg
+3b63c8763573de3450d28bfa93f8715279a7a747b51d88e6997806b7f2c8fc97  content/projects/2026-12-rtk-gnss/03-convergence.jpg
+4eef8ad34396518242205c1f3b69f179e5b2565624efb29769d19fc1bc0e4593  content/projects/2026-12-rtk-gnss/04-gnss-network.jpg
+7e1d0f71c5f3886b1b7153e354e8f6bb84ce621debcb4ba9e2998a3415780d6c  content/projects/2026-12-rtk-gnss/05-live-network.jpg
+75bc4f8883e362f01bb17f976205347182851d5c2c4a4101bd55389d7162749b  content/projects/2026-12-rtk-gnss/06-field-plan.jpg
+5809f3d8cecf3fa204545df09a81f322fc9562a02102d8830f313f4c0f27c0b4  content/projects/2026-12-rtk-gnss/07-phone-screens.jpg
+823e568d612175e36f5e5aa0478ed23625bbfa0e0772ed1eb306400743f19ad6  content/projects/2026-12-rtk-gnss/Geodazi_ISTA-2025-358.pdf
+8852e86c8dbed81e97495fc622cc4064ef3267b15e98c1685ed88b70093bab94  content/projects/2026-12-rtk-gnss/Geodazi_ISTA-2025-358.xlsx
+e33d80acc3823d36d3a15555e55adf704c4d4e3e08aa0fa5618b366609146d24  content/projects/2026-12-rtk-gnss/from-signal-to-coordinate.png
 b85b84b690450f2ccd5ab93d8347453dc227d4dad07a8416be81069d0bf76c5b  content/projects/2026-12-tozduman-kart/01-title.jpg
 69483744520a7105d38ab767a804ddce891e5efe3754665d3f70eeb85c5617e5  content/projects/2026-12-tozduman-kart/02-red-canyon.jpg
 1bcb9aac3d04fba3c7735922d1606a5444c59925f29906898195a8b974568f68  content/projects/2026-12-tozduman-kart/03-glacier-peak.jpg

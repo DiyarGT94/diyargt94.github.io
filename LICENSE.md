@@ -12,4 +12,4 @@
 
 **Content** (everything in `content/`, the texts, reports, drawings, data, photographs, models, the GT94 mark and the pictures made from them): © Diyar Öztürk, all rights reserved. You may read, download and cite it with a link; you may not submit it as course work, republish it or use it commercially without written permission. Reports of course teams are shared work.
 
-**Libraries** in `assets/vendor`, `apps/*/vendor` and `apps/*/lib` keep their own licences, which are stored beside them. `apps/hamle` is GPL-3.0-or-later because it contains Stockfish. Third-party data stay under their own terms.
+**Libraries** in `assets/vendor`, `apps/*/vendor` and `apps/*/lib` keep their own licences, which are stored beside them. `apps/hamle` is GPL-3.0-or-later because it contains Stockfish. `apps/rtk` (Geodazi) is still in development and not under the MIT licence: all rights reserved for now, with the notices of its sources in `apps/rtk/licences`. Third-party data stay under their own terms.

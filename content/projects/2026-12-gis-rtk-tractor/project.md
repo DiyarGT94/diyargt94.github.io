@@ -5,7 +5,7 @@ date: 2026-12
 category: Agri-tech
 studio: true
 status: In development
-order: 1
+order: 2
 team: Individual
 links:
   - The positioning software | project.html?p=2026-12-rtk-gnss
@@ -13,4 +13,4 @@ links:
 ---
 RTK GNSS gives a moving receiver its position to about two centimetres in real time, by correcting it against a reference station. A GIS holds the field itself: its boundary, the planned passes and the zones that need different treatment. This project joins the two, so that a tractor can be guided along planned lines and every pass is recorded on the map.
 
-It is in development. The positioning software, an RTK engine with its own NTRIP client, has [a page of its own](project.html?p=2026-12-rtk-gnss). Hardware, field maps and test results will be published on this page as the work progresses.
+It is in development. The positioning software already runs and has [a page of its own](project.html?p=2026-12-rtk-gnss); there the tractor drives its lines in a rehearsal over real satellite data. Hardware, field maps and test results will be published on this page as the work progresses.

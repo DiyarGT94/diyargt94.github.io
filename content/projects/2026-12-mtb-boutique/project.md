@@ -5,7 +5,7 @@ date: 2026-12
 category: Venture
 studio: true
 status: In development
-order: 5
+order: 6
 team: Individual
 ---
 A boutique business for high-end mountain bikes, now in development. Details will be added as the project takes shape.

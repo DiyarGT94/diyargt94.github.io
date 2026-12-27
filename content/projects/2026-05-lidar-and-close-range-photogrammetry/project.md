@@ -11,7 +11,7 @@ order: 10
 files:
   - GEO306E_HW1_Airborne-LiDAR-Baltimore.pdf | Assignment 1 — airborne LiDAR, Baltimore Harbor
   - GEO306E_HW2_Close-Range-Object-Model.pdf | Assignment 2 — close-range model of a small object
-cv_order: 5
+cv_order: 6
 cv_title: Airborne LiDAR and close-range photogrammetry
 cv_sub: Photogrammetry II, individual
 cv:
