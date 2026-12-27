@@ -1,4 +1,4 @@
-import { D, S, $, $$, esc, month, period, bytes, md, chrome, lightbox, viewerBlock, ICON, share, publicUrl } from "./common.js";
+import { D, S, $, $$, esc, month, period, bytes, md, chrome, lightbox, viewerBlock, ICON, share, publicUrl, pageUrl, siteLink } from "./common.js";
 import { openDoc, viewMode, fileNote } from "./docview.js";
 
 chrome("project");
@@ -51,7 +51,7 @@ function render(p) {
 
   const docs = filesPanel(p);
 
-  const links = p.links.length ? `<div class="aside-block"><h2 class="block-title">Links</h2><ul class="links">${p.links.map(([l, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(l)}</a></li>`).join("")}</ul></div>` : "";
+  const links = p.links.length ? `<div class="aside-block"><h2 class="block-title">Links</h2><ul class="links">${p.links.map(([l, u]) => `<li><a href="${esc(siteLink(u))}" rel="noopener">${esc(l)}</a></li>`).join("")}</ul></div>` : "";
 
   const credit = p.credit ? `<p class="honesty">${esc(p.credit)}</p>` : "";
   document.body.dataset.shape = /geodesy|gnss/i.test(p.category) ? "earth" : /photogrammetry|3d|digital-twin|geomatics-project/i.test(p.category + " " + p.slug) ? "ortho" : "campus";
@@ -71,7 +71,7 @@ function render(p) {
       <p class="note-small">${p.code.length} ${p.code.length === 1 ? "file" : "files"}, ${p.code.reduce((s, c) => s + c.lines, 0).toLocaleString("en-GB")} lines${p.code_note ? `. ${esc(p.code_note)}` : ", shown as submitted."}</p></div>` : "";
 
   const imgs = p.images;
-  const text = withFigures(p, md(p.body));
+  const text = withFigures(p, md(p.body)).replace(/href="(project\.html\?p=[\w-]+)"/g, (_, u) => `href="${siteLink(u)}"`);
   const rest = imgs.map((im, i) => [im, i]).filter(([, i]) => !inText.has(i));
   const gallery = rest.length ? `<div class="wrap"><h2 class="block-title">${inText.size ? "More figures" : "Figures"}</h2><div class="gallery">${rest.map(([im, i]) => {
     const wide = im.size && im.size[0] / im.size[1] > 1.6 && rest.length > 1;
@@ -83,6 +83,7 @@ function render(p) {
   const gi = group.indexOf(p);
   const prev = group[gi - 1], next = group[gi + 1];
   const primary = p.links[0];
+  const report = p.thesis ? (p.documents || []).find((d) => d.ext === "PDF") : null;   // the thesis report has a button and an address (#report) of its own
   main.innerHTML = `
     <div class="wrap page-top">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#${p.studio ? "studio" : p.thesis ? "thesis" : "work"}">${p.studio ? "Studio" : p.thesis ? "Graduation thesis" : "All projects"}</a></nav>
@@ -92,7 +93,8 @@ function render(p) {
         <h1>${esc(p.title)}</h1>
         ${p.subtitle ? `<p class="subtitle">${esc(p.subtitle)}</p>` : ""}
         <div class="head-actions">
-          ${primary ? `<a class="btn green" href="${esc(primary[1])}">${esc(primary[0])}</a>` : ""}
+          ${primary ? `<a class="btn green" href="${esc(siteLink(primary[1]))}">${esc(primary[0])}</a>` : ""}
+          ${report ? `<button class="btn line open-report" type="button">Read the report</button>` : ""}
           <button class="btn line share-page" type="button">${ICON.share}<span>Share</span></button>
         </div>
         <dl class="meta-table">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -111,8 +113,8 @@ function render(p) {
     ${code}
     ${gallery}
     <div class="wrap"><nav class="pager" aria-label="More projects">
-      <span>${prev ? `<a href="project.html?p=${encodeURIComponent(prev.slug)}"><small>Previous</small><strong>${esc(prev.title)}</strong></a>` : ""}</span>
-      <span class="next">${next ? `<a href="project.html?p=${encodeURIComponent(next.slug)}"><small>Next</small><strong>${esc(next.title)}</strong></a>` : ""}</span>
+      <span>${prev ? `<a href="${pageUrl(prev.slug)}"><small>Previous</small><strong>${esc(prev.title)}</strong></a>` : ""}</span>
+      <span class="next">${next ? `<a href="${pageUrl(next.slug)}"><small>Next</small><strong>${esc(next.title)}</strong></a>` : ""}</span>
     </nav></div>`;
 
   // 3D: terrain (DSM + orthophoto) and any STL/GLB files in the folder
@@ -130,9 +132,14 @@ function render(p) {
   } else slot.remove();
 
   $$(".gallery button, .infig button").forEach((b) => b.addEventListener("click", () => lightbox(imgs, +b.dataset.i)));
-  if ((p.code || []).length) wireCode(p.code);
+  if ((p.code || []).length) wireCode(p.code, p.repo || (p.links.find(([, u]) => /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(u)) || [])[1]);
   $(".share-page").addEventListener("click", () => share({ url: publicUrl(`p/${encodeURIComponent(p.slug)}/`), title: p.title, text: p.subtitle }));
   wireFiles(p);
+  if (report) {
+    const read = () => openDoc(report, p.documents.filter((x) => !galleryDocs(p).includes(x)));
+    $(".open-report").addEventListener("click", read);
+    if (location.hash === "#report") read();
+  }
   // small interactive pieces that belong to one project; each lives in its own module
   if (p.automation) import("./line.js").then((m) => m.mount($("#automation"), p)).catch(() => $("#automation").remove());
   const widget = { "sun-shadow": "./sun.js", "chess-pieces": "./pieces.js" }[p.widget];
@@ -260,7 +267,7 @@ function numbered(html) {
 }
 // A README is written for GitHub. Here its pictures come from this site; a badge or a picture from elsewhere
 // becomes its own words, so that opening the page never asks another company for anything.
-function readme(text, src) {
+function readme(text, src, files, repo) {
   const t = document.createElement("template");
   t.innerHTML = md(text);
   const dir = src.replace(/[^/]*$/, "");
@@ -273,11 +280,13 @@ function readme(text, src) {
   });
   t.content.querySelectorAll("a[href]").forEach((a) => {
     const u = a.getAttribute("href");
-    if (!/^([a-z]+:|#|\/)/i.test(u)) a.dataset.code = u;   // a link to a file of the same repository
+    if (/^([a-z]+:|#|\/)/i.test(u)) return;
+    const f = files.find((x) => x.path === u);   // a file of the same repository: opened here when it is on this page, on GitHub when not
+    if (f) { a.dataset.code = u; a.setAttribute("href", f.src); } else if (repo) a.setAttribute("href", `${repo.includes("/tree/") ? repo.replace("/tree/", "/blob/") : repo + "/blob/main"}/${u}`); else a.replaceWith(...a.childNodes);
   });
   return t.innerHTML;
 }
-async function wireCode(files) {
+async function wireCode(files, repo) {
   const body = $(".code-body"), name = $(".code-name"), raw = $(".code-raw"), copyB = $(".code-copy");
   const cache = new Map();
   let text = "";
@@ -291,7 +300,7 @@ async function wireCode(files) {
       text = cache.get(f.src);
     } catch { body.innerHTML = `<p class="note-small" style="padding:18px">This file could not be loaded. <a href="${esc(f.src)}">Open it directly</a>.</p>`; return; }
     if (f.lang === "markdown") {
-      body.innerHTML = `<div class="prose code-md">${readme(text, f.src)}</div>`;
+      body.innerHTML = `<div class="prose code-md">${readme(text, f.src, files, repo)}</div>`;
     } else if (f.lang === "notebook") {
       let nb = null; try { nb = JSON.parse(text); } catch {}
       body.innerHTML = nb ? (nb.cells || []).map((c) => {

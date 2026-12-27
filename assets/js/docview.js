@@ -112,7 +112,7 @@ function pdfjs() {
 }
 async function showPdf(d, body, tools, tabs, foot) {
   const lib = await pdfjs();
-  const task = lib.getDocument({ url: d.src, standardFontDataUrl: VENDOR + "pdfjs/standard_fonts/", isEvalSupported: false, enableXfa: false });
+  const task = lib.getDocument({ url: new URL(d.src, document.baseURI).href, standardFontDataUrl: VENDOR + "pdfjs/standard_fonts/", isEvalSupported: false, enableXfa: false });
   const doc = await task.promise;
   if (state.doc !== d) { doc.destroy(); return; }
   let zoom = 1;
@@ -139,6 +139,8 @@ async function showPdf(d, body, tools, tabs, foot) {
       await page.render({ canvasContext: c.getContext("2d", { alpha: false }), viewport: vp }).promise;
       el.querySelector("canvas").replaceWith(c);
       done.set(n, w);
+    } catch (err) {   // closing the viewer stops the pages that are still being drawn; that is not a fault
+      if (!/cancelled|destroyed/i.test(`${err && err.name} ${err && err.message}`)) throw err;
     } finally { busy.delete(n); }
   }
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && render(e.target)), { root: body, rootMargin: "900px 0px" });

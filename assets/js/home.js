@@ -1,8 +1,7 @@
-import { D, S, $, $$, esc, month, period, chrome, lightbox, copyButton, viewerBlock, MARK_SAT, ICON, share, openDialog, nameForTransition, Sound, publicUrl } from "./common.js";
+import { D, S, $, $$, esc, month, period, chrome, lightbox, copyButton, viewerBlock, MARK_SAT, ICON, share, openDialog, nameForTransition, Sound, publicUrl, pageUrl, siteLink } from "./common.js";
 
 chrome("home");
 const main = $("#main");
-const pageUrl = (p) => `project.html?p=${encodeURIComponent(p.slug)}`;
 
 if (!D) {
   main.innerHTML = `<div class="wrap section"><p class="empty">The site data is missing. Run <code>python3 scripts/build.py</code> once, then reload.</p></div>`;
@@ -155,7 +154,7 @@ function thesis() {
         ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
         <ul class="facts">${facts}</ul>
         <p class="team">${p.team ? `${esc(p.team)}. ` : ""}${p.supervisor ? `Advisor: ${esc(p.supervisor)}.` : ""}</p>
-        <div class="actions"><a class="btn" href="${pageUrl(p)}">Read the thesis page</a><button class="btn line share-thesis" type="button">${ICON.share}<span>Share</span></button></div>
+        <div class="actions"><a class="btn" href="${pageUrl(p.slug)}">Read the thesis page</a>${(p.documents || []).some((d) => d.ext === "PDF") ? `<a class="btn line" href="${pageUrl(p.slug)}#report">Read the report</a>` : ""}<button class="btn line share-thesis" type="button">${ICON.share}<span>Share</span></button></div>
       </div>
       <div>
         <div id="thesis-viewer-slot"></div>
@@ -176,7 +175,7 @@ function wireThesis() {
   const shots = p.images.filter((i) => /\.(jpe?g)$/i.test(i.src)).slice(0, 3);
   $$("#thesis .shots button").forEach((b) => b.addEventListener("click", () => lightbox(shots, +b.dataset.i)));
   const sb = $("#thesis .share-thesis");
-  if (sb) sb.addEventListener("click", () => share({ url: publicUrl(pageUrl(p)), title: p.title, text: p.subtitle }));
+  if (sb) sb.addEventListener("click", () => share({ url: publicUrl(`p/${encodeURIComponent(p.slug)}/`), title: p.title, text: p.subtitle }));
 }
 
 /* ------------------------------------------------------------------ work */
@@ -190,7 +189,7 @@ function keyWork() {
     const n = (p.documents || []).length, f = (p.images || []).length, v = (p.videos || []).length;
     return [n ? `${n} file${n > 1 ? "s" : ""}` : "", f ? `${f} figure${f > 1 ? "s" : ""}` : "", v ? `${v} video${v > 1 ? "s" : ""}` : "", p.terrain ? "3D model" : ""].filter(Boolean).join(" · ");
   };
-  const card = (p, i) => `<a class="key-card k${i + 1}" href="${pageUrl(p)}" data-cat="${esc(p.category)}">
+  const card = (p, i) => `<a class="key-card k${i + 1}" href="${pageUrl(p.slug)}" data-cat="${esc(p.category)}">
       <div class="kimg">${p.cover ? `<img src="${esc(p.cover.thumb || p.cover.src)}" alt="" loading="${i ? "lazy" : "eager"}">` : ""}</div>
       <div class="ktxt"><span class="ktag">Major project</span><span class="kicker">${esc(kick(p))}</span><h3>${esc(p.title)}</h3>${p.subtitle ? `<p>${esc(p.subtitle)}</p>` : ""}
         <span class="kfoot"><span>${esc(month(p.date))}</span>${counts(p) ? `<span>${esc(counts(p))}</span>` : ""}</span></div></a>`;
@@ -208,12 +207,12 @@ function work() {
   const featured = list.filter((p) => p.featured).slice(0, 6);
   const rest = list.filter((p) => !featured.includes(p));
   const cats = [...new Set(list.map((p) => p.category))];
-  const card = (p) => `<a class="feature" href="${pageUrl(p)}" data-slug="${esc(p.slug)}" data-cat="${esc(p.category)}">
+  const card = (p) => `<a class="feature" href="${pageUrl(p.slug)}" data-slug="${esc(p.slug)}" data-cat="${esc(p.category)}">
       <div class="img">${p.cover ? `<img src="${esc(p.cover.thumb || p.cover.src)}" alt="" loading="lazy">` : ""}</div>
       <div class="txt"><span class="where">${where(p)}</span><h3>${esc(p.title)}</h3><p>${esc(p.subtitle)}</p>${more(p)}</div></a>`;
   const more = (p) => { const f = (p.facts || []).slice(0, 3); return `<div class="more"><div>${f.length ? `<ul>${f.map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join("")}</ul>` : ""}<span class="hint"><i aria-hidden="true">&#8599;</i>Quick view &middot; ${p.documents && p.documents.length ? `${p.documents.length} file${p.documents.length > 1 ? "s" : ""}` : "open the page"}</span></div></div>`; };
   const code = (p) => (String(p.course || "").match(/GEO\s?\d+E?/) || [""])[0];
-  const row = (p) => `<a class="index-row" href="${pageUrl(p)}" data-slug="${esc(p.slug)}" data-cat="${esc(p.category)}">
+  const row = (p) => `<a class="index-row" href="${pageUrl(p.slug)}" data-slug="${esc(p.slug)}" data-cat="${esc(p.category)}">
       ${p.cover ? `<span class="thumb"><img src="${esc(p.cover.thumb || p.cover.src)}" alt="" loading="lazy"></span>` : `<span class="thumb typo">${code(p) ? esc(code(p)) : MARK_SAT}</span>`}
       <span class="when">${month(p.date)}</span>
       <span class="title">${esc(p.title)}<small>${esc(p.course || p.subtitle)}</small></span>
@@ -238,7 +237,7 @@ function repositories() {
   const pages = new Set(D.projects.map((p) => p.slug));
   return `<div class="repos" id="code"><div class="repos-head"><h3>Code on GitHub</h3><a href="https://github.com/${esc(S.github)}" rel="me noopener">github.com/${esc(S.github)}</a></div>
     <ul>${list.map((r) => { const u = `https://github.com/${S.github}/${r.name}`; return `<li><div><a class="repo-name" href="${esc(u)}" rel="noopener">${esc(r.name)}</a><p>${esc(r.text)}</p></div>
-      <span class="repo-facts">${esc(r.facts || "")}</span><span class="repo-links">${r.page && pages.has(r.page) ? `<a href="project.html?p=${encodeURIComponent(r.page)}">Project page</a>` : ""}<a href="${esc(u)}" rel="noopener">Repository</a></span></li>`; }).join("")}</ul></div>`;
+      <span class="repo-facts">${esc(r.facts || "")}</span><span class="repo-links">${r.page && pages.has(r.page) ? `<a href="${pageUrl(r.page)}">Project page</a>` : ""}<a href="${esc(u)}" rel="noopener">Repository</a></span></li>`; }).join("")}</ul></div>`;
 }
 function wireWork() {
   const btns = $$("#work .filters button");
@@ -287,8 +286,8 @@ function quickView(p) {
       ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
       ${facts.length ? `<ul class="qv-facts">${facts.map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join("")}</ul>` : ""}
       <div class="qv-actions">
-        <a class="btn green open-full" href="${pageUrl(p)}">Open the full page</a>
-        ${p.links && p.links.length ? `<a class="btn line" href="${esc(p.links[0][1])}">${esc(p.links[0][0])}</a>` : ""}
+        <a class="btn green open-full" href="${pageUrl(p.slug)}">Open the full page</a>
+        ${p.links && p.links.length ? `<a class="btn line" href="${esc(siteLink(p.links[0][1]))}">${esc(p.links[0][0])}</a>` : ""}
         <button class="btn line share-p" type="button">${ICON.share}<span>Share</span></button>
         ${meta ? `<span class="note-small">${esc(meta)}</span>` : ""}
       </div>
@@ -296,7 +295,7 @@ function quickView(p) {
     </div>`;
   openDialog(dlg);
   dlg.addEventListener("close", () => dlg.remove());
-  $(".share-p", dlg).addEventListener("click", () => share({ url: publicUrl(pageUrl(p)), title: p.title, text: p.subtitle }));
+  $(".share-p", dlg).addEventListener("click", () => share({ url: publicUrl(`p/${encodeURIComponent(p.slug)}/`), title: p.title, text: p.subtitle }));
   $(".open-full", dlg).addEventListener("click", () => nameForTransition($(".qv-cover", dlg), "project-cover"));
 }
 
@@ -308,7 +307,7 @@ function studio() {
   const card = (p) => {
     const open = p.body || p.documents.length || p.images.length || (p.links && p.links.length);
     const inner = `<span class="chip on-dark">${esc(p.status || "In development")}</span><h3>${esc(p.title)}</h3><p>${esc(p.subtitle)}</p>${open ? `<span class="more">Open</span>` : ""}`;
-    return open ? `<a class="venture glass" href="${pageUrl(p)}" data-slug="${esc(p.slug)}">${inner}</a>` : `<div class="venture glass">${inner}</div>`;
+    return open ? `<a class="venture glass" href="${pageUrl(p.slug)}" data-slug="${esc(p.slug)}">${inner}</a>` : `<div class="venture glass">${inner}</div>`;
   };
   return `<section id="studio" class="studio-band"><img class="bg" src="${esc(bg)}" alt="" loading="lazy"><div class="wrap">
     <div class="section-head"><h2>${esc(S.studio_title || "Studio")}</h2><p>${esc(S.studio_text || "Things I am building outside the curriculum. Some are early, some are running; each card says which.")}</p></div>
@@ -336,8 +335,8 @@ function wireField() {
 /* ---------------------------------------------------------------- record */
 function record() {
   const edu = (S.education || []).map((e) => `<div class="edu"><h3>${esc(e.degree)}</h3><p class="school">${esc(e.school)}</p><p class="when">${esc(e.period)}</p>${e.notes ? `<p class="notes">${esc(e.notes)}</p>` : ""}</div>`).join("");
-  const tl = (S.milestones || []).map((m) => `<li><span class="when">${period(m.date, m.end)}</span><div><strong>${m.link ? `<a href="${esc(m.link)}">${esc(m.title)}</a>` : esc(m.title)}</strong>${m.text ? `<div class="what">${esc(m.text)}</div>` : ""}</div></li>`).join("");
-  const courses = (S.coursework || []).map((g, i) => `<details class="acc"${i === 0 ? " open" : ""}><summary>${esc(g.area)}<small>${g.courses.length} course${g.courses.length > 1 ? "s" : ""}</small></summary><div class="course-group"><ul>${g.courses.map(([c, n]) => { const pr = D.projects.find((p) => p.course_code && p.course_code.replace(/\s/g, "").includes(String(c).replace(/\s/g, ""))); return `<li>${pr ? `<a href="${pageUrl(pr)}">${esc(n)}</a><span class="has-proj">Project</span>` : `<span>${esc(n)}</span>`}</li>`; }).join("")}</ul></div></details>`).join("");
+  const tl = (S.milestones || []).map((m) => `<li><span class="when">${period(m.date, m.end)}</span><div><strong>${m.link ? `<a href="${esc(siteLink(m.link))}">${esc(m.title)}</a>` : esc(m.title)}</strong>${m.text ? `<div class="what">${esc(m.text)}</div>` : ""}</div></li>`).join("");
+  const courses = (S.coursework || []).map((g, i) => `<details class="acc"${i === 0 ? " open" : ""}><summary>${esc(g.area)}<small>${g.courses.length} course${g.courses.length > 1 ? "s" : ""}</small></summary><div class="course-group"><ul>${g.courses.map(([c, n]) => { const pr = D.projects.find((p) => p.course_code && p.course_code.replace(/\s/g, "").includes(String(c).replace(/\s/g, ""))); return `<li>${pr ? `<a href="${pageUrl(pr.slug)}">${esc(n)}</a><span class="has-proj">Project</span>` : `<span>${esc(n)}</span>`}</li>`; }).join("")}</ul></div></details>`).join("");
   const skills = (S.skills || []).map((s) => `<div><h4>${esc(s.area)}</h4><p>${esc(s.text)}</p></div>`).join("");
   const langs = (S.languages || []).map(([l, v]) => `<div><h4>${esc(l)}</h4><p>${esc(v)}</p></div>`).join("");
   return `<section id="record" class="section"><div class="wrap">

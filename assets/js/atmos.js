@@ -125,6 +125,22 @@ const FS = `
 precision mediump float; varying vec3 vc; varying float va; uniform float alpha;
 void main() { vec2 d = gl_PointCoord - 0.5; float r2 = dot(d, d); if (r2 > 0.25) discard; gl_FragColor = vec4(vc, alpha * va * smoothstep(0.25, 0.1, r2)); }`;
 
+// true when nothing but the page's own background lies over an element of the background layer
+const LAYOUT = "html, body, main, section, footer, .wrap, .atmos, .atmos *";
+function isClear(el) {
+  const r = el.getBoundingClientRect();
+  if (!r.width || !r.height) return false;
+  for (const x of [r.left + 2, (r.left + r.right) / 2, r.right - 2]) for (const y of [r.top + 2, (r.top + r.bottom) / 2, r.bottom - 2]) {
+    let hit = document.elementFromPoint(x, y);
+    if (hit && !hit.matches(LAYOUT)) return false;
+    for (; hit && !hit.matches("html, body"); hit = hit.parentElement) {   // a dark panel is a layout box too, but not see-through
+      const c = getComputedStyle(hit);
+      if (c.backgroundImage !== "none" || !/, 0\)$|transparent/.test(c.backgroundColor)) return false;
+    }
+  }
+  return true;
+}
+
 async function cloud(canvas, labelEl) {
   if (RM && SMALL) return null;
   const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false, powerPreference: "low-power", preserveDrawingBuffer: false });
@@ -152,7 +168,7 @@ async function cloud(canvas, labelEl) {
   resize(); addEventListener("resize", resize);
 
   const weights = [1, 0, 0];
-  let current = "";
+  let current = "", shown = false, hide = 0, looks = 0;
   return {
     draw(t, target, scrollY) {
       const ti = ORDER.indexOf(target);
@@ -173,12 +189,13 @@ async function cloud(canvas, labelEl) {
       gl.uniform1f(U.alpha, (wide ? 0.56 : 0.3) * (document.body.classList.contains("home") ? 1 : 0.62));
       gl.drawArrays(gl.POINTS, 0, N);
       if (target !== current && labelEl) {
-        current = target;
+        current = target; shown = false; clearTimeout(hide);
         labelEl.classList.remove("on");
-        setTimeout(() => { labelEl.innerHTML = `<b>${SHAPES[target].label}</b>${SHAPES[target].note}`; labelEl.classList.add("on");
-          // a caption for the change, not a fixture: it fades once read, so it never sits half-hidden behind the cards
-          clearTimeout(labelEl._hide); labelEl._hide = setTimeout(() => labelEl.classList.remove("on"), 6500); }, 500);
-      }
+        // a caption for the change, not a fixture: it fades once read, and it gives way to any card or text that comes over it
+        hide = setTimeout(() => { labelEl.innerHTML = `<b>${SHAPES[target].label}</b>${SHAPES[target].note}`; shown = true;
+          labelEl.classList.toggle("on", isClear(labelEl));
+          hide = setTimeout(() => { shown = false; labelEl.classList.remove("on"); }, 6500); }, 500);
+      } else if (shown && ++looks % 6 === 0) labelEl.classList.toggle("on", isClear(labelEl));
     },
   };
 }

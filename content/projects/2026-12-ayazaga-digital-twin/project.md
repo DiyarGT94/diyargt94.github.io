@@ -6,6 +6,7 @@ course: GEO 4901E Design Project I (graduation thesis)
 links:
   - Open the web version of the campus app | apps/ayazaga/
 files:
+  - Thesis_Report-1_2026-12.pdf | Graduation project, report 1: first semester (December 2026)
   - flight-simulator-demo.mp4 | Fixed-wing flight mode over the campus twin — screen recording of our CesiumJS prototype, December 2026
   - Thesis_Literature-Matrix_35-Sources.xlsx | Literature matrix — 35 sources read for the thesis
 term: Fall 2026 — continues in spring 2027
@@ -26,7 +27,7 @@ facts:
   - Nadir flight at 80 m | 2.2 cm ground sampling distance
   - Facade images at 30 m | 0.8 cm resolution, about 1.4 cm depth precision per stereo pair
   - Target for the exterior model | 10 cm in 3D at independent GNSS-RTK check points
-  - Report, version 3 | 76 pages, 24 figures, 17 tables, 25 equations, 31 references
+  - Report 1, first semester | 59 pages, 25 figures, 10 tables, 15 equations, 22 references
 captions:
   - 01-campus-overview.jpg | The prototype: campus mesh streamed as 3D Tiles in CesiumJS
   - 02-walk-mode.jpg | Walk mode at street level
@@ -34,15 +35,14 @@ captions:
   - 04-distance-measurement.jpg | Three-dimensional distance measurement
   - 05-coordinate-readout.jpg | Coordinate read-out against the control points
   - 06-first-person-view.jpg | First-person view
-  - 07-end-to-end-workflow.png | Proposed end-to-end workflow, from acquisition to a web twin with an uncertainty on every result
+  - 07-end-to-end-workflow.png | Workflow from photogrammetric acquisition to the web twin, with a computation tier on the original data
   - 08-platform-architecture.png | Two-tier platform: indicative browser measurement and computation on the original data
-  - 09-accuracy-targets.png | Accuracy targets for independent check points
   - 10-control-points.png | The 61 campus control points: plan view coloured by height, and the distribution of heights
-  - 11-datum-shift.png | Control point N1001 read in TM30 and in UTM zone 35N — the same numbers, 252 km apart
+  - 11-datum-shift.png | Control point N1001 read in TUREF/TM30 and in UTM zone 35N: the same numbers, 252 km apart (outlines: Natural Earth)
   - 12-solar-geometry.png | Sun elevation at the pilot building: daily course on three dates, and at solar noon over the year with the 30° limit for photo flights
-  - 13-reported-accuracies.png | Accuracies reported in the core sources, the basis for the targets
+  - 13-reported-accuracies.png | Accuracies reported in the core sources. Definitions and test conditions differ, so they show orders of magnitude, not a ranking
   - 14-work-plan.png | Eight work packages over the fourteen weeks of the second semester
-  - 15-location-map.png | The campus in Türkiye, its control points and building entries
+  - 15-location-map.jpg | Istanbul, the campus, and the campus orthophoto with the 61 control points and the pilot building (data: Natural Earth, © OpenStreetMap contributors)
   - 16-point-cloud.jpg | Point-cloud layer over the stadium and the faculties
   - 17-building-search.jpg | Building search: the Civil Engineering Faculty with its attributes
   - 18-control-point-overlay.jpg | All 61 control points on the campus model after the correction
@@ -53,6 +53,7 @@ captions:
   - 23-multirotor-mode.jpg | First-person multirotor mode with a head-up display
   - 24-fixed-wing-mode.jpg | Simplified fixed-wing mode
   - 25-orthophoto-qgis.jpg | The campus orthophoto over OpenStreetMap in QGIS
+  - 26-camera-arrangements.png | Camera arrangements in close-range photogrammetry: the normal case with parallel axes and the convergent case
 hide: [ayazaga-campus-mesh-200k.stl]
 cv_section: thesis
 cv_order: 1
@@ -100,7 +101,9 @@ The 7.652 m² gap is four times its standard deviation, so it is systematic: the
 
 ## Planning the acquisitions
 
-Photogrammetric theory was used to plan captures for a pilot building before anyone flies.
+Photogrammetric theory was used to plan captures for a pilot building before anyone flies. Flight strips and facade strips follow the normal case, with parallel camera axes. The oblique images and those at building corners are convergent: their rays meet at a larger angle, they tie roofs to facades, and they strengthen the calibration of the camera.
+
+![Camera arrangements: normal and convergent case](26-camera-arrangements.png)
 
 | Block | Distance | Ground sampling distance | Depth precision, one pair |
 | --- | --- | --- | --- |
@@ -111,7 +114,7 @@ Photogrammetric theory was used to plan captures for a pilot building before any
 
 The targets for the finished model follow from the accuracies reported in the literature: 5 cm in plan, 8 cm in height and 10 cm in 3D outside, 5 cm inside, all at independent check points.
 
-![Accuracies reported in the core sources](13-reported-accuracies.png)
+![Accuracies reported in the core sources; definitions and test conditions differ](13-reported-accuracies.png)
 
 ## Sun, shadow and roof planes
 
@@ -121,7 +124,7 @@ A twin that knows its latitude can also answer questions about light. At 41.10°
 
 This part is a plan, not a finished product. The second semester adds a computation tier behind the browser, so that indicative measurement on screen stays separate from computation on the original data. The planned services are roof solar potential, shading by new buildings and trees, daylight for property valuation, measurement for 3D cadastre, flight and survey planning, and virtual visits for restoration.
 
-![Proposed end-to-end workflow](07-end-to-end-workflow.png)
+![Workflow from acquisition to the web twin](07-end-to-end-workflow.png)
 
 Eight work packages cover fourteen weeks, with the Civil Engineering Faculty as the proposed pilot: at least five new GNSS-RTK check points, exterior and interior capture, registration to 3 cm, a building–floor–room data model and a validated solar module.
 
@@ -129,4 +132,4 @@ Eight work packages cover fourteen weeks, with the Civil Engineering Faculty as 
 
 The interactive model below is a lightweight version of the same survey: the photogrammetric surface model resampled to about 4 m with the orthophoto draped on it, at true vertical scale.
 
-> The full thesis report will be added here once it has been submitted and approved.
+> Report 1 in the Files panel covers the first semester. Report 2, the finished thesis, follows in spring 2027, after the fieldwork has tested the three hypotheses on the pilot building.

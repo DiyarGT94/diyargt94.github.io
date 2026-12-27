@@ -2,6 +2,12 @@
 // which scripts/build.py writes from the folders in content/.
 export const D = window.GT94 || null;
 export const S = (D && D.site) || {};
+const PREVIEW = !!(D && D.preview);
+
+// A project's own page. p/<name>/ has its own title and picture when the link is shared; the private
+// preview and a page opened straight from a folder have only project.html.
+export const pageUrl = (slug) => (PREVIEW || location.protocol === "file:" ? `project.html?p=${encodeURIComponent(slug)}` : `p/${encodeURIComponent(slug)}/`);
+export const siteLink = (u) => String(u || "").replace(/^project\.html\?p=([\w-]+)$/, (_, s) => pageUrl(s));
 
 // Course codes stay in the content files for reference, but the public pages show course names only.
 export const courseName = (s) => String(s || "").replace(/\bGEO\s?\d{3,4}E?\b\s*(and\s+)?/g, "").replace(/\s*;\s*/g, "; ").replace(/^[\s,;—–-]+|[\s,;—–-]+$/g, "").trim();
@@ -134,11 +140,26 @@ export function openDialog(dlg) {
 // Public address of a page. In a local preview (localhost or a file) the published
 // address from site.json is used, so a shared link always works for the person who gets it.
 export function publicUrl(rel) {
-  const local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const here = rel == null ? (location.pathname.split("/").pop() || "") + location.search : rel;
-  const base = local && S.site_url ? S.site_url.replace(/\/?$/, "/") : new URL("./", location.href).href;
-  return new URL(here, base).href;
+  const local = PREVIEW || location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const root = local && S.site_url ? S.site_url.replace(/\/?$/, "/") : new URL("./", document.baseURI).href;
+  if (rel == null) {   // the page that is open
+    const slug = new URLSearchParams(location.search).get("p") || document.documentElement.dataset.slug;
+    rel = slug ? `p/${encodeURIComponent(slug)}/` : (location.pathname.split("/").pop() || "").replace(/^index\.html$/, "");
+  }
+  return new URL(rel, root).href;
 }
+
+// The pages under p/ carry a <base> to the site's root, where a plain "#part" link would open the home page:
+// links to a part of the same page are followed here.
+if (document.querySelector("base[href]")) document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const id = decodeURIComponent(a.getAttribute("href").slice(1)), part = id && document.getElementById(id);
+  if (!part) return;
+  part.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  history.replaceState(history.state, "", `${location.pathname}${location.search}#${id}`);
+});
 
 // --------------------------------------------------------------- share sheet
 let qrLoading;

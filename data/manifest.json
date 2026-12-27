@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T14:02:58+00:00",
+ "generated": "2026-12-27T14:33:18+00:00",
  "site": {
   "name": "Diyar Öztürk",
   "handle": "GT94",
@@ -471,13 +471,12 @@
     "06-first-person-view.jpg",
     "07-end-to-end-workflow.png",
     "08-platform-architecture.png",
-    "09-accuracy-targets.png",
     "10-control-points.png",
     "11-datum-shift.png",
     "12-solar-geometry.png",
     "13-reported-accuracies.png",
     "14-work-plan.png",
-    "15-location-map.png",
+    "15-location-map.jpg",
     "16-point-cloud.jpg",
     "17-building-search.jpg",
     "18-control-point-overlay.jpg",
@@ -488,7 +487,9 @@
     "23-multirotor-mode.jpg",
     "24-fixed-wing-mode.jpg",
     "25-orthophoto-qgis.jpg",
+    "26-camera-arrangements.png",
     "Thesis_Literature-Matrix_35-Sources.xlsx",
+    "Thesis_Report-1_2026-12.pdf",
     "cover.jpg",
     "flight-simulator-demo.jpg",
     "flight-simulator-demo.mp4"
@@ -525,8 +526,8 @@
      "10 cm in 3D at independent GNSS-RTK check points"
     ],
     [
-     "Report, version 3",
-     "76 pages, 24 figures, 17 tables, 25 equations, 31 references"
+     "Report 1, first semester",
+     "59 pages, 25 figures, 10 tables, 15 equations, 22 references"
     ]
    ],
    "links": [
@@ -545,22 +546,22 @@
    "cv_order": 1,
    "cv_title": "Investigation of the Potential Use of Photogrammetrically Generated Data for Digital Twin Creation: The Case of ITU Ayazağa Campus",
    "cv_sub": "Two-student team; advisor Prof. Dr. Dursun Zafer Şeker",
-   "body": "Digital twins of university campuses need geometry that is current, measurable and tied to a geodetic reference. The thesis asks how far photogrammetric products derived from UAV and close-range imagery can carry that role for Istanbul Technical University's Ayazağa campus, how exterior and interior spaces can be combined, and how the result can be delivered on the web.\n\n## What the prototype does\n\nThe CesiumJS prototype streams the June 2026 campus products — textured mesh, point cloud and orthophoto — as 3D Tiles and adds the tools a reviewer needs to test them: building search, coordinate read-out, three-dimensional distance, area and angle measurement, and walking, multirotor and fixed-wing modes for moving through the scene.\n\n![All 61 campus control points placed on the photogrammetric model after the correction](18-control-point-overlay.jpg)\n\n## An audit that moved 61 points by 252 km\n\nAuditing the prototype mattered as much as building it. The control-point layer had placed all 61 campus control points about 252 km to the west, because TUREF/TM30 coordinates had been read as UTM zone 35N. The coordinates themselves were right; only the zone they were read in was wrong. After the correction, the displayed Earth-centred coordinates agreed with the reference to better than 1 mm.\n\n![The same coordinates read in two projections: 252 km apart](11-datum-shift.png)\n\n## Measuring a facade in the browser\n\nOne facade of the Civil Engineering Faculty was measured four ways and the results were checked against each other.\n\n| Quantity | Result | Check |\n| --- | --- | --- |\n| Length and height | 36.076 m and 14.176 m | Polylines along the base and the edge |\n| True 3D area | 503.761 m² | Four-vertex polygon, triangle fan |\n| Rectangle from the two lengths | 511.413 m² | Polygon 1.50 % smaller |\n| Uncertainty of the rectangle | 1.94 m² | 5 cm per picked length |\n| Edge angle | 89.4004° | 0.60° from vertical, 0.15 m over the height |\n| Mean storey height | 3.54 m | Four storeys below the parapet |\n\nThe 7.652 m² gap is four times its standard deviation, so it is systematic: the vertices were picked slightly inside the outline. That is exactly the kind of statement a twin should make by itself, next to every number it shows.\n\n![Length: 36.076 m](19-facade-length.jpg) ![Height: 14.176 m](20-facade-height.jpg)\n\n![True 3D area: 503.761 m²](21-facade-area-result.jpg) ![Edge angle: 89.4004°](22-facade-angle.jpg)\n\n## Planning the acquisitions\n\nPhotogrammetric theory was used to plan captures for a pilot building before anyone flies.\n\n| Block | Distance | Ground sampling distance | Depth precision, one pair |\n| --- | --- | --- | --- |\n| Nadir UAV | 80 m | 2.2 cm | 5.5 cm |\n| Oblique UAV, 45° | 113 m slant | 4.4 cm | — |\n| Facade, close range | 30 m | 0.82 cm | 1.4 cm |\n| Interior, terrestrial | 4 m | 0.11 cm | 0.18 cm |\n\nThe targets for the finished model follow from the accuracies reported in the literature: 5 cm in plan, 8 cm in height and 10 cm in 3D outside, 5 cm inside, all at independent check points.\n\n![Accuracies reported in the core sources](13-reported-accuracies.png)\n\n## Sun, shadow and roof planes\n\nA twin that knows its latitude can also answer questions about light. At 41.10° N the sun culminates at 72.3° on 21 June, at about 49° at the equinoxes and at 25.5° on 21 December, so the 14.18 m facade measured above casts noon shadows of 4.5 m, 12.4 m and 29.8 m. The same computation schedules the UAV flights: the national regulation asks for a sun more than 30° high, which at noon holds from late January to mid-November. The small model under this text lets you try any day and hour.\n\n## From prototype to public service\n\nThis part is a plan, not a finished product. The second semester adds a computation tier behind the browser, so that indicative measurement on screen stays separate from computation on the original data. The planned services are roof solar potential, shading by new buildings and trees, daylight for property valuation, measurement for 3D cadastre, flight and survey planning, and virtual visits for restoration.\n\n![Proposed end-to-end workflow](07-end-to-end-workflow.png)\n\nEight work packages cover fourteen weeks, with the Civil Engineering Faculty as the proposed pilot: at least five new GNSS-RTK check points, exterior and interior capture, registration to 3 cm, a building–floor–room data model and a validated solar module.\n\n![Work plan for spring 2027](14-work-plan.png)\n\nThe interactive model below is a lightweight version of the same survey: the photogrammetric surface model resampled to about 4 m with the orthophoto draped on it, at true vertical scale.\n\n> The full thesis report will be added here once it has been submitted and approved.",
+   "body": "Digital twins of university campuses need geometry that is current, measurable and tied to a geodetic reference. The thesis asks how far photogrammetric products derived from UAV and close-range imagery can carry that role for Istanbul Technical University's Ayazağa campus, how exterior and interior spaces can be combined, and how the result can be delivered on the web.\n\n## What the prototype does\n\nThe CesiumJS prototype streams the June 2026 campus products — textured mesh, point cloud and orthophoto — as 3D Tiles and adds the tools a reviewer needs to test them: building search, coordinate read-out, three-dimensional distance, area and angle measurement, and walking, multirotor and fixed-wing modes for moving through the scene.\n\n![All 61 campus control points placed on the photogrammetric model after the correction](18-control-point-overlay.jpg)\n\n## An audit that moved 61 points by 252 km\n\nAuditing the prototype mattered as much as building it. The control-point layer had placed all 61 campus control points about 252 km to the west, because TUREF/TM30 coordinates had been read as UTM zone 35N. The coordinates themselves were right; only the zone they were read in was wrong. After the correction, the displayed Earth-centred coordinates agreed with the reference to better than 1 mm.\n\n![The same coordinates read in two projections: 252 km apart](11-datum-shift.png)\n\n## Measuring a facade in the browser\n\nOne facade of the Civil Engineering Faculty was measured four ways and the results were checked against each other.\n\n| Quantity | Result | Check |\n| --- | --- | --- |\n| Length and height | 36.076 m and 14.176 m | Polylines along the base and the edge |\n| True 3D area | 503.761 m² | Four-vertex polygon, triangle fan |\n| Rectangle from the two lengths | 511.413 m² | Polygon 1.50 % smaller |\n| Uncertainty of the rectangle | 1.94 m² | 5 cm per picked length |\n| Edge angle | 89.4004° | 0.60° from vertical, 0.15 m over the height |\n| Mean storey height | 3.54 m | Four storeys below the parapet |\n\nThe 7.652 m² gap is four times its standard deviation, so it is systematic: the vertices were picked slightly inside the outline. That is exactly the kind of statement a twin should make by itself, next to every number it shows.\n\n![Length: 36.076 m](19-facade-length.jpg) ![Height: 14.176 m](20-facade-height.jpg)\n\n![True 3D area: 503.761 m²](21-facade-area-result.jpg) ![Edge angle: 89.4004°](22-facade-angle.jpg)\n\n## Planning the acquisitions\n\nPhotogrammetric theory was used to plan captures for a pilot building before anyone flies. Flight strips and facade strips follow the normal case, with parallel camera axes. The oblique images and those at building corners are convergent: their rays meet at a larger angle, they tie roofs to facades, and they strengthen the calibration of the camera.\n\n![Camera arrangements: normal and convergent case](26-camera-arrangements.png)\n\n| Block | Distance | Ground sampling distance | Depth precision, one pair |\n| --- | --- | --- | --- |\n| Nadir UAV | 80 m | 2.2 cm | 5.5 cm |\n| Oblique UAV, 45° | 113 m slant | 4.4 cm | — |\n| Facade, close range | 30 m | 0.82 cm | 1.4 cm |\n| Interior, terrestrial | 4 m | 0.11 cm | 0.18 cm |\n\nThe targets for the finished model follow from the accuracies reported in the literature: 5 cm in plan, 8 cm in height and 10 cm in 3D outside, 5 cm inside, all at independent check points.\n\n![Accuracies reported in the core sources; definitions and test conditions differ](13-reported-accuracies.png)\n\n## Sun, shadow and roof planes\n\nA twin that knows its latitude can also answer questions about light. At 41.10° N the sun culminates at 72.3° on 21 June, at about 49° at the equinoxes and at 25.5° on 21 December, so the 14.18 m facade measured above casts noon shadows of 4.5 m, 12.4 m and 29.8 m. The same computation schedules the UAV flights: the national regulation asks for a sun more than 30° high, which at noon holds from late January to mid-November. The small model under this text lets you try any day and hour.\n\n## From prototype to public service\n\nThis part is a plan, not a finished product. The second semester adds a computation tier behind the browser, so that indicative measurement on screen stays separate from computation on the original data. The planned services are roof solar potential, shading by new buildings and trees, daylight for property valuation, measurement for 3D cadastre, flight and survey planning, and virtual visits for restoration.\n\n![Workflow from acquisition to the web twin](07-end-to-end-workflow.png)\n\nEight work packages cover fourteen weeks, with the Civil Engineering Faculty as the proposed pilot: at least five new GNSS-RTK check points, exterior and interior capture, registration to 3 cm, a building–floor–room data model and a validated solar module.\n\n![Work plan for spring 2027](14-work-plan.png)\n\nThe interactive model below is a lightweight version of the same survey: the photogrammetric surface model resampled to about 4 m with the orthophoto draped on it, at true vertical scale.\n\n> Report 1 in the Files panel covers the first semester. Report 2, the finished thesis, follows in spring 2027, after the fieldwork has tested the three hypotheses on the pilot building.",
    "cover": {
     "src": "content/projects/2026-12-ayazaga-digital-twin/cover.jpg",
-    "thumb": "data/thumbs/ba090f2faffb74-900.jpg",
+    "thumb": "data/thumbs/935adb1297c617-900.jpg",
     "size": [
-     1600,
-     945
+     1700,
+     833
     ]
    },
    "images": [
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/01-campus-overview.jpg",
-     "thumb": "data/thumbs/69bbe8c135b1b5-900.jpg",
+     "thumb": "data/thumbs/2f9d6aeae61aa7-900.jpg",
      "size": [
-      2000,
-      1181
+      1700,
+      975
      ],
      "caption": "The prototype: campus mesh streamed as 3D Tiles in CesiumJS"
     },
@@ -611,12 +612,12 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/07-end-to-end-workflow.png",
-     "thumb": "data/thumbs/6a48d5edae8fb4-900.jpg",
+     "thumb": "data/thumbs/251662c610948a-900.jpg",
      "size": [
-      1710,
-      1005
+      1883,
+      766
      ],
-     "caption": "Proposed end-to-end workflow, from acquisition to a web twin with an uncertainty on every result"
+     "caption": "Workflow from photogrammetric acquisition to the web twin, with a computation tier on the original data"
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/08-platform-architecture.png",
@@ -626,15 +627,6 @@
       1060
      ],
      "caption": "Two-tier platform: indicative browser measurement and computation on the original data"
-    },
-    {
-     "src": "content/projects/2026-12-ayazaga-digital-twin/09-accuracy-targets.png",
-     "thumb": "data/thumbs/b017945bbeba78-900.jpg",
-     "size": [
-      2000,
-      840
-     ],
-     "caption": "Accuracy targets for independent check points"
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/10-control-points.png",
@@ -647,19 +639,19 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/11-datum-shift.png",
-     "thumb": "data/thumbs/28991a37d9f482-900.jpg",
+     "thumb": "data/thumbs/784999dc100f3f-900.jpg",
      "size": [
-      1890,
-      990
+      1611,
+      727
      ],
-     "caption": "Control point N1001 read in TM30 and in UTM zone 35N — the same numbers, 252 km apart"
+     "caption": "Control point N1001 read in TUREF/TM30 and in UTM zone 35N: the same numbers, 252 km apart (outlines: Natural Earth)"
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/12-solar-geometry.png",
-     "thumb": "data/thumbs/84007099bddfd4-900.jpg",
+     "thumb": "data/thumbs/8b0bf1ae045fb6-900.jpg",
      "size": [
-      1890,
-      825
+      1818,
+      779
      ],
      "caption": "Sun elevation at the pilot building: daily course on three dates, and at solar noon over the year with the 30° limit for photo flights"
     },
@@ -670,25 +662,25 @@
       1890,
       900
      ],
-     "caption": "Accuracies reported in the core sources, the basis for the targets"
+     "caption": "Accuracies reported in the core sources. Definitions and test conditions differ, so they show orders of magnitude, not a ranking"
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/14-work-plan.png",
-     "thumb": "data/thumbs/b5522b0d8b5c33-900.jpg",
+     "thumb": "data/thumbs/3727433a92ab8a-900.jpg",
      "size": [
-      1890,
-      885
+      1818,
+      766
      ],
      "caption": "Eight work packages over the fourteen weeks of the second semester"
     },
     {
-     "src": "content/projects/2026-12-ayazaga-digital-twin/15-location-map.png",
-     "thumb": "data/thumbs/e68832636aaa28-900.jpg",
+     "src": "content/projects/2026-12-ayazaga-digital-twin/15-location-map.jpg",
+     "thumb": "data/thumbs/488f9dcfa37966-900.jpg",
      "size": [
-      1890,
-      960
+      1883,
+      1097
      ],
-     "caption": "The campus in Türkiye, its control points and building entries"
+     "caption": "Istanbul, the campus, and the campus orthophoto with the 61 control points and the pilot building (data: Natural Earth, © OpenStreetMap contributors)"
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/16-point-cloud.jpg",
@@ -779,9 +771,28 @@
       1078
      ],
      "caption": "The campus orthophoto over OpenStreetMap in QGIS"
+    },
+    {
+     "src": "content/projects/2026-12-ayazaga-digital-twin/26-camera-arrangements.png",
+     "thumb": "data/thumbs/5ddf6d2f3f46c5-900.jpg",
+     "size": [
+      1818,
+      896
+     ],
+     "caption": "Camera arrangements in close-range photogrammetry: the normal case with parallel axes and the convergent case"
     }
    ],
    "documents": [
+    {
+     "src": "content/projects/2026-12-ayazaga-digital-twin/Thesis_Report-1_2026-12.pdf",
+     "name": "Thesis_Report-1_2026-12.pdf",
+     "title": "Graduation project, report 1: first semester (December 2026)",
+     "ext": "PDF",
+     "bytes": 9724561,
+     "kind": "report",
+     "pages": 59,
+     "thumb": "data/thumbs/a703b2b94f92a5-420.jpg"
+    },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/Thesis_Literature-Matrix_35-Sources.xlsx",
      "name": "Thesis_Literature-Matrix_35-Sources.xlsx",
