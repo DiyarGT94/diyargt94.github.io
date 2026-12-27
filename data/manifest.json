@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T15:36:20+00:00",
+ "generated": "2026-12-27T15:37:04+00:00",
  "site": {
   "name": "Diyar Öztürk",
   "handle": "GT94",
@@ -403,6 +403,7 @@
    "DiyarGT94",
    "diyargt94.github.io",
    "geomatics-coursework",
+   "gt94-rtk",
    "hamle"
   ],
   "repositories": [
@@ -1291,6 +1292,10 @@
     [
      "Try the phone screens",
      "apps/rtk/phone.html"
+    ],
+    [
+     "Source code and tests on GitHub",
+     "https://github.com/DiyarGT94/gt94-rtk"
     ],
     [
      "Where it will be used: the RTK tractor",
@@ -7002,6 +7007,12 @@
    "text": "The chess coach: reads a game, judges every move with Stockfish and explains it in Turkish or English.",
    "facts": "JavaScript, 23 tests",
    "page": "2026-12-hamle-chess-coach"
+  },
+  {
+   "name": "gt94-rtk",
+   "text": "Geodazi: static points, RTK and network adjustment in the browser, checked against CSRS-PPP, AUSPOS and PROJ.",
+   "facts": "JavaScript, 27 tests",
+   "page": "2026-12-rtk-gnss"
   },
   {
    "name": "geomatics-coursework",
