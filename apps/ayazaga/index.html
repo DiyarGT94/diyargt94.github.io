@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://*.cesium.com; font-src 'self' data:; connect-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://*.cesium.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>ITU Ayazağa campus digital twin (web version)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Web version of the CesiumJS prototype from Diyar Öztürk's ITU graduation project.">
+    <script src="lib/cesium/Cesium.js"></script>
+    <link href="lib/cesium/Widgets/widgets.css" rel="stylesheet">
+    <link rel="stylesheet" href="lib/leaflet/leaflet.css"/>
+    <script src="lib/leaflet/leaflet.js"></script>
+    <!-- YKN koordinat dönüşümü için isteğe bağlı; ana Cesium/Leaflet sistemi bundan bağımsız çalışır. -->
+    <script src="lib/proj4.min.js"></script>
+    <style>
+        html, body, #cesiumContainer { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #000; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.45); }
+        .glass-panel {
+            background: rgba(25, 25, 25, 0.65) !important;
+            backdrop-filter: blur(16px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5) !important;
+            border-radius: 14px;
+        }
+        #custom-toolbar-container { display: inline-flex; gap: 8px; margin-right: 5px; vertical-align: middle; }
+        .cesium-custom-panel { position: relative; display: flex; align-items: center; height: 32px; overflow: visible; }
+        .cesium-custom-btn {
+            width: 32px; height: 32px; display: flex; justify-content: center; align-items: center;
+            cursor: pointer; color: #fff; font-size: 16px; flex-shrink: 0; border-radius: 14px;
+            background: transparent; transition: background 0.3s;
+        }
+        .cesium-custom-btn:hover { background: rgba(0, 122, 204, 0.8); }
+        .expandable-content {
+            max-width: 0; opacity: 0; white-space: nowrap; transition: all 0.4s ease;
+            display: flex; align-items: center; padding: 0; overflow: hidden;
+        }
+        .cesium-custom-panel:hover .expandable-content,
+        .cesium-custom-panel:focus-within .expandable-content { max-width: 380px; opacity: 1; padding: 0 10px 0 5px; overflow: visible; }
+        .expandable-content input {
+            background: rgba(10, 10, 10, 0.6); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 10px; border-radius: 8px; font-size: 13px; outline: none; width: 100%;
+        }
+        #search-dropdown {
+            position: absolute; top: 32px; left: 0; width: 100%; max-height: 200px;
+            overflow-y: auto; overflow-x: hidden; display: none; z-index: 1000; padding: 5px; box-sizing: border-box;
+        }
+        .dropdown-item {
+            padding: 10px 12px; font-size: 12px; color: #eee; cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.05); font-family: sans-serif; transition: 0.2s;
+            border-radius: 6px; white-space: normal;
+        }
+        .dropdown-item:last-child { border-bottom: none; }
+        .dropdown-item:hover { background: rgba(0, 122, 204, 0.8); color: #fff; }
+        #layer-panel-box { align-items: flex-start; height: auto; overflow: visible; flex-direction: row; }
+        #layer-dropdown {
+            position: static; display: flex; flex-direction: column; gap: 8px;
+            width: auto; min-width: 0; max-width: 0; max-height: 32px; opacity: 0; overflow: hidden; padding: 0;
+            box-sizing: border-box;
+            transition: max-width 0.35s ease, max-height 0.35s ease, opacity 0.25s ease, padding 0.35s ease;
+        }
+        #layer-panel-box:hover #layer-dropdown { max-width: 280px; max-height: 560px; opacity: 1; padding: 7px 12px 10px 12px; overflow: visible; }
+        #layer-dropdown label { display: flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer; color: #eee; font-family: sans-serif; white-space: nowrap; }
+        #layer-dropdown input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; margin: 0; accent-color: #007acc; flex-shrink: 0; }
+        #info-side-panel {
+            position: absolute; top: 52px; right: 8px; width: 340px; max-height: calc(100vh - 140px);
+            overflow-y: auto; overflow-x: hidden; color: #fff; font-family: sans-serif; padding: 18px; z-index: 99;
+            display: none; border-radius: 12px;
+        }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 12px; }
+        .panel-header h3 { margin: 0; color: #38bdf8; font-size: 16px; font-weight: 600; }
+        .close-btn { cursor: pointer; font-size: 22px; color: #aaa; font-weight: bold; transition: 0.2s; }
+        .close-btn:hover { color: #ff4d4d; }
+        .info-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: #cbd5e1; }
+        .info-row span.val { color: #fff; font-weight: bold; text-align: right; }
+        #info-text { font-size: 12.5px; color: #e2e8f0; margin-top: 14px; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; text-align: justify; }
+        #minimap-container {
+            position: absolute; top: 15px; left: 15px; width: 220px; height: 119px;
+            overflow: hidden; pointer-events: none; padding: 0; margin: 0;
+            background: rgba(0, 0, 0, 0.38) !important;
+        }
+        #minimap { width: 100%; height: 100%; background: transparent; }
+        #minimap-stats-panel {
+            position: absolute; top: 144px; left: 15px; width: 220px;
+            padding: 8px 10px; color: #cbd5e1; font-family: monospace; font-size: 11px; z-index: 100; box-sizing: border-box;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        /* === EK MODÜLLER: mevcut glass-panel tasarım diline uyumlu === */
+        .tool-expand {
+            position: absolute; top: 38px; right: 0; z-index: 1002;
+            width: 0; max-height: 0; opacity: 0; overflow: hidden;
+            padding: 0; box-sizing: border-box; pointer-events: none;
+            transition: width .25s ease, max-height .25s ease, opacity .2s ease, padding .25s ease;
+        }
+        .tool-panel:hover .tool-expand, .tool-panel:focus-within .tool-expand,
+        .tool-panel.open .tool-expand {
+            width: 340px; max-height: min(72vh, 650px); opacity: 1;
+            padding: 12px; overflow-y: auto; pointer-events: auto;
+        }
+        .tool-panel { position: relative; display: flex; align-items: center; height: 32px; }
+        .tool-head { display:flex; align-items:center; gap:8px; color:#fff; font:600 12px sans-serif; margin:0 0 9px; }
+        .tool-head .tool-icon { font-size:17px; }
+        .tool-body { color:#e2e8f0; font:12px/1.45 sans-serif; white-space:normal; }
+        .tool-body label { display:block; margin:7px 0; color:#e2e8f0; }
+        .tool-body input[type="text"], .tool-body input[type="number"], .tool-body select, .tool-body textarea {
+            width:100%; box-sizing:border-box; padding:7px 8px; border-radius:7px;
+            border:1px solid rgba(255,255,255,.2); background:rgba(0,0,0,.55); color:#fff;
+            outline:none; margin-top:4px; font:12px sans-serif;
+        }
+        .tool-body input[type="checkbox"] { accent-color:#38bdf8; margin-right:6px; }
+        .tool-btn { border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#fff;
+            padding:7px 9px; border-radius:7px; cursor:pointer; font:12px sans-serif; margin:3px 3px 3px 0; }
+        .tool-btn:hover, .tool-btn.active { background:rgba(0,122,204,.85); border-color:rgba(56,189,248,.8); }
+        .tool-note { color:#aab8c8; font-size:11px; line-height:1.45; margin:7px 0; }
+        .tool-value { color:#7dd3fc; font-weight:700; font-family:monospace; }
+        .tool-sep { height:1px; background:rgba(255,255,255,.12); margin:9px 0; }
+        #tool-status { color:#fbbf24; min-height:18px; font-size:11px; }
+        #nav-hud { position:absolute; top:15px; left:50%; transform:translateX(-50%); z-index:98;
+            display:none; padding:9px 13px; color:#fff; font:12px/1.5 monospace; min-width:270px; text-align:center; }
+        #nav-hud strong { color:#7dd3fc; }
+        #nav-hud .hint { color:#cbd5e1; font:11px sans-serif; }
+        #ykn-file { display:none; }
+        .epoch-row { display:flex; justify-content:space-between; gap:8px; border-bottom:1px solid rgba(255,255,255,.08); padding:6px 0; }
+        .epoch-row span:last-child { color:#7dd3fc; text-align:right; }
+        #ykn-summary { font:11px/1.5 monospace; color:#cbd5e1; margin-top:7px; }
+        /* Google Earth tarzı yeşil uçuş göstergeleri — yalnızca FPV/uçak modlarında görünür. */
+        #flight-hud {
+            position:absolute; top:14px; left:50%; transform:translateX(-50%); z-index:110;
+            display:none; width:min(820px, calc(100vw - 28px)); box-sizing:border-box;
+            padding:10px 13px; color:#8dffae; background:rgba(0,16,5,.78) !important;
+            border:1px solid rgba(91,255,140,.62) !important; border-radius:10px;
+            box-shadow:0 0 18px rgba(0,255,100,.12), inset 0 0 18px rgba(0,255,100,.05);
+            font:12px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            pointer-events:none; text-shadow:0 0 5px rgba(70,255,120,.35);
+        }
+        .flight-hud-header { display:flex; justify-content:space-between; gap:12px; padding-bottom:7px; margin-bottom:8px; border-bottom:1px solid rgba(91,255,140,.35); letter-spacing:1px; }
+        .flight-hud-header strong { color:#b4ffc8; }
+        .flight-hud-grid { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:7px; }
+        .flight-hud-metric { min-width:0; padding:6px 7px; border:1px solid rgba(91,255,140,.25); border-radius:6px; background:rgba(0,40,12,.35); }
+        .flight-hud-metric small { display:block; color:#66d98d; font-size:9px; letter-spacing:1px; }
+        .flight-hud-metric strong { display:block; color:#b7ffc9; font-size:15px; white-space:nowrap; }
+        .flight-hud-horizon { position:relative; height:34px; margin:8px auto 5px; width:170px; overflow:hidden; border-top:1px solid rgba(91,255,140,.28); }
+        .flight-hud-horizon:before { content:""; position:absolute; left:25%; right:25%; top:16px; border-top:2px solid #74ff9c; box-shadow:0 0 7px #39ff78; }
+        .flight-hud-horizon:after { content:""; position:absolute; left:50%; top:8px; height:17px; border-left:1px solid #74ff9c; }
+        .flight-hud-footer { color:#65d98d; border-top:1px solid rgba(91,255,140,.25); padding-top:7px; margin-top:5px; font-size:10px; text-align:center; }
+        .flight-hud-alert { color:#ffe27a !important; }
+        @media (max-width:700px) {
+            #flight-hud { top:158px; width:calc(100vw - 20px); padding:7px; }
+            .flight-hud-grid { grid-template-columns:repeat(3, minmax(0,1fr)); gap:4px; }
+            .flight-hud-metric strong { font-size:12px; }
+        }
+
+        @media (max-width:700px) {
+            .tool-panel:hover .tool-expand, .tool-panel:focus-within .tool-expand, .tool-panel.open .tool-expand { width:min(320px, calc(100vw - 24px)); }
+            #nav-hud { top:165px; width:80%; min-width:0; }
+            #minimap-container { width:175px; height:95px; }
+            #minimap-stats-panel { top:120px; width:175px; }
+        }
+
+        .gt94-slot { position:fixed; left:15px; top:200px; z-index:95; }
+        @media (max-width:700px) { .gt94-slot { left:12px; top:172px; } }
+    </style>
+</head>
+<body>
+<div id="web-note" role="note" style="position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:2000;width:min(560px,calc(100vw - 24px));box-sizing:border-box;padding:10px 40px 10px 14px;border-radius:12px;background:rgba(8,26,30,.9);color:#e8f2f3;font:13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)">
+<strong>Web version.</strong> This page streams a lighter copy of the campus mesh (simplified to about 5&nbsp;m), so distances and areas measured here are approximate. The full-resolution data and the source code stay private. The interface is in Turkish. The base map comes from OpenStreetMap; everything else comes from this site.
+<a href="../../p/2026-12-ayazaga-digital-twin/" style="color:#8fd6ff">Back to the project page</a>
+<button type="button" aria-label="Close this note" onclick="document.getElementById('web-note').remove()" style="position:absolute;top:6px;right:8px;border:0;background:none;color:#e8f2f3;font-size:20px;line-height:1;cursor:pointer">&times;</button>
+</div>
+    <div id="cesiumContainer"></div>
+    <span data-gt94 class="gt94-slot"></span>
+    <div id="minimap-container" class="glass-panel"><div id="minimap"></div></div>
+    <div id="minimap-stats-panel" class="glass-panel">
+        <div>Yük: <span id="stat-height" style="color:#38bdf8; font-weight:bold;">-</span></div>
+        <div>Açı: <span id="stat-pitch" style="color:#38bdf8; font-weight:bold;">-</span></div>
+        <div>Ölçek: <span id="stat-scale" style="color:#38bdf8; font-weight:bold;">-</span></div>
+        <div style="display:none" id="minimap-calibration-value">ΔX: <span id="minimap-dx-label">-143.5</span> px</div>
+    </div>
+    <div id="custom-toolbar-container">
+        <div class="cesium-custom-panel glass-panel" id="search-panel-box" onmouseleave="fihristKapat()">
+            <div class="cesium-custom-btn" title="Yapı/Bina Ara">🏛️</div>
+            <div class="expandable-content">
+                <input type="text" id="searchInput" placeholder="Kampüste ara..." oninput="fihristFiltrele()" onfocus="fihristAcur()" onkeydown="if(event.key==='Enter') binayaGit()">
+                <div id="search-dropdown" class="glass-panel"></div>
+            </div>
+        </div>
+        <div class="cesium-custom-panel glass-panel" id="layer-panel-box">
+            <div id="layer-dropdown" class="glass-panel">
+                <label><input type="checkbox" id="chk_mesh" onchange="katmanDegistir()" checked> 3B Mesh Model (Yerel) <span style="color:#7dd3fc;font-size:10px;">[2026 Haziran]</span></label>
+                <label><input type="checkbox" id="chk_laz_local" onchange="katmanDegistir()"> Nokta Bulutu (Yerel) <span style="color:#7dd3fc;font-size:10px;">[2026 Haziran]</span></label>
+                <label><input type="checkbox" id="chk_laz" onchange="katmanDegistir()"> Nokta Bulutu (Ion) <span style="color:#7dd3fc;font-size:10px;">[2026 Haziran]</span></label>
+                <label><input type="checkbox" id="chk_tif" onchange="katmanDegistir()"> Ortofoto Harita (Ion) <span style="color:#7dd3fc;font-size:10px;">[2026 Haziran]</span></label>
+            </div>
+            <div class="cesium-custom-btn" title="Veri Katmanları">🗂️</div>
+        </div>
+
+        <div class="tool-panel cesium-custom-panel glass-panel" id="coord-tool-panel">
+            <div class="cesium-custom-btn" title="Koordinat ve teknik bilgi">📍</div>
+            <div class="tool-expand glass-panel">
+                <div class="tool-head"><span class="tool-icon">📍</span> NOKTA / KOORDİNAT OKU</div>
+                <div class="tool-body">
+                    <div class="tool-note">Nokta seç modunu açtıktan sonra model veya nokta bulutu üzerinde istediğin kadar tıklayabilirsin. Her tıklama numaralı kalıcı bir koordinat pini bırakır; sayfa yenilendiğinde de korunur.</div>
+                    <div>Enlem: <span class="tool-value" id="coord-lat">-</span></div>
+                    <div>Boylam: <span class="tool-value" id="coord-lon">-</span></div>
+                    <div>Yükseklik: <span class="tool-value" id="coord-h">-</span></div>
+                    <div>ECEF X/Y/Z: <span class="tool-value" id="coord-ecef">-</span></div>
+                    <button class="tool-btn" onclick="koordinatSecimModu()">📍 Çoklu pin bırakma modunu aç / kapat</button>
+                    <button class="tool-btn" onclick="koordinatKopyala()">Koordinatı kopyala</button>
+                    <button class="tool-btn" onclick="koordinatPinleriniTemizle()">Kayıtlı pinleri temizle</button>
+                    <div id="coord-pin-summary" class="tool-note">Kayıtlı koordinat pini: 0</div>
+                </div>
+            </div>
+        </div>
+        <div class="tool-panel cesium-custom-panel glass-panel" id="measure-tool-panel">
+            <div class="cesium-custom-btn" title="Mesafe, alan, açı ve hacim ölç">📐</div>
+            <div class="tool-expand glass-panel">
+                <div class="tool-head"><span class="tool-icon">📐</span> JEODEZİK / 3B ÖLÇÜM</div>
+                <div class="tool-body">
+                    <label>Ölçüm tipi
+                        <select id="measure-type">
+                            <option value="distance">3B mesafe / poliline</option>
+                            <option value="area">3B yüzey alanı / poligon (cephe dahil)</option>
+                            <option value="height">Yükseklik farkı</option>
+                            <option value="angle">Açı (3 nokta)</option>
+                            <option value="volume">Prizma hacmi (yaklaşık)</option>
+                        </select>
+                    </label>
+                    <div class="tool-note">Başlat → yüzeye tıklayarak noktaları seç → Bitir. Alan hesabı gerçek 3B Cartesian3 noktalarını kullanır; dikey cephe ve eğimli yüzeylerde yatay izdüşüm hatası yapmaz. Açı modunda her 3 tıklama yeni bir açı grubu oluşturur: 1-2-3, ardından 4-5-6 şeklinde.</div>
+                    <button class="tool-btn" onclick="olcumBaslat()">Başlat</button>
+                    <button class="tool-btn" onclick="olcumBitir()">Bitir / hesapla</button>
+                    <button class="tool-btn" onclick="olcumleriTemizle()">Temizle</button>
+                    <label id="volume-height-wrap" style="display:none;">Yüzey normaline dik prizma kalınlığı / yüksekliği (m)
+                        <input id="volume-height" type="number" min="0" step="0.01" value="1">
+                    </label>
+                    <div class="tool-sep"></div>
+                    <div id="tool-status">Ölçüm beklemede.</div>
+                    <div id="measure-result" class="tool-note">Sonuç burada gösterilir.</div>
+                </div>
+            </div>
+        </div>
+        <div class="tool-panel cesium-custom-panel glass-panel" id="ykn-tool-panel">
+            <div class="cesium-custom-btn" title="Yer kontrol noktaları">🎯</div>
+            <div class="tool-expand glass-panel">
+                <div class="tool-head"><span class="tool-icon">🎯</span> YKN / KONTROL AĞI</div>
+                <div class="tool-body">
+                    <div class="tool-note">YKN TXT formatı: NoktaAdı Easting Northing Height. CRS onayından sonra E/N coğrafi X/Y'ye çevrilir; bu yatay konumdan düşey doğrultuda en ayrıntılı 3B model/terrain yüzeyine oturtulur. Ham H, düşey datum bilgisi için saklanır.</div>
+                    <button class="tool-btn" onclick="document.getElementById('ykn-file').click()">TXT yükle</button>
+                    <button class="tool-btn" onclick="yknVarsayilanDosyayiYukle()">data klasöründen yükle</button>
+                    <input id="ykn-file" type="file" accept=".txt,.csv,.tsv" onchange="yknDosyaSecildi(event)">
+                    <label>Kaynak EPSG kodu
+                        <input id="ykn-epsg" type="text" value="EPSG:32635" placeholder="Örn. EPSG:32635">
+                    </label>
+                    <label>Özel Proj4 tanımı (gerekiyorsa)
+                        <textarea id="ykn-proj4" rows="2" placeholder="+proj=utm +zone=35 +datum=WGS84 +units=m +no_defs"></textarea>
+                    </label>
+                    <label><input type="checkbox" id="ykn-crs-confirm"> Kaynak datum, projeksiyon zonu ve yükseklik datumunu doğruladım.</label>
+                    <button class="tool-btn" onclick="yknPinleriGoster()">CRS doğrulandı → pinleri çiz</button>
+                    <button class="tool-btn" onclick="yknPinleriniGizle()">Pinleri gizle</button>
+                    <div id="ykn-summary">YKN dosyası henüz yüklenmedi.</div>
+                    <div class="tool-note">Not: EPSG:32635 yalnızca WGS84 / UTM 35N doğrulanmışsa seçilmeli. Yükseklik değeri pin bilgisinde ham değer olarak tutulur; düşey datum doğrulanmadan ellipsoid yüksekliği kabul edilmez.</div>
+                </div>
+            </div>
+        </div>
+        <div class="tool-panel cesium-custom-panel glass-panel" id="nav-tool-panel">
+            <div class="cesium-custom-btn" title="Yürüme ve FPV uçuş modları">🕹️</div>
+            <div class="tool-expand glass-panel">
+                <div class="tool-head"><span class="tool-icon">🕹️</span> GEZİNTİ MODLARI</div>
+                <div class="tool-body">
+                    <button class="tool-btn" onclick="gezintiModuDegistir('normal')">🌍 Normal harita</button>
+                    <button class="tool-btn" onclick="gezintiModuDegistir('walk')">🚶 Yürüme modu</button>
+                    <button class="tool-btn" onclick="gezintiModuDegistir('drone')">🚁 FPV drone</button>
+                    <button class="tool-btn" onclick="gezintiModuDegistir('plane')">🛩️ Uçak simülatörü (Google Earth tarzı)</button>
+                    <button class="tool-btn" onclick="gezintiModuDurdur()">Moddan çık</button>
+                    <label>Hareket hızı (m/s)
+                        <input id="nav-speed" type="number" min="0.2" max="80" step="0.5" value="2.0">
+                    </label>
+                    <div class="tool-note"><b>Yürüme:</b> WASD / oklar, fare ile bakış, Q/E dikey hareket. <b>FPV drone:</b> sol kumanda WASD (W/S gaz-yükseklik, A/D yaw), sağ kumanda ok tuşları (pitch/roll); fare bakış, Shift hızlı. Hız çarpanı artırılmıştır; yukarıdaki hız ayarı korunur. <b>Uçak:</b> mouse lövye (sağ-sol aileron, yukarı-aşağı elevator), Page Up/Down gaz, oklar kumanda, A/D rudder, F flap, G iniş takımı, Space duraklat, H HUD.</div>
+                    <button class="tool-btn" onclick="fareKilidiniAc()">Fareyi kilitle / lövye kontrolünü başlat</button>
+                    <button class="tool-btn" onclick="ucakFlapDegistir()">Flap değiştir (F)</button>
+                    <button class="tool-btn" onclick="ucakInisTakimiDegistir()">İniş takımı (G)</button>
+                    <button class="tool-btn" onclick="ucakHUDGosterGizle()">HUD göster / gizle (H)</button>
+                    <button class="tool-btn" onclick="ucakSimulasyonunuSifirla()">Uçuşu sıfırla</button>
+                    <div class="tool-note">Uçak modu sabit kanatlı, basitleştirilmiş uçuş dinamiği kullanır; gerçek uçuş eğitimi veya tam aerodinamik model değildir. FPV drone ayrı çok rotorlu mod olarak kalır.</div>
+                </div>
+            </div>
+        </div>
+        <div class="tool-panel cesium-custom-panel glass-panel" id="epoch-tool-panel">
+            <div class="cesium-custom-btn" title="Katman tarihleri ve veri dönemi">🗓️</div>
+            <div class="tool-expand glass-panel">
+                <div class="tool-head"><span class="tool-icon">🗓️</span> VERİ TARİHİ / ZAMAN KATMANLARI</div>
+                <div class="tool-body">
+                    <div class="epoch-row"><span>3B Mesh (yerel)</span><span>Haziran 2026</span></div>
+                    <div class="epoch-row"><span>Point cloud (yerel)</span><span>Haziran 2026</span></div>
+                    <div class="epoch-row"><span>Point cloud (Ion)</span><span>Haziran 2026</span></div>
+                    <div class="epoch-row"><span>Ortofoto (Ion)</span><span>Haziran 2026</span></div>
+                    <div class="tool-note">Tarihler, kullanıcının tüm modellerin Haziran 2026'da üretildiği beyanına göre etiketlendi. Sensör çekim tarihi / işleme tarihi / yükleme tarihi ayrı ayrı metadata'ya yazılmalıdır.</div>
+                    <div class="tool-sep"></div>
+                    <div class="tool-note"><b>Karşılaştırmalı zaman serisi:</b> Şu an bir tarih dönemi kayıtlı. İkinci dönem ortofoto/mesh eklenince ayrı checkbox ile aç/kapa ve saydamlık karşılaştırması etkinleştirilebilir. Henüz mevcut olmayan bir 2025/başka dönem katmanı uydurulmadı.</div>
+                    <button class="tool-btn" onclick="katmanDegistir()">Katman durumunu yenile</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tool-panel cesium-custom-panel glass-panel" id="minimap-cal-tool-panel">
+            <div class="cesium-custom-btn" title="Küçük harita kalibrasyonu">🧭</div>
+            <div class="tool-expand glass-panel">
+                <div class="tool-head"><span class="tool-icon">🧭</span> KÜÇÜK HARİTA KALİBRASYONU</div>
+                <div class="tool-body">
+                    <div class="tool-note">İlk düzeltme, İnşaat Fakültesi ile MED arasındaki yaklaşık boylam farkının mini harita piksel karşılığına göre sola uygulanmıştır. Bu bir başlangıç ofsetidir; gerçek raster kontrol noktalarıyla kesinleştirilmelidir.</div>
+                    <label>Yatay ofset (px; negatif = sola)
+                        <input id="minimap-dx" type="number" step="0.5" value="-143.5" onchange="minimapOfsetAyarla(this.value)">
+                    </label>
+                    <button class="tool-btn" onclick="minimapOfsetAyarla(-143.5)">Başlangıç düzeltmesine dön</button>
+                    <button class="tool-btn" onclick="minimapOfsetAyarla(0)">Ofseti sıfırla</button>
+                    <div class="tool-note">Not: Bu sadece yatay görüntü eşlemesini kaydırır. Ortofoto extent/datum/rotasyon hatası varsa 2–3 jeodezik kontrol noktasıyla afin dönüşüm gerekir.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="nav-hud" class="glass-panel">
+        <div><strong id="nav-mode-label">GEZİNTİ</strong> · Hız: <span id="nav-speed-label">2.0</span> m/s</div>
+        <div class="hint">WASD / oklar · Q/E dikey · Fare bakış · ESC serbest bırak</div>
+    </div>
+
+    <div id="flight-hud" class="glass-panel">
+        <div class="flight-hud-header"><strong id="flight-hud-title">ITU DIGITAL TWIN · FLIGHT SIM</strong><span id="flight-hud-status">SIM READY</span><span>H: HUD</span></div>
+        <div id="flight-aircraft-data" class="flight-hud-grid" style="display:none;">
+            <div class="flight-hud-metric"><small>HEADING</small><strong id="flight-heading">000°</strong></div>
+            <div class="flight-hud-metric"><small>AIRSPEED</small><strong id="flight-speed">0 kt</strong></div>
+            <div class="flight-hud-metric"><small>ALTITUDE</small><strong id="flight-altitude">0 ft</strong></div>
+            <div class="flight-hud-metric"><small>VERT SPEED</small><strong id="flight-vspeed">0 fpm</strong></div>
+            <div class="flight-hud-metric"><small>BANK / PITCH</small><strong id="flight-attitude">0° / 0°</strong></div>
+            <div class="flight-hud-metric"><small>THROTTLE</small><strong id="flight-throttle">45%</strong></div>
+            <div class="flight-hud-metric"><small>AILERON</small><strong id="flight-aileron">0%</strong></div>
+            <div class="flight-hud-metric"><small>ELEVATOR</small><strong id="flight-elevator">0%</strong></div>
+            <div class="flight-hud-metric"><small>RUDDER</small><strong id="flight-rudder">0%</strong></div>
+            <div class="flight-hud-metric"><small>FLAPS</small><strong id="flight-flaps">0°</strong></div>
+            <div class="flight-hud-metric"><small>LANDING GEAR</small><strong id="flight-gear">DOWN</strong></div>
+            <div class="flight-hud-metric"><small>SIMULATION</small><strong id="flight-simstate">ACTIVE</strong></div>
+        </div>
+        <div id="flight-drone-data" class="flight-hud-grid" style="display:none;">
+            <div class="flight-hud-metric"><small>YAW</small><strong id="drone-yaw">000°</strong></div>
+            <div class="flight-hud-metric"><small>GROUND SPEED</small><strong id="drone-speed">0 km/h</strong></div>
+            <div class="flight-hud-metric"><small>ALTITUDE</small><strong id="drone-altitude">0 m</strong></div>
+            <div class="flight-hud-metric"><small>VERT SPEED</small><strong id="drone-vspeed">0 m/s</strong></div>
+            <div class="flight-hud-metric"><small>PITCH / ROLL</small><strong id="drone-attitude">0° / 0°</strong></div>
+            <div class="flight-hud-metric"><small>LEFT STICK</small><strong id="drone-left-stick">CENTER</strong></div>
+        </div>
+        <div class="flight-hud-horizon"></div>
+        <div id="flight-hud-footer" class="flight-hud-footer">Mouse = lövye · Page Up/Down = gaz · ←/→ = aileron · ↑/↓ = elevator · F = flap · G = gear · Space = pause</div>
+    </div>
+
+    <div id="info-side-panel" class="glass-panel">
+        <div class="panel-header">
+            <h3 id="panel-title">-</h3>
+            <span class="close-btn" onclick="document.getElementById('info-side-panel').style.display='none'" title="Kapat">&times;</span>
+        </div>
+        <div class="info-row"><span>Yükseklik / Kot:</span> <span class="val" id="panel-alt">-</span></div>
+        <div class="info-row"><span>Bina Kat Sayısı:</span> <span class="val" id="panel-floors">-</span></div>
+        <div class="info-row"><span>Tahmini Alan:</span> <span class="val" id="panel-area">-</span></div>
+        <div class="info-row"><span>Kuruluş Yılı:</span> <span class="val" id="panel-year">-</span></div>
+        <div id="info-text">-</div>
+    </div>
+    <script src="gt94-link.js" data-page="https://diyargt94.github.io/p/2026-12-ayazaga-digital-twin/" data-corner="none"></script>
+    <script src="config.js"></script>
+    <script>Cesium.Ion.defaultAccessToken=window.GT94_CONFIG&&window.GT94_CONFIG.cesiumIonToken||"";const HAS_ION=!!Cesium.Ion.defaultAccessToken,viewer=new Cesium.Viewer("cesiumContainer",Object.assign({geocoder:HAS_ION,homeButton:!0,sceneModePicker:!0,baseLayerPicker:HAS_ION,navigationHelpButton:!0,navigationInstructionsInitiallyVisible:!1,animation:!0,timeline:!0},HAS_ION?{}:{baseLayer:new Cesium.ImageryLayer(new Cesium.OpenStreetMapImageryProvider({url:"https://tile.openstreetmap.org/"}))}));HAS_ION||["chk_laz","chk_tif"].forEach(function(e){var i=document.getElementById(e),a=i&&i.closest("label");a&&(a.style.display="none")});const cesiumToolbar=document.querySelector(".cesium-viewer-toolbar"),customToolbar=document.getElementById("custom-toolbar-container");function ituKameraSifirla(){viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(29.028,41.1045,2500),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0},duration:2})}cesiumToolbar&&customToolbar&&cesiumToolbar.insertBefore(customToolbar,cesiumToolbar.firstChild),viewer.resolutionScale=window.devicePixelRatio||1,viewer.scene.globe.enableLighting=!0,viewer.shadows=!0,viewer.scene.globe.depthTestAgainstTerrain=!0,viewer.homeButton.viewModel.command.beforeExecute.addEventListener(function(e){e.cancel=!0,ituKameraSifirla()});const binalar={"inşaat fakültesi":{lon:29.019326,lat:41.104733,height:93,floors:"5 Kat",area:"~18.500 m²",year:"1981",desc:"İTÜ İnşaat Fakültesi, Geomatik Mühendisliği (Harita Müh.), İnşaat Mühendisliği ve Çevre Mühendisliği bölümlerini barındırır."},"med (merkezi derslik)":{lon:29.023548,lat:41.105503,height:97,floors:"4 Kat",area:"~12.000 m²",year:"2005",desc:"Merkezi Derslik Binası (MED), İTÜ Ayazağa Kampüsünün lisans eğitimi ortak derslik merkezidir. Bünyesinde büyük amfiler barındırır."},rektörlük:{lon:29.021521,lat:41.107619,height:113,floors:"6 Kat",area:"~8.200 m²",year:"1978",desc:"İTÜ Ayazağa Yerleşkesi Rektörlük Binası, üniversitenin idari yönetim organlarının bulunduğu merkez yapıdır."},"mustafa inan kütüphanesi":{lon:29.0225,lat:41.105,height:100,floors:"4 Kat",area:"~10.000 m²",year:"1998",desc:"İTÜ Merkezi Kütüphanesi, 7/24 açık çalışma alanları, devasa akademik arşiv ve nadir eserler koleksiyonu ile öğrencilerin ve akademisyenlerin ana araştırma merkezidir."},"sdkm (kültür merkezi)":{lon:29.022,lat:41.106,height:105,floors:"3 Kat",area:"~6.500 m²",year:"1999",desc:"Süleyman Demirel Kültür Merkezi (SDKM), kongreler, tiyatrolar ve üniversite etkinlikleri için tasarlanmış geniş salonlara sahip kampüsün sanat kalbidir."},"elektrik elektronik fakültesi":{lon:29.024,lat:41.104,height:105,floors:"5 Kat",area:"~22.000 m²",year:"1982",desc:"EEB Binası; Elektrik, Elektronik ve Haberleşme, Kontrol ve Otomasyon mühendisliklerinin laboratuvarlarına ev sahipliği yapar."},"fen edebiyat fakültesi":{lon:29.021,lat:41.103,height:95,floors:"5 Kat",area:"~15.000 m²",year:"1985",desc:"Fizik, Kimya, Matematik gibi temel bilimler ve mühendislik havuz derslerinin verildiği fakültedir."},"maden fakültesi":{lon:29.026,lat:41.107,height:110,floors:"4 Kat",area:"~14.000 m²",year:"1953",desc:"Jeofizik, Jeoloji ve Maden mühendisliği bölümlerini barındırır. İhsan Ketin Doğa Tarihi Müzesi de bu binadadır."},"kimya metalurji fakültesi":{lon:29.025,lat:41.102,height:90,floors:"4 Kat",area:"~16.000 m²",year:"1988",desc:"Kimya, Gıda ve Metalurji ve Malzeme Mühendisliklerinin laboratuvar ve dersliklerinin bulunduğu komplekstir."},"gemi inşaatı ve deniz bilimleri":{lon:29.027,lat:41.1045,height:100,floors:"3 Kat",area:"~11.000 m²",year:"1984",desc:"Ata Nutku Gemi Model Deney Laboratuvarı gibi benzersiz hidrodinamik test tesislerini bünyesinde barındırır."},"uçak ve uzay bilimleri fakültesi":{lon:29.028,lat:41.103,height:95,floors:"3 Kat",area:"~12.000 m²",year:"1985",desc:"Uçak ve Uzay mühendisliği bölümlerine ev sahipliği yapar. Trisonik Rüzgar Tüneli gibi büyük altyapılar bu bölgededir."},"arı teknokent 1-2-3":{lon:29.015,lat:41.108,height:85,floors:"Değişken",area:"~40.000 m²",year:"2002",desc:"İTÜ Arı Teknokent binaları, Türkiye'nin önde gelen yazılım, Ar-Ge ve inovasyon şirketlerine ev sahipliği yapar."},"itü gölet ve çevresi":{lon:29.015,lat:41.102,height:75,floors:"-",area:"-",year:"-",desc:"Kampüs içindeki yapay gölet, öğrencilerin bahar aylarında sosyalleştiği ve doğayla iç içe olduğu önemli rekreasyon alanıdır."},"vadi yurtları":{lon:29.013,lat:41.101,height:80,floors:"Ort. 6 Kat",area:"-",year:"1990+",desc:"Kampüsün vadi kısmında yer alan, binlerce İTÜ öğrencisine barınma ve yaşam alanı sunan devasa yurt kompleksidir."},"75. yıl öğrenci sosyal merkezi":{lon:29.023,lat:41.1035,height:95,floors:"3 Kat",area:"~8.000 m²",year:"1998",desc:"İTÜ yemekhanesi, kafeleryalar, PTT ve öğrenci kulüp odalarının kalbinin attığı ana sosyal binadır."}};let localMeshTileset=null,localLazTileset=null,ionLazTileset=null,ionTifImagery=null,orbitRemoveListener=null;async function yukleYerelModel(){try{localMeshTileset=await Cesium.Cesium3DTileset.fromUrl("./model3d/tileset.json",{maximumScreenSpaceError:.5}),viewer.scene.primitives.add(localMeshTileset),viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(29.0215,41.0975,900),orientation:{heading:0,pitch:Cesium.Math.toRadians(-38),roll:0}})}catch(e){console.warn("Yerel 3D model yüklenemedi."),ituKameraSifirla()}}async function katmanDegistir(){const e=document.getElementById("chk_mesh").checked,i=document.getElementById("chk_laz_local").checked,a=document.getElementById("chk_laz").checked,t=document.getElementById("chk_tif").checked;if(localMeshTileset&&(localMeshTileset.show=e),i&&!localLazTileset)try{localLazTileset=await Cesium.Cesium3DTileset.fromUrl("./pointcloud/tileset.json"),localLazTileset.style=new Cesium.Cesium3DTileStyle({pointSize:3});const e=localLazTileset.boundingSphere.center,i=localMeshTileset&&localMeshTileset.boundingSphere?localMeshTileset.boundingSphere.center:Cesium.Cartesian3.fromDegrees(29.019326,41.104733,50),a=Cesium.Cartesian3.subtract(i,e,new Cesium.Cartesian3);localLazTileset.modelMatrix=Cesium.Matrix4.fromTranslation(a),viewer.scene.primitives.add(localLazTileset)}catch(e){console.error(e)}if(localLazTileset&&(localLazTileset.show=i,i&&viewer.flyTo(localLazTileset,{duration:1.5})),a&&!ionLazTileset)try{ionLazTileset=await Cesium.Cesium3DTileset.fromIonAssetId(6103197),ionLazTileset.style=new Cesium.Cesium3DTileStyle({pointSize:4}),viewer.scene.primitives.add(ionLazTileset)}catch(e){console.error(e)}if(ionLazTileset&&(ionLazTileset.show=a,a&&viewer.flyTo(ionLazTileset,{duration:1.5})),t&&!ionTifImagery)try{const e=await Cesium.IonImageryProvider.fromAssetId(6103201);ionTifImagery=viewer.imageryLayers.addImageryProvider(e)}catch(e){console.error(e)}ionTifImagery&&(ionTifImagery.show=t,t&&ituKameraSifirla())}function droneYorungeBaslat(e,i,a){orbitRemoveListener&&(orbitRemoveListener(),orbitRemoveListener=null);const t=Cesium.Cartesian3.fromDegrees(e,i,a);viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(e,i,a+180),duration:2.5,complete:function(){let e=0;orbitRemoveListener=viewer.clock.onTick.addEventListener(function(){e+=.0018,viewer.camera.lookAt(t,new Cesium.HeadingPitchRange(e,Cesium.Math.toRadians(-35),280))})}})}function fihristFiltrele(){const e=document.getElementById("searchInput").value.toLowerCase().trim(),i=document.getElementById("search-dropdown");i.innerHTML="";const a=Object.keys(binalar).filter(i=>i.startsWith(e)||i.includes(e)).sort(function(e,i){return e.localeCompare(i,"tr",{sensitivity:"base"})});a.length>0?(a.forEach(e=>{const a=document.createElement("div");a.className="dropdown-item",a.innerText=e.toUpperCase(),a.onclick=function(){document.getElementById("searchInput").value=e,binayaGit(),fihristKapat()},i.appendChild(a)}),i.style.display="block"):i.style.display="none"}function fihristAcur(){fihristFiltrele()}function fihristKapat(){document.getElementById("search-dropdown").style.display="none"}function binayaGit(){const e=document.getElementById("searchInput").value.toLowerCase().trim(),i=binalar[e];i?(droneYorungeBaslat(i.lon,i.lat,i.height),document.getElementById("panel-title").innerText=e.toUpperCase(),document.getElementById("panel-alt").innerText=i.height+" Metre",document.getElementById("panel-floors").innerText=i.floors,document.getElementById("panel-area").innerText=i.area,document.getElementById("panel-year").innerText=i.year,document.getElementById("info-text").innerText=i.desc,document.getElementById("info-side-panel").style.display="block",fihristKapat()):alert("Bina bulunamadı! Lütfen listedeki kayıtlı bir adı seçin veya yazın.")}viewer.screenSpaceEventHandler.setInputAction(function(){orbitRemoveListener&&(orbitRemoveListener(),orbitRemoveListener=null,viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY))},Cesium.ScreenSpaceEventType.LEFT_DOWN);const IMG_W=680,IMG_H=367,GEO_WEST=29.01,GEO_EAST=29.03,GEO_SOUTH=41.098,GEO_NORTH=41.1115;let MINIMAP_X_OFFSET_PX=-143.5;const miniMap=L.map("minimap",{crs:L.CRS.Simple,zoomControl:!1,attributionControl:!1,dragging:!1,scrollWheelZoom:!1,doubleClickZoom:!1,boxZoom:!1,zoomSnap:0,minZoom:-5}),pxBounds=L.latLngBounds([[0,0],[367,680]]);L.imageOverlay("itu_ortho_mini.jpg",pxBounds).addTo(miniMap),miniMap.fitBounds(pxBounds,{padding:[0,0],animate:!1});const marker=L.circleMarker([183.5,340],{radius:6,color:"#ffffff",weight:2,fillColor:"#1a73e8",fillOpacity:1}).addTo(miniMap);function bakilanYer(){const e=viewer.scene.canvas,i=new Cesium.Cartesian2(e.clientWidth/2,e.clientHeight/2);let a=null;if(viewer.scene.pickPositionSupported&&(a=viewer.scene.pickPosition(i)),!Cesium.defined(a)){const e=viewer.camera.getPickRay(i);e&&(a=viewer.scene.globe.pick(e,viewer.scene))}return Cesium.defined(a)||(a=viewer.camera.pickEllipsoid(i,viewer.scene.globe.ellipsoid)),Cesium.defined(a)?Cesium.Cartographic.fromCartesian(a):null}viewer.camera.changed.addEventListener(function(){const e=bakilanYer()||viewer.camera.positionCartographic,i=Cesium.Math.toDegrees(e.latitude),a=Cesium.Math.toDegrees(e.longitude);marker.setLatLng([(i-41.098)/(41.1115-41.098)*367,(a-29.01)/(29.03-29.01)*680+MINIMAP_X_OFFSET_PX]);const t=viewer.camera.positionCartographic;document.getElementById("stat-height").innerText=Math.round(t.height)+"m",document.getElementById("stat-pitch").innerText=Math.round(Cesium.Math.toDegrees(viewer.camera.pitch))+"°",document.getElementById("stat-scale").innerText="1:"+Math.round(2.2*t.height).toLocaleString("tr-TR")}),yukleYerelModel();</script>
+
+<script>!function(){"use strict";const e=(e,t=3)=>Number.isFinite(e)?e.toLocaleString("tr-TR",{maximumFractionDigits:t,minimumFractionDigits:t}):"-",t=e=>document.getElementById(e);window.minimapOfsetAyarla=function(i){const n=Number(i);if(!Number.isFinite(n))return;MINIMAP_X_OFFSET_PX=n,t("minimap-dx")&&(t("minimap-dx").value=String(n)),t("minimap-dx-label")&&(t("minimap-dx-label").textContent=e(n,1));try{localStorage.setItem("itu_minimap_dx",String(n))}catch(e){}const a=bakilanYer();if(a){const e=Cesium.Math.toDegrees(a.latitude),t=Cesium.Math.toDegrees(a.longitude);marker.setLatLng([(e-GEO_SOUTH)/(GEO_NORTH-GEO_SOUTH)*IMG_H,(t-GEO_WEST)/(GEO_EAST-GEO_WEST)*IMG_W+MINIMAP_X_OFFSET_PX])}};try{const e=Number(localStorage.getItem("itu_minimap_dx"));Number.isFinite(e)&&(MINIMAP_X_OFFSET_PX=e)}catch(e){}function i(i){const n=Cesium.Cartographic.fromCartesian(i),a=Cesium.Math.toDegrees(n.latitude),o=Cesium.Math.toDegrees(n.longitude);t("coord-lat").textContent=e(a,8)+"°",t("coord-lon").textContent=e(o,8)+"°",t("coord-h").textContent=e(n.height,3)+" m",t("coord-ecef").textContent=[i.x,i.y,i.z].map(t=>e(t,3)).join(" / "),window.ituLastPickedCartesian=Cesium.Cartesian3.clone(i),window.ituLastPickedCartographic=n}t("minimap-dx")&&(t("minimap-dx").value=String(MINIMAP_X_OFFSET_PX)),t("minimap-dx-label")&&(t("minimap-dx-label").textContent=e(MINIMAP_X_OFFSET_PX,1));let n=[],a=[],o=null,r=!1;function l(){try{localStorage.setItem("itu_coordinate_pins_v1",JSON.stringify(a))}catch(e){}t("coord-pin-summary")&&(t("coord-pin-summary").textContent=`Kayıtlı koordinat pini: ${a.length}${r?" · PIN BIRAKMA AKTİF":""}`)}function s(t,i){const o=Cesium.Cartographic.fromCartesian(t),r=i||{id:"P"+String(a.length+1).padStart(3,"0"),lon:$(o.longitude),lat:$(o.latitude),h:o.height},s=Cesium.Cartesian3.fromDegrees(r.lon,r.lat,r.h),u=viewer.entities.add({id:"COORD_PIN_"+r.id,name:r.id,position:s,point:{pixelSize:11,color:Cesium.Color.LIME,outlineColor:Cesium.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY},label:{text:`${r.id}\n${e(r.lat,6)}°, ${e(r.lon,6)}°\nH ${e(r.h,2)} m`,font:"10px sans-serif",fillColor:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:2,style:Cesium.LabelStyle.FILL_AND_OUTLINE,pixelOffset:new Cesium.Cartesian2(0,-17),disableDepthTestDistance:3e3},properties:{kind:"COORD_PIN",id:r.id,lon:r.lon,lat:r.lat,h:r.h}});return n.push(u),i||a.push(r),l(),u}function u(n){o&&o.point&&(o.point.color=Cesium.Color.LIME),o=n,n.point&&(n.point.color=Cesium.Color.YELLOW);const a=n.properties,r=a.lon.getValue(),l=a.lat.getValue(),s=a.h.getValue();t("panel-title").textContent="KOORDİNAT "+a.id.getValue(),t("panel-alt").textContent=e(s,3)+" m",t("panel-floors").textContent="Kayıtlı 3B nokta",t("panel-area").textContent="Lon "+e(r,8)+"°",t("panel-year").textContent="Lat "+e(l,8)+"°",t("info-text").textContent=`Kalıcı pin: ${a.id.getValue()}. Enlem ${e(l,8)}°, boylam ${e(r,8)}°, yükseklik ${e(s,3)} m. Pin tarayıcıda saklanır ve sayfa tekrar açıldığında yüklenir.`,t("info-side-panel").style.display="block",i(Cesium.Cartesian3.fromDegrees(r,l,s))}window.koordinatPinleriniTemizle=function(){n.forEach(e=>viewer.entities.remove(e)),n=[],a=[],o=null;try{localStorage.removeItem("itu_coordinate_pins_v1")}catch(e){}l(),t("tool-status").textContent="Kalıcı koordinat pinleri temizlendi."},window.koordinatSecimModu=function(){r=!r,d=r?"coordinate":null,t("tool-status").textContent=r?"Kalıcı pin bırakma aktif: model/point cloud üzerinde her tıklama yeni bir numaralı pin oluşturur. Bitirmek için aynı düğmeye tekrar bas.":"Kalıcı pin bırakma kapatıldı.",t("measure-type").value="distance",t("measure-result").textContent=r?"Çoklu koordinat pini seçimi aktif.":"Koordinat seçimi kapalı.",l()},window.koordinatKopyala=async function(){if(!window.ituLastPickedCartographic)return void alert("Önce haritada bir nokta seçin.");const e=window.ituLastPickedCartographic,i=`${Cesium.Math.toDegrees(e.longitude).toFixed(8)}, ${Cesium.Math.toDegrees(e.latitude).toFixed(8)}, ${e.height.toFixed(3)} m`;try{await navigator.clipboard.writeText(i),t("tool-status").textContent="Koordinat panoya kopyalandı."}catch(e){prompt("Koordinatı kopyalayın:",i)}};let d=null,c=[],m=[];viewer.screenSpaceEventHandler;function h(){m.forEach(e=>{try{viewer.entities.remove(e)}catch(e){}}),m=[]}function p(e,t){const i=e.slice();t&&i.length>2&&i.push(i[0]),m.push(viewer.entities.add({polyline:{positions:i,width:3,material:new Cesium.ColorMaterialProperty(Cesium.Color.CYAN),clampToGround:!1,arcType:Cesium.ArcType.NONE}}))}function C(e){return function(e){if(!e||e.length<3)return 0;const t=e[0];let i=0;for(let n=1;n<e.length-1;n++){const a=Cesium.Cartesian3.subtract(e[n],t,new Cesium.Cartesian3),o=Cesium.Cartesian3.subtract(e[n+1],t,new Cesium.Cartesian3),r=Cesium.Cartesian3.cross(a,o,new Cesium.Cartesian3);i+=.5*Cesium.Cartesian3.magnitude(r)}return i}(e)}function f(e,t,i){const n=Cesium.Cartesian3.subtract(e,t,new Cesium.Cartesian3),a=Cesium.Cartesian3.subtract(i,t,new Cesium.Cartesian3),o=Cesium.Cartesian3.magnitude(n),r=Cesium.Cartesian3.magnitude(a);return o<1e-8||r<1e-8?NaN:(Cesium.Cartesian3.divideByScalar(n,o,n),Cesium.Cartesian3.divideByScalar(a,r,a),Cesium.Math.toDegrees(Math.acos(Cesium.Math.clamp(Cesium.Cartesian3.dot(n,a),-1,1))))}function y(e){return Cesium.Cartographic.fromCartesian(e)}window.olcumBaslat=function(){h(),c=[],d=t("measure-type").value,t("volume-height-wrap").style.display="volume"===d?"block":"none",t("tool-status").textContent="Aktif: "+d+" — noktaları sahneden seçin.",t("measure-result").textContent="Nokta sayısı: 0"},window.olcumBitir=function(){const i=d;if(!i||"coordinate"===i)return void(t("tool-status").textContent="Aktif bir ölçüm başlatılmadı.");const n=c;if("distance"===i){if(n.length<2)return void(t("tool-status").textContent="Mesafe için en az iki nokta seçin.");let i=0;for(let e=1;e<n.length;e++)i+=Cesium.Cartesian3.distance(n[e-1],n[e]);p(n,!1),t("measure-result").innerHTML=`3B poliline uzunluğu: <b>${e(i,3)} m</b><br>Parça sayısı: ${n.length-1}`}else if("area"===i||"volume"===i){if(n.length<3)return void(t("tool-status").textContent="Alan/hacim için en az üç köşe seçin.");const o=C(n);if(p(n,!0),a=n,m.push(viewer.entities.add({polygon:{hierarchy:new Cesium.PolygonHierarchy(a),material:Cesium.Color.CYAN.withAlpha(.18),outline:!0,outlineColor:Cesium.Color.CYAN,perPositionHeight:!0}})),"area"===i)t("measure-result").innerHTML=`Gerçek 3B yüzey alanı: <b>${e(o,3)} m²</b><br>Hektar karşılığı: <b>${e(o/1e4,6)} ha</b><br><span style="color:#7dd3fc">Dikey cephe ve eğimli yüzey alanı; yatay izdüşüm değildir.</span>`;else{const i=Number(t("volume-height").value);if(!(i>=0))return void(t("tool-status").textContent="Geçerli bir prizma yüksekliği girin.");t("measure-result").innerHTML=`3B taban/yüzey alanı: <b>${e(o,3)} m²</b><br>Yüzey normaline dik kalınlık: ${e(i,3)} m<br>Prizma hacmi (yaklaşık): <b>${e(o*i,3)} m³</b><br><span style="color:#fbbf24">Bu hacim, seçilen 3B poligonun normal doğrultusunda prizmatik olarak uzatılması varsayımıdır; gerçek mesh/kapalı katı hacmi değildir.</span>`}}else if("height"===i){if(n.length<2)return void(t("tool-status").textContent="Yükseklik farkı için iki nokta seçin.");const i=y(n[0]),a=y(n[1]).height-i.height,o=Cesium.Cartesian3.distance(n[0],n[1]);p(n.slice(0,2),!1),t("measure-result").innerHTML=`Düşey fark ΔH: <b>${e(a,3)} m</b><br>3B iki nokta uzaklığı: ${e(o,3)} m`}else if("angle"===i){const i=Math.floor(n.length/3);if(i<1)return void(t("tool-status").textContent="En az üç nokta seçin. Her üç nokta yeni bir açı oluşturur.");const a=[];for(let t=0;t<i;t++){const i=3*t,o=f(n[i],n[i+1],n[i+2]);p(n.slice(i,i+3),!1),a.push(`Açı ${t+1} · Nokta ${i+2} köşesi ( ${i+1}–${i+2}–${i+3} ): <b>${e(o,4)}°</b>`)}const o=n.length%3;t("measure-result").innerHTML=a.join("<br>")+(o?`<br><span style="color:#fbbf24">Son ${o} nokta tamamlanmamış açı grubu; hesaba katılmadı.</span>`:"")+`<br><span style="color:#7dd3fc">${i} ayrı 3B köşe açısı hesaplandı. Köşe isimleri haritadaki nokta numaralarıyla aynıdır.</span>`}var a;t("tool-status").textContent="Ölçüm tamamlandı. Yeni ölçüm başlatabilir veya temizleyebilirsiniz.",d=null},window.olcumleriTemizle=function(){d=null,c=[],h(),t("tool-status").textContent="Ölçüm işaretleri temizlendi.",t("measure-result").textContent="Sonuç burada gösterilir."};let k=[],g=[],w=null;function b(i,n){k=function(e){const t=[];return e.split(/\r?\n/).forEach(e=>{const i=e.trim();if(!i||i.startsWith("#"))return;const n=i.split(/[\s,;\t]+/);if(n.length<4)return;const a=Number(n[1].replace(",",".")),o=Number(n[2].replace(",",".")),r=Number(n[3].replace(",","."));Number.isFinite(a)&&Number.isFinite(o)&&Number.isFinite(r)&&t.push({id:n[0],e:a,n:o,h:r})}),t}(i);const a=k.map(e=>e.e),o=k.map(e=>e.n),r=k.map(e=>e.h);k.length?t("ykn-summary").innerHTML=`${k.length} nokta okundu (${n||"TXT"}).<br>E: ${e(Math.min(...a),3)} – ${e(Math.max(...a),3)} m<br>N: ${e(Math.min(...o),3)} – ${e(Math.max(...o),3)} m<br>H: ${e(Math.min(...r),3)} – ${e(Math.max(...r),3)} m<br><span style="color:#fbbf24">CRS doğrulaması bekleniyor; henüz pin çizilmedi.</span>`:t("ykn-summary").textContent="Dosyadan geçerli kayıt okunamadı."}function v(){w&&w.point&&(w.point.color=Cesium.Color.ORANGE),w=null}window.yknDosyaSecildi=function(e){const i=e.target.files&&e.target.files[0];if(!i)return;const n=new FileReader;n.onload=()=>b(String(n.result||""),i.name),n.onerror=()=>{t("ykn-summary").textContent="Dosya okunamadı."},n.readAsText(i)},window.yknVarsayilanDosyayiYukle=async function(){try{const e=await fetch("./data/YKN_koordinatlari.txt");if(!e.ok)throw new Error("HTTP "+e.status);b(await e.text(),"data/YKN_koordinatlari.txt")}catch(e){t("ykn-summary").textContent="data/YKN_koordinatlari.txt bulunamadı. TXT yükle düğmesiyle dosyayı seçin."}},window.yknPinleriGoster=async function(){if(!k.length)return void alert("Önce YKN TXT dosyasını yükleyin.");if(!t("ykn-crs-confirm").checked)return void alert("Pin çizmeden önce kaynak koordinat sistemi, datum/zon ve düşey datum bilgisini doğrulayın.");let e;try{e=function(){const e=t("ykn-epsg").value.trim().toUpperCase(),i=t("ykn-proj4").value.trim();if(!window.proj4)throw new Error("Proj4JS yüklenemedi; internet/CDN erişimini kontrol edin.");if(i)return proj4.defs("YKN_SOURCE",i),"YKN_SOURCE";if("EPSG:32635"===e||"32635"===e)return proj4.defs("YKN_SOURCE","+proj=utm +zone=35 +datum=WGS84 +units=m +no_defs +type=crs"),"YKN_SOURCE";throw new Error("Bu EPSG için projeksiyon tanımı yok. Doğru EPSG kodunu ve Proj4 tanımını girin.")}()}catch(e){return void alert(e.message)}g.forEach(e=>viewer.entities.remove(e)),g=[],v();try{const i=[];if(k.forEach(t=>{const n=proj4(e,"EPSG:4326",[t.e,t.n]),a=n[0],o=n[1];if(!Number.isFinite(a)||!Number.isFinite(o)||Math.abs(o)>90||Math.abs(a)>180)return;const r=Cesium.Cartesian3.fromDegrees(a,o,Math.max(700,t.h+500));i.push({rec:t,lon:a,lat:o,top:r})}),!i.length)throw new Error("Koordinatlar seçilen CRS ile WGS84 coğrafi koordinatlarına dönüştürülemedi.");t("ykn-summary").innerHTML=`${i.length} kayıt projekte edildi. Düşey doğrultuda model/terrain yüzeyine oturtuluyor...`;const n=i.map(e=>Cesium.Cartesian3.clone(e.top));let a=i.map(()=>{}),o=!1;try{if(viewer.scene.mode===Cesium.SceneMode.SCENE3D&&viewer.scene.clampToHeightSupported){const e=await viewer.scene.clampToHeightMostDetailed(n,void 0,1.5);a=Array.isArray(e)?e:n,o=!0}}catch(e){console.warn("YKN clampToHeightMostDetailed başarısız; yükseklik örneklemesi denenecek.",e)}const r=i.map((e,t)=>!Cesium.defined(a[t]));if(r.some(Boolean)&&viewer.scene.sampleHeightSupported&&viewer.scene.mode===Cesium.SceneMode.SCENE3D)try{const e=i.map(e=>new Cesium.Cartographic(Cesium.Math.toRadians(e.lon),Cesium.Math.toRadians(e.lat),0));await viewer.scene.sampleHeightMostDetailed(e,void 0,1.5),i.forEach((t,i)=>{r[i]&&e[i]&&Number.isFinite(e[i].height)&&(a[i]=Cesium.Cartesian3.fromRadians(Cesium.Math.toRadians(t.lon),Cesium.Math.toRadians(t.lat),e[i].height))})}catch(e){console.warn("YKN yükseklik örneklemesi tamamlanamadı.",e)}let l=0,s=0;i.forEach((e,i)=>{const n=Cesium.defined(a[i])?a[i]:null,o=n?Cesium.Cartographic.fromCartesian(n):null,r=!!(n&&o&&Number.isFinite(o.height)),u=r?Cesium.Cartesian3.clone(n):Cesium.Cartesian3.fromDegrees(e.lon,e.lat,e.rec.h);r?l++:s++;const d=viewer.entities.add({id:"YKN_"+e.rec.id,name:e.rec.id,position:u,point:{pixelSize:11,color:r?Cesium.Color.ORANGE:Cesium.Color.YELLOW,outlineColor:Cesium.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY},label:{text:e.rec.id,font:"11px sans-serif",fillColor:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:2,style:Cesium.LabelStyle.FILL_AND_OUTLINE,pixelOffset:new Cesium.Cartesian2(0,-16),disableDepthTestDistance:2500},properties:{kind:"YKN",id:e.rec.id,e:e.rec.e,n:e.rec.n,h:e.rec.h,lon:e.lon,lat:e.lat,modelHeight:r?o.height:null,placedOnSurface:r,sourceCrs:t("ykn-epsg").value}});if(g.push(d),r&&Math.abs(o.height-e.rec.h)>.15&&Math.abs(o.height-e.rec.h)<250){const t=Cesium.Cartesian3.fromDegrees(e.lon,e.lat,e.rec.h),i=viewer.entities.add({polyline:{positions:[t,u],width:1.5,material:new Cesium.ColorMaterialProperty(Cesium.Color.YELLOW.withAlpha(.8)),arcType:Cesium.ArcType.NONE}});g.push(i)}}),t("ykn-summary").innerHTML=`${i.length} kayıt dönüştürüldü · <b>${l} pin 3B yüzey/terrain üzerine oturdu</b> · ${s} pin geçici ham H kotunda.<br>Kaynak CRS: ${t("ykn-epsg").value||"özel tanım"}<br><span style="color:#fbbf24">Sarı pinler: 3B yüzey kesişimi bulunamadı; ilgili bölgeyi yakınlaştırıp model/point cloud katmanını açtıktan sonra tekrar deneyin. YKN ham H değeri düşey datum doğrulanmadan elipsoidal yükseklik sayılmaz.</span>`}catch(e){alert("YKN dönüşüm/yerleştirme hatası: "+e.message)}},window.yknPinleriniGizle=function(){g.forEach(e=>viewer.entities.remove(e)),g=[],v(),t("ykn-summary").textContent=`${k.length} ham YKN kaydı bellekte; pinler gizli.`},window.addEventListener("load",()=>{yknVarsayilanDosyayiYukle(),function(){try{const e=JSON.parse(localStorage.getItem("itu_coordinate_pins_v1")||"[]");Array.isArray(e)&&e.forEach(e=>{e&&Number.isFinite(e.lon)&&Number.isFinite(e.lat)&&Number.isFinite(e.h)&&(a.push(e),s(Cesium.Cartesian3.fromDegrees(e.lon,e.lat,e.h),e))})}catch(e){console.warn("Koordinat pinleri geri yüklenemedi.",e)}l()}()});window.ituKatmanMetadata={chk_mesh:{name:"3B Mesh Model (Yerel)",date:"Haziran 2026",path:"./model3d/tileset.json"},chk_laz_local:{name:"Nokta Bulutu (Yerel)",date:"Haziran 2026",path:"./pointcloud/tileset.json"},chk_laz:{name:"Nokta Bulutu (Cesium Ion)",date:"Haziran 2026",asset:"6103197"},chk_tif:{name:"Ortofoto (Cesium Ion)",date:"Haziran 2026",asset:"6103201"}};let x="normal",M=null;const E=Object.create(null);let S=null,N=!1,T=0,D=0;const I=viewer.scene.canvas;let L=0,V=0,A=null,O=null;function P(){const e=Number(t("nav-speed").value);return Number.isFinite(e)&&e>0?e:2}function _(e){return Math.max(-1,Math.min(1,e))}function z(e){return Cesium.Math.toRadians(e)}function $(e){return Cesium.Math.toDegrees(e)}function F(e){return($(e)%360+360)%360}function H(){const i="plane"===x||"drone"===x;t("nav-hud").style.display="normal"===x||i?"none":"block",t("flight-hud").style.display=!i||!G||A&&!1===A.hudVisible?"none":"block",t("flight-aircraft-data").style.display="plane"===x?"grid":"none",t("flight-drone-data").style.display="drone"===x?"grid":"none",t("nav-mode-label").textContent="walk"===x?"YÜRÜME MODU":"drone"===x?"FPV MULTIROTOR":"UÇAK SİMÜLATÖRÜ",t("nav-speed-label").textContent=e(P(),1),"plane"===x&&W(),"drone"===x&&function(){if(!O)return;const i=viewer.camera.positionCartographic,n=Math.hypot(O.forwardVelocity,O.sideVelocity,O.verticalVelocity);t("flight-hud-title").textContent="ITU DIGITAL TWIN · FPV MULTIROTOR",t("flight-hud-status").textContent="MODE 2 · SIM",t("flight-hud-status").classList.remove("flight-hud-alert"),t("drone-yaw").textContent=String(Math.round(F(O.yaw))).padStart(3,"0")+"°",t("drone-speed").textContent=e(3.6*n,1)+" km/h",t("drone-altitude").textContent=e(i.height,1)+" m",t("drone-vspeed").textContent=e(O.verticalVelocity,2)+" m/s",t("drone-attitude").textContent=e($(O.pitch),1)+"° / "+e($(O.roll),1)+"°",t("drone-left-stick").textContent=E.w?"THR ↑":E.s?"THR ↓":E.a?"YAW ←":E.d?"YAW →":"CENTER",t("flight-hud-footer").textContent="SOL STICK: W/S throttle · A/D yaw     SAĞ STICK: ↑/↓ pitch · ←/→ roll     Shift = turbo · Fare = kamera yönü"}()}function K(){try{I.requestPointerLock&&I.requestPointerLock()}catch(e){}}function Y(e,t){if("plane"===x&&A)return L=_(L+.0032*e),void(V=_(V+.0032*t));const i=viewer.camera,n=i.heading-.0022*e,a=i.pitch-.0018*t;if("drone"===x&&O)return O.yaw=n,void(O.lookPitch=Cesium.Math.clamp(a,-1.25,.8));!function(e,t){const i=viewer.camera.positionCartographic;viewer.camera.setView({destination:Cesium.Cartesian3.fromRadians(i.longitude,i.latitude,i.height),orientation:{heading:e,pitch:Cesium.Math.clamp(t,-1.45,.35),roll:0}})}(n,a)}function R(){if(!A)return;const e=[0,10,20,30],t=e.indexOf(A.flaps);A.flaps=e[(t+1)%e.length],W()}function B(){A&&(A.gearDown=!A.gearDown,W())}window.fareKilidiniAc=K,document.addEventListener("mousemove",function(e){"normal"!==x&&(document.pointerLockElement===I?Y(e.movementX||0,e.movementY||0):N&&(Y(e.clientX-T,e.clientY-D),T=e.clientX,D=e.clientY))}),I.addEventListener("mousedown",e=>{"normal"!==x&&(0===e.button&&(N=!0,T=e.clientX,D=e.clientY),2===e.button&&(e.preventDefault(),K()))}),document.addEventListener("mouseup",()=>{N=!1}),I.addEventListener("contextmenu",e=>{"normal"!==x&&e.preventDefault()}),window.ucakFlapDegistir=R,window.ucakInisTakimiDegistir=B;let G=!0;function W(){if(!A)return;const i=A,n=3.280839895*viewer.camera.positionCartographic.height;t("flight-hud-title").textContent="ITU DIGITAL TWIN · FIXED-WING FLIGHT SIM",t("flight-hud-status").textContent=i.paused?"PAUSED · SPACE TO RESUME":i.speed<18?"LOW AIRSPEED":"SIM ACTIVE",t("flight-hud-status").classList.toggle("flight-hud-alert",i.paused||i.speed<18),t("flight-heading").textContent=String(Math.round(F(i.heading))).padStart(3,"0")+"°",t("flight-speed").textContent=e(1.943844*i.speed,1)+" kt",t("flight-altitude").textContent=e(n,0)+" ft",t("flight-vspeed").textContent=e(196.8504*i.verticalSpeed,0)+" fpm",t("flight-attitude").textContent=e($(i.bank),1)+"° / "+e($(i.pitch),1)+"°",t("flight-throttle").textContent=e(i.throttle,0)+"%",t("flight-aileron").textContent=e(100*i.aileron,0)+"%",t("flight-elevator").textContent=e(100*i.elevator,0)+"%",t("flight-rudder").textContent=e(100*i.rudder,0)+"%",t("flight-flaps").textContent=i.flaps+"°",t("flight-gear").textContent=i.gearDown?"DOWN":"UP",t("flight-simstate").textContent=i.paused?"PAUSED":"ACTIVE",t("flight-hud-footer").textContent="Mouse = lövye · ←/→ aileron · ↑/↓ elevator · Page Up/Down gaz · A/D rudder · F flap ("+i.flaps+"°) · G gear · Space pause · H HUD"}window.ucakHUDGosterGizle=function(){G=!G,A&&(A.hudVisible=G),H()},window.ucakSimulasyonunuSifirla=function(){const e=viewer.camera,t=A?A.heading:e.heading;A={throttle:48,speed:28,heading:t,pitch:z(2),bank:0,aileron:0,elevator:0,rudder:0,flaps:0,gearDown:!0,verticalSpeed:0,paused:!1,hudVisible:!0},L=0,V=0,e.setView({destination:e.position,orientation:{heading:A.heading,pitch:A.pitch,roll:0}}),H()},document.addEventListener("keydown",e=>{if("normal"===x)return;if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement&&document.activeElement.tagName))return;const t=e.key.toLowerCase();["w","a","s","d","q","e","arrowup","arrowdown","arrowleft","arrowright","shift","pageup","pagedown","f","g"," ","h"].includes(t)&&(E[t]=!0,e.preventDefault()),"plane"!==x||e.repeat||("f"===t?R():"g"===t?B():"h"===t?window.ucakHUDGosterGizle():" "===t&&(A&&(A.paused=!A.paused),W()))},{passive:!1}),document.addEventListener("keyup",e=>{E[e.key.toLowerCase()]=!1}),window.addEventListener("blur",()=>{Object.keys(E).forEach(e=>E[e]=!1)}),window.gezintiModuDegistir=function(e){if(["normal","walk","drone","plane"].includes(e))if(M&&(M(),M=null),x=e,S=null,G=!0,Object.keys(E).forEach(e=>E[e]=!1),"normal"!==e){if("plane"===e){const e=viewer.camera;A={throttle:48,speed:28,heading:e.heading,pitch:Cesium.Math.clamp(e.pitch,-z(15),z(15)),bank:0,aileron:0,elevator:0,rudder:0,flaps:0,gearDown:!0,verticalSpeed:0,paused:!1,hudVisible:!0},L=0,V=0,e.setView({destination:e.position,orientation:{heading:A.heading,pitch:A.pitch,roll:0}})}"drone"===e&&(O={yaw:viewer.camera.heading,pitch:0,lookPitch:0,roll:0,forwardVelocity:0,sideVelocity:0,verticalVelocity:0},viewer.camera.setView({destination:viewer.camera.position,orientation:{heading:O.yaw,pitch:0,roll:0}})),viewer.scene.screenSpaceCameraController.enableInputs=!1,H(),K(),M=viewer.clock.onTick.addEventListener(()=>{const e=performance.now();if(null===S)return void(S=e);const t=Math.min((e-S)/1e3,.05);S=e,"walk"===x?function(e){const t=viewer.camera,i=t.positionCartographic,n=t.heading;let a=(E.w||E.arrowup?1:0)-(E.s||E.arrowdown?1:0),o=(E.d||E.arrowright?1:0)-(E.a||E.arrowleft?1:0);const r=(E.e?1:0)-(E.q?1:0),l=Math.hypot(a,o)||1;a/=l,o/=l;const s=P()*(E.shift?2.5:1),u=(Math.sin(n)*a+Math.cos(n)*o)*s*e,d=(Math.cos(n)*a-Math.sin(n)*o)*s*e,c=r*s*e,m=Cesium.Cartesian3.fromRadians(i.longitude,i.latitude,i.height),h=Cesium.Transforms.eastNorthUpToFixedFrame(m),p=Cesium.Matrix4.multiplyByPointAsVector(h,new Cesium.Cartesian3(u,d,c),new Cesium.Cartesian3),C=Cesium.Cartesian3.add(m,p,new Cesium.Cartesian3);t.setView({destination:C,orientation:{heading:t.heading,pitch:t.pitch,roll:0}})}(t):"drone"===x?function(e){if(!O)return;const t=viewer.camera,i=(E.w?1:0)-(E.s?1:0),n=(E.d?1:0)-(E.a?1:0),a=(E.arrowup?1:0)-(E.arrowdown?1:0),o=(E.arrowright?1:0)-(E.arrowleft?1:0),r=E.shift?1.7:1,l=Math.max(8,8*P()*r);O.forwardVelocity+=(10*a-1.15*O.forwardVelocity)*e,O.sideVelocity+=(10*o-1.15*O.sideVelocity)*e,O.verticalVelocity+=(8*i-1.45*O.verticalVelocity)*e,O.forwardVelocity=Math.max(-l,Math.min(l,O.forwardVelocity)),O.sideVelocity=Math.max(-l,Math.min(l,O.sideVelocity)),O.verticalVelocity=Math.max(.65*-l,Math.min(.65*l,O.verticalVelocity)),O.yaw+=1.65*n*e,O.pitch=Cesium.Math.clamp(-a*z(22),-z(28),z(28)),O.roll=Cesium.Math.clamp(-o*z(32),-z(38),z(38));const s=Cesium.Cartesian3.clone(t.position),u=Cesium.Transforms.eastNorthUpToFixedFrame(s),d=Math.sin(O.yaw)*O.forwardVelocity+Math.cos(O.yaw)*O.sideVelocity,c=Math.cos(O.yaw)*O.forwardVelocity-Math.sin(O.yaw)*O.sideVelocity,m=Cesium.Matrix4.multiplyByPointAsVector(u,new Cesium.Cartesian3(d*e,c*e,O.verticalVelocity*e),new Cesium.Cartesian3),h=Cesium.Cartesian3.add(s,m,new Cesium.Cartesian3);t.setView({destination:h,orientation:{heading:O.yaw,pitch:Cesium.Math.clamp(O.lookPitch+O.pitch,-1.25,.8),roll:O.roll}})}(t):"plane"===x&&function(e){if(!A||A.paused)return;const t=A,i=viewer.camera;E.pageup&&(t.throttle=Math.min(100,t.throttle+22*e)),E.pagedown&&(t.throttle=Math.max(0,t.throttle-22*e));const n=(E.arrowright?1:0)-(E.arrowleft?1:0),a=(E.arrowup?1:0)-(E.arrowdown?1:0),o=(E.d?1:0)-(E.a?1:0),r=document.pointerLockElement===I||N,l=r&&Math.abs(L)+Math.abs(V)>.01?L:n,s=r&&Math.abs(L)+Math.abs(V)>.01?V:a;t.aileron+=(_(l)-t.aileron)*Math.min(1,5*e),t.elevator+=(_(s)-t.elevator)*Math.min(1,5*e),t.rudder+=(_(o)-t.rudder)*Math.min(1,4*e),r||(L*=Math.exp(-.9*e),V*=Math.exp(-.9*e));const u=t.flaps/30*24e-5,d=t.gearDown?12e-5:0,c=t.throttle/100*9-.9-t.speed*t.speed*(78e-5+u+d);t.speed=Math.max(0,Math.min(145,t.speed+c*e));const m=18-.08*t.flaps,h=i.positionCartographic.height,p=z(58);t.bank+=t.aileron*p*e,Math.abs(t.aileron)<.025&&(t.bank*=Math.exp(-.42*e)),t.bank=Cesium.Math.clamp(t.bank,-z(65),z(65)),t.pitch+=t.elevator*z(22)*e,t.speed<m?t.pitch-=z(13)*e:t.pitch-=.018*t.pitch*e,t.pitch=Cesium.Math.clamp(t.pitch,-z(42),z(32));const C=9.80665*Math.tan(t.bank)/Math.max(t.speed,9)+.12*t.rudder;t.heading+=C*e,i.setView({destination:i.position,orientation:{heading:t.heading,pitch:t.pitch,roll:t.bank}}),t.speed>.1&&i.moveForward(t.speed*e);const f=i.positionCartographic.height;t.verticalSpeed=(f-h)/Math.max(e,.001)}(t),H()}),t("tool-status").textContent="walk"===e?"Yürüme modu: WASD/oklar, fare bakış, Q/E dikey hareket.":"drone"===e?"FPV multirotor: sol stick WASD, sağ stick ok tuşları. Hız çarpanı artırıldı.":"Sabit kanat uçak: mouse lövye, Page Up/Down gaz, oklar aileron/elevator, F flap, G gear."}else gezintiModuDurdur()},window.gezintiModuDurdur=function(){x="normal",M&&(M(),M=null),Object.keys(E).forEach(e=>E[e]=!1),A=null,O=null,viewer.scene.screenSpaceCameraController.enableInputs=!0,document.pointerLockElement===I&&document.exitPointerLock&&document.exitPointerLock(),H(),t("tool-status").textContent="Normal Cesium harita kontrolüne dönüldü."},viewer.screenSpaceEventHandler.setInputAction(function(n){if(void 0!==x&&"normal"!==x)return;const o=function(e){let t=null;try{viewer.scene.pickPositionSupported&&(t=viewer.scene.pickPosition(e))}catch(e){t=null}if(!Cesium.defined(t)){const i=viewer.camera.getPickRay(e);i&&(t=viewer.scene.globe.pick(i,viewer.scene))}return Cesium.defined(t)||(t=viewer.camera.pickEllipsoid(e,viewer.scene.globe.ellipsoid)),Cesium.defined(t)?t:null}(n.position),r=viewer.scene.pick(n.position);if(d&&"coordinate"!==d){if(!o)return void(t("tool-status").textContent="Bu pikselde yüzey bulunamadı; başka noktaya tıklayın.");if(c.push(o),l=o,h=c.length,m.push(viewer.entities.add({position:l,point:{pixelSize:9,color:Cesium.Color.CYAN,outlineColor:Cesium.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY},label:{text:String(h),font:"12px sans-serif",fillColor:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:2,pixelOffset:new Cesium.Cartesian2(0,-16),disableDepthTestDistance:Number.POSITIVE_INFINITY}})),t("tool-status").textContent=`Nokta ${c.length} seçildi. Bitir / hesapla düğmesine basın.`,"angle"===d&&c.length%3==0){const i=c.length-3,n=f(c[i],c[i+1],c[i+2]);t("measure-result").innerHTML=`Açı grubu ${Math.floor(i/3)+1} hazır · Nokta ${i+2} köşesi: <b>${e(n,4)}°</b><br>İstersen yeni bir üçlü seçerek başka açı ekle.`}else t("measure-result").textContent=`Seçilen nokta sayısı: ${c.length}${"angle"===d?" · Her üç nokta bir açı grubu oluşturur.":""}`;return}var l,h;let p=r&&(r.id instanceof Cesium.Entity?r.id:r.id&&r.id.id?r.id.id:null);if("coordinate"!==d)p&&p.properties&&p.properties.kind&&"COORD_PIN"===p.properties.kind.getValue()?u(p):p&&p.properties&&p.properties.kind&&"YKN"===p.properties.kind.getValue()?function(n){w&&w.point&&(w.point.color=Cesium.Color.ORANGE),w=n,n.point.color=Cesium.Color.LIME;const a=n.properties;t("panel-title").textContent="YKN "+a.id.getValue(),t("panel-alt").textContent=e(a.h.getValue(),3)+" m (ham H)",t("panel-floors").textContent="Yer kontrol noktası",t("panel-area").textContent="E: "+e(a.e.getValue(),3)+" m",t("panel-year").textContent="N: "+e(a.n.getValue(),3)+" m";const o=a.placedOnSurface.getValue(),r=a.modelHeight.getValue();t("info-text").textContent=`Coğrafi koordinat: ${e(a.lon.getValue(),8)}°, ${e(a.lat.getValue(),8)}°. Kaynak CRS: ${a.sourceCrs.getValue()}. Yüzey yerleştirmesi: ${o?"XY koordinatından düşey doğrultuda 3B model/terrain kesişimi":"geçici ham H kotu; model kesişimi bulunamadı"}. ${o?"Sahnede örneklenen model yüksekliği: "+e(r,3)+" m.":""} Dosyadaki H=${e(a.h.getValue(),3)} m değeri ham gözlemdir; düşey datum doğrulanmadan elipsoidal yükseklik olarak yorumlanmamalıdır.`,t("info-side-panel").style.display="block",i(n.position&&n.position.getValue(Cesium.JulianDate.now())||Cesium.Cartesian3.fromDegrees(a.lon.getValue(),a.lat.getValue(),Number.isFinite(r)?r:a.h.getValue()))}(p):o&&(i(o),t("tool-status").textContent="Koordinat okundu.");else if(o){i(o);u(s(o)),t("tool-status").textContent=`${a.length} kalıcı koordinat pini kaydedildi. Yeni pin için başka noktaya tıkla.`}else t("tool-status").textContent="Bu noktada yüzey bulunamadı; başka bir noktaya tıkla."},Cesium.ScreenSpaceEventType.LEFT_CLICK),t("measure-type").addEventListener("change",()=>{t("volume-height-wrap").style.display="volume"===t("measure-type").value?"block":"none"}),document.querySelectorAll(".tool-panel > .cesium-custom-btn").forEach(e=>{e.addEventListener("click",()=>{const t=e.parentElement;document.querySelectorAll(".tool-panel.open").forEach(e=>{e!==t&&e.classList.remove("open")}),t.classList.toggle("open")})})}();</script>
+
+</body>
+</html>

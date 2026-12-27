@@ -1,0 +1,22 @@
+name: geo403e
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - scikit-learn
+  - pandas
+  - geopandas>=0.14
+  - pyogrio
+  - requests
+  - shapely>=2
+  - rasterio
+  - pyproj
+  - osmnx>=1.9
+  - pystac-client
+  - planetary-computer
+  - odc-stac
+  - dask
+  - matplotlib
+  - pytest

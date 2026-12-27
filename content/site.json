@@ -1,0 +1,437 @@
+{
+  "name": "Diyar Öztürk",
+  "handle": "GT94",
+  "headline": "Geomatics engineering student at Istanbul Technical University",
+  "statement": "I turn field measurements and imagery into 3D models of real places — and test how far those models can be trusted.",
+  "about": [
+    "I am a final-year student in the 100% English-taught Geomatics Engineering programme at Istanbul Technical University (ITU). My graduation thesis starts from a problem I kept meeting while working with campus data: a photogrammetric model can look convincing on screen long before it is accurate enough to be measured, queried and maintained as a digital twin.",
+    "Most of my work sits where field surveying meets computation — GNSS networks and adjustment, UAV and close-range photogrammetry, optical and radar remote sensing, and GIS analysis. I like owning the whole chain: planning a measurement, collecting it, processing it and writing down what the error budget allows us to claim."
+  ],
+  "seeking": "Graduating in 2027 and applying for master’s programmes in geomatics: geodesy and GNSS, photogrammetry, remote sensing and Earth observation.",
+  "areas": [
+    "Geodesy",
+    "GNSS",
+    "Photogrammetry",
+    "Remote sensing",
+    "Earth observation"
+  ],
+  "contact_text": "Graduating in 2027 and looking for a master’s place in one of these fields.",
+  "location": "Istanbul, Türkiye",
+  "email": "ozturkd22@itu.edu.tr",
+  "email_personal": "dyrztrk94@gmail.com",
+  "github": "DiyarGT94",
+  "site_url": "https://diyargt94.github.io",
+  "interests": [
+    {
+      "title": "Digital twins with explicit accuracy control",
+      "text": "Photogrammetric campus and building models with independent check points, interior–exterior registration and a building–floor–room data model."
+    },
+    {
+      "title": "GNSS and geodetic reference frames",
+      "text": "Static and precise point positioning, network adjustment, geoid models and coordinate time series in the Marmara region."
+    },
+    {
+      "title": "Earth observation for land and climate",
+      "text": "Optical and SAR classification, urban growth and accessibility, and remote-sensing-led precision agriculture."
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Sc. Geomatics Engineering (100% English)",
+      "school": "Istanbul Technical University, Faculty of Civil Engineering",
+      "period": "2022 – 2027 (expected)",
+      "notes": "Two-semester graduation design project — photogrammetric digital twin of ITU Ayazağa campus. Advisor: Prof. Dr. Dursun Zafer Şeker."
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2026-12",
+      "title": "Graduation thesis, first semester",
+      "text": "Photogrammetric data as the geometric core of a digital twin of ITU Ayazağa campus — a two-student project advised by Prof. Dr. Dursun Zafer Şeker.",
+      "link": "project.html?p=2026-12-ayazaga-digital-twin"
+    },
+    {
+      "date": "2026-11",
+      "title": "COP31 — project accepted for the YÖK Pavilion",
+      "text": "“Agri-Tech Ecosystem”, submitted for ITU to the COP31 Academic Contribution and Project Proposals call coordinated by the Council of Higher Education; invited to present in the Green Zone, Antalya (9–10 November 2026).",
+      "link": "project.html?p=2026-11-cop31-agri-tech"
+    },
+    {
+      "date": "2026-08",
+      "end": "2026-09",
+      "title": "Surveying engineering intern, DAP Yapı",
+      "text": "30 working days on two high-rise construction sites in Istanbul: free-station set-ups, stake-out, as-built control and cut-and-fill volumes.",
+      "link": "project.html?p=2026-09-internship-dap-yapi"
+    },
+    {
+      "date": "2026-06",
+      "title": "Geomatics Project III — team lead",
+      "text": "A C3-order control network on Ayazağa campus: monumentation, instrument checks, static GNSS, adjustment, geoid and datum transformation, plus UAV photogrammetry and remote sensing.",
+      "link": "project.html?p=2026-06-geomatics-project-20"
+    },
+    {
+      "date": "2025-10",
+      "title": "Esri web course — GIS Basics",
+      "text": "",
+      "link": "#credentials"
+    },
+    {
+      "date": "2025-06",
+      "title": "Geomatics Project II — team lead",
+      "text": "Traverse, levelling, cross-sections and volume computation on campus, reported to the BÖHHBÜY standard.",
+      "link": "project.html?p=2025-06-geomatics-project-10"
+    },
+    {
+      "date": "2023-12",
+      "title": "Amateur seaman's certificate and short-range radio operator certificate",
+      "text": "Issued by the Ministry of Transport and Infrastructure after practical sailing training with the Turkish Sailing Federation.",
+      "link": "#credentials"
+    },
+    {
+      "date": "2023-08",
+      "title": "AFAD disaster-preparedness programmes",
+      "text": "Disaster risk, risk reduction, search-and-rescue knots, leadership and stress management.",
+      "link": "#credentials"
+    }
+  ],
+  "coursework_note": "All courses listed were taught in English.",
+  "coursework": [
+    {
+      "area": "Geodesy and GNSS",
+      "courses": [
+        [
+          "GEO 203E",
+          "Coordinate Systems and Geodesy I"
+        ],
+        [
+          "GEO 401E",
+          "Physical Geodesy"
+        ],
+        [
+          "GEO 413E",
+          "Navigation Systems and Methods"
+        ],
+        [
+          "GEO 415E",
+          "Geodetic Satellites"
+        ]
+      ]
+    },
+    {
+      "area": "Surveying and adjustment",
+      "courses": [
+        [
+          "GEO 204E",
+          "Theory of Errors and Adjustment Computation"
+        ],
+        [
+          "GEO 282E",
+          "Geomatics Project II (field project)"
+        ],
+        [
+          "GEO 321E",
+          "Special Surveying Applications"
+        ],
+        [
+          "GEO 382E",
+          "Geomatics Project III (field project)"
+        ]
+      ]
+    },
+    {
+      "area": "Photogrammetry and remote sensing",
+      "courses": [
+        [
+          "GEO 309E",
+          "Photogrammetry I"
+        ],
+        [
+          "GEO 306E",
+          "Photogrammetry II"
+        ],
+        [
+          "GEO 429E",
+          "Close-Range Photogrammetry (in progress)"
+        ],
+        [
+          "GEO 208E",
+          "Remote Sensing I"
+        ],
+        [
+          "GEO 310E",
+          "Remote Sensing II"
+        ],
+        [
+          "GEO 313E",
+          "Digital Image Processing"
+        ]
+      ]
+    },
+    {
+      "area": "GIS and cartography",
+      "courses": [
+        [
+          "GEO 201E",
+          "Cartography I"
+        ],
+        [
+          "GEO 307E",
+          "Cartography II"
+        ],
+        [
+          "GEO 216E",
+          "Computer-Aided Map Design"
+        ],
+        [
+          "GEO 315E",
+          "Fundamentals of Geographic Information Systems"
+        ],
+        [
+          "GEO 312E",
+          "Spatial Analysis and Algorithms in GIS"
+        ],
+        [
+          "GEO 325E",
+          "Databases in Engineering"
+        ],
+        [
+          "GEO 327E",
+          "Terrain Modelling"
+        ]
+      ]
+    },
+    {
+      "area": "Land, planning and design",
+      "courses": [
+        [
+          "GEO 303E",
+          "Cadastre"
+        ],
+        [
+          "GEO 458E",
+          "City Planning"
+        ],
+        [
+          "GEO 403E",
+          "Group design project — urban growth and transit access"
+        ],
+        [
+          "GEO 4901E",
+          "Design Project I (graduation thesis)"
+        ],
+        [
+          "GEO 4902E",
+          "Design Project II (spring 2027)"
+        ]
+      ]
+    },
+    {
+      "area": "Mathematics and computing",
+      "courses": [
+        [
+          "GEO 221E",
+          "Numerical Methods for Geomatics Engineering"
+        ],
+        [
+          "GEO 225E",
+          "Probability and Statistics for Geomatics Engineering"
+        ],
+        [
+          "",
+          "Fundamentals of Programming (Python)"
+        ]
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "area": "Instruments and field survey",
+      "text": "Leica TS07 and TS09 and iCON iCB70 total stations; RTK and static GNSS receivers; Wild T2 theodolite; digital and optical levels. Free-station set-ups, stake-out, traverse, precise levelling, detail survey and network densification to BÖHHBÜY."
+    },
+    {
+      "area": "UAV and photogrammetry",
+      "text": "Licensed commercial UAV pilot (İHA-1, SHGM). Flight planning, ground control, Agisoft Metashape, CloudCompare, PhotoModeler; 3D Tiles and CesiumJS for the web."
+    },
+    {
+      "area": "GNSS and geodesy",
+      "text": "RINEX and SP3 processing, CSRS-PPP and AUSPOS; least-squares network adjustment, GNSS-levelling geoid, Helmert transformation, geopotential models."
+    },
+    {
+      "area": "Remote sensing",
+      "text": "ESA SNAP (strong: optical and SAR, GLCM texture, supervised and unsupervised classification); Landsat 8/9, Sentinel-1/2, Pléiades; accuracy assessment."
+    },
+    {
+      "area": "GIS and CAD",
+      "text": "Netcad 8.5+ (advanced: drafting, terrain models, cadastre and parcelling), AutoCAD, QGIS, ArcGIS Pro, Fusion 360 (CAD/CAM and generative design); ISO 19115 and ISO 19157."
+    },
+    {
+      "area": "Programming",
+      "text": "Python for computation and automation (Visual Studio Code, IDLE), JavaScript for web mapping and apps, SQL."
+    },
+    {
+      "area": "Creative tools",
+      "text": "DaVinci Resolve for video and Blender for 3D — hobbies that feed into how I present models and fieldwork."
+    }
+  ],
+  "languages": [
+    [
+      "Turkish",
+      "Native"
+    ],
+    [
+      "English",
+      "Advanced (B2+, academic) — full degree taught in English"
+    ],
+    [
+      "Spanish",
+      "Elementary (A2)"
+    ]
+  ],
+  "credentials_text": [
+    {
+      "group": "professional",
+      "badge": "İHA-1",
+      "title": "UAV pilot licence (İHA-1)",
+      "issuer": "Directorate General of Civil Aviation (SHGM)",
+      "date": "",
+      "note": "Commercial UAV operations; photogrammetric flight planning."
+    }
+  ],
+  "certificate_groups": {
+    "professional": "Professional and technical",
+    "maritime": "Maritime",
+    "disaster-preparedness": "Disaster response",
+    "music": "Music"
+  },
+  "beyond": "Outside the lab I sail (amateur seaman and SRC radio operator), volunteer for disaster and wildfire response (AFAD, MAG-AME), climb mountains, photograph, grow plants hydroponically and play guitar, piano and harmonica.",
+  "cv": {
+    "tagline": "Final-year geomatics engineering student, licensed UAV pilot, field team lead",
+    "profile": "I run the whole measurement chain, from planning and field work to adjustment, processing and a report that says what the numbers allow. I led two field-project teams, worked as a surveying intern on two high-rise sites and hold a commercial UAV pilot licence. My thesis tests whether photogrammetric data can carry a campus digital twin. I am looking for a master’s place in geodesy, GNSS, photogrammetry, remote sensing or Earth observation from 2027.",
+    "languages": [
+      [
+        "Turkish",
+        "native"
+      ],
+      [
+        "English",
+        "advanced, B2+ academic; degree taught entirely in English"
+      ],
+      [
+        "Spanish",
+        "elementary, A2"
+      ]
+    ],
+    "skills": [
+      {
+        "area": "Instruments",
+        "text": "GNSS receivers (RTK and static), Leica TS07, TS09 and iCON iCB70 total stations, Wild T2 one-second theodolite, digital and optical levels"
+      },
+      {
+        "area": "Surveying",
+        "text": "Network design, traverse, precise levelling, detail survey, stake-out, as-built control, volumes and parcelling to the Turkish regulation BÖHHBÜY"
+      },
+      {
+        "area": "GNSS and geodesy",
+        "text": "RINEX and SP3 data, CSRS-PPP, AUSPOS, least-squares adjustment, GNSS-levelling geoid, Helmert transformation"
+      },
+      {
+        "area": "UAV and photogrammetry",
+        "text": "Licensed commercial pilot (İHA-1); flight planning, ground control, Agisoft Metashape, CloudCompare"
+      },
+      {
+        "area": "Remote sensing",
+        "text": "ESA SNAP; Landsat, Sentinel-1 and Sentinel-2, Pléiades; classification and accuracy assessment"
+      },
+      {
+        "area": "GIS and CAD",
+        "text": "Netcad 8.5+ (advanced), AutoCAD, QGIS, ArcGIS Pro, Fusion 360; learning Leica Infinity"
+      },
+      {
+        "area": "Programming",
+        "text": "Python, SQL and PostGIS, JavaScript and CesiumJS"
+      },
+      {
+        "area": "Media",
+        "text": "DaVinci Resolve and Blender"
+      }
+    ],
+    "volunteering": "Disaster and wildfire response volunteer: AFAD, MAG-AME and forest-fire teams",
+    "interests": "Sailing, mountaineering, photography, plants and hydroponics, RC vehicles and motor sports, film and books; guitar, piano and harmonica",
+    "mobility": "Open to travel and to field work abroad",
+    "references": "Faculty members of ITU Geomatics Engineering, on request. Netcad files, terrain models and technical reports of every project are in the portfolio."
+  },
+  "field_title": "From the field",
+  "field_text": "Nadir frames from UAV flights over Ayazağa campus — the raw material behind the campus models on this site.",
+  "studio_title": "Studio",
+  "studio_text": "Things I am building outside the curriculum. Some are early, some are running; each card says which.",
+  "outreach": {
+    "templates": [
+      {
+        "id": "supervisor",
+        "label": "Danışman adayı hocaya ilk e-posta",
+        "lang": "EN",
+        "subject": "Prospective MSc student — {topic} (ITU Geomatics Engineering)",
+        "body": "Dear Professor {name},\n\nI am Diyar Öztürk, a final-year geomatics engineering student at Istanbul Technical University. I am applying to the {programme} at {university}, and I am writing because your work on {topic} is close to what I want to study.\n\nMy graduation thesis looks at photogrammetric data as the geometric core of a campus digital twin: UAV and close-range image blocks, ground control, and a CesiumJS prototype in which the campus can be measured and queried. Before that I worked on GNSS networks, remote sensing and GIS analysis in course and field projects.\n\nReports, figures and 3D models are collected on one page: {link}\nMy CV: {cv}\n\nWould you be open to supervising a master's student in this area from {intake}?\n\nThank you for your time.\n\nKind regards,\nDiyar Öztürk\nGeomatics Engineering, Istanbul Technical University\n{email}"
+      },
+      {
+        "id": "admissions",
+        "label": "Program / başvuru ofisine kısa not",
+        "lang": "EN",
+        "subject": "Application portfolio — Diyar Öztürk ({programme})",
+        "body": "Dear {name},\n\nI am applying to the {programme} at {university}. To keep my application light, my reports, figures and certificates are collected on one page: {link}\n\nMy CV: {cv}\n\nPlease let me know if anything else is needed.\n\nKind regards,\nDiyar Öztürk\n{email}"
+      },
+      {
+        "id": "followup",
+        "label": "Cevap gelmediyse kibar hatırlatma",
+        "lang": "EN",
+        "subject": "Re: Prospective MSc student — {topic}",
+        "body": "Dear Professor {name},\n\nI am following up on my message of {date} about a master's place in your group. I understand that you are busy; a short reply on whether you are taking students for {intake} would help me plan my applications.\n\nMy portfolio: {link}\n\nKind regards,\nDiyar Öztürk\n{email}"
+      },
+      {
+        "id": "reference",
+        "label": "Referans mektubu ricası (İTÜ hocası)",
+        "lang": "TR",
+        "subject": "Referans mektubu ricası — yüksek lisans başvurusu",
+        "body": "Sayın {name} Hocam,\n\n{university} bünyesindeki {programme} programına başvuruyorum. Başvurum için sizden bir referans mektubu rica edebilir miyim? Son başvuru tarihi {deadline}.\n\nDerslerinizde ve projelerde yaptığım çalışmaları tek bir sayfada topladım: {link}\nCV'm: {cv}\n\nMektup bağlantısı başvuru sisteminden size ayrıca e-postayla gelecek. Uygun olmazsa da anlayışla karşılarım.\n\nSaygılarımla,\nDiyar Öztürk\nİTÜ Geomatik Mühendisliği\n{email}"
+      }
+    ]
+  },
+  "github_repos": [
+    "ankara-urban-growth-walk-access",
+    "DiyarGT94",
+    "diyargt94.github.io",
+    "geomatics-coursework"
+  ],
+  "repositories": [
+    {
+      "name": "ankara-urban-growth-walk-access",
+      "text": "From the first satellite scene to the finished maps with one command. A small demo runs offline in seconds.",
+      "facts": "Python, 13 tests",
+      "page": "2026-12-ankara-urban-growth-walk-access"
+    },
+    {
+      "name": "hamle",
+      "text": "The chess coach: reads a game, judges every move with Stockfish and explains it in Turkish or English.",
+      "facts": "JavaScript, 23 tests",
+      "page": "2026-12-hamle-chess-coach"
+    },
+    {
+      "name": "gt94-rtk",
+      "text": "RTK positioning with its own NTRIP client.",
+      "facts": "",
+      "page": "2026-12-rtk-gnss"
+    },
+    {
+      "name": "geomatics-coursework",
+      "text": "Tachymetry, link traverse, ellipsoidal coordinates, numerical methods and PostGIS, checked against PROJ and worked examples.",
+      "facts": "Python and SQL, 16 tests",
+      "page": ""
+    },
+    {
+      "name": "diyargt94.github.io",
+      "text": "This site: static pages that open PDF, Excel, CAD drawings, GeoTIFF and 3D models in the browser.",
+      "facts": "JavaScript and Python",
+      "page": ""
+    }
+  ]
+}

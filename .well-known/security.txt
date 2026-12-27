@@ -1,0 +1,4 @@
+Contact: mailto:ozturkd22@itu.edu.tr
+Expires: 2027-11-01T00:00:00.000Z
+Preferred-Languages: tr, en
+Canonical: https://diyargt94.github.io/.well-known/security.txt

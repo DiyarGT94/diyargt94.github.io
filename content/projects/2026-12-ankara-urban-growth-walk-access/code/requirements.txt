@@ -1,0 +1,17 @@
+numpy
+scipy
+scikit-learn
+pandas
+geopandas>=0.14
+pyogrio
+rasterio
+shapely>=2
+pyproj
+requests
+osmnx>=1.9
+pystac-client
+planetary-computer
+odc-stac
+dask
+matplotlib
+pytest

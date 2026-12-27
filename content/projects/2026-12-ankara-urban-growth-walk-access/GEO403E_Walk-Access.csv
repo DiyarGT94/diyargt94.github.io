@@ -1,0 +1,5 @@
+district,bus_stops,rail_stops,bus_stops_per_built_km2,old_built_le15_pct,new_le5_pct,new_le10_pct,new_le15_pct,new_le15_routes_pct,new_le15_upper_pct,new_gt15_km2,robust_access_km2,depends_on_stop_data_km2,robust_gap_km2
+Sincan,102,25,3.3,55.2,5.4,14.3,20.4,20.4,84.5,7.7,2.0,6.2,1.5
+Etimesgut,312,35,10.1,76.2,18.8,39.1,53.9,78.8,91.4,3.2,3.7,2.6,0.6
+Yenimahalle,963,52,20.2,92.1,50.3,80.1,85.6,86.6,95.2,1.0,5.7,0.6,0.3
+Total,1377,112,12.5,77.1,22.2,40.4,49.0,56.7,89.6,11.9,11.4,9.5,2.4

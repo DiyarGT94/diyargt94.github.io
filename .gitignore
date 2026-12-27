@@ -1,0 +1,26 @@
+# macOS / Windows clutter
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+__pycache__/
+# editor folders
+.vscode/
+.idea/
+# never publish these
+*.key
+*.jks
+*.keystore
+.env
+*.psx
+# the site's editor stays on the owner's computer
+/studio.html
+/assets/js/studio.js
+/assets/css/studio.css
+/scripts/studio_server.py
+/*.command
+/content/README.md
+# safety copies made by the editor
+content/_backups/
+# notes to self inside content/
+content/**/_BURAYA-*
