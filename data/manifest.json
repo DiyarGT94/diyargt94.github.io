@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T13:59:24+00:00",
+ "generated": "2026-12-27T14:02:58+00:00",
  "site": {
   "name": "Diyar Öztürk",
   "handle": "GT94",
@@ -402,7 +402,8 @@
    "ankara-urban-growth-walk-access",
    "DiyarGT94",
    "diyargt94.github.io",
-   "geomatics-coursework"
+   "geomatics-coursework",
+   "hamle"
   ],
   "repositories": [
    {
@@ -1981,6 +1982,10 @@
     [
      "See the pieces",
      "apps/hamle/pieces.html"
+    ],
+    [
+     "Source code on GitHub",
+     "https://github.com/DiyarGT94/hamle"
     ]
    ],
    "note": "",
@@ -6876,6 +6881,12 @@
    "text": "From the first satellite scene to the finished maps with one command. A small demo runs offline in seconds.",
    "facts": "Python, 13 tests",
    "page": "2026-12-ankara-urban-growth-walk-access"
+  },
+  {
+   "name": "hamle",
+   "text": "The chess coach: reads a game, judges every move with Stockfish and explains it in Turkish or English.",
+   "facts": "JavaScript, 23 tests",
+   "page": "2026-12-hamle-chess-coach"
   },
   {
    "name": "geomatics-coursework",
