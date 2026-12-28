@@ -8,7 +8,7 @@ f219680d599d1357bf6544d708e9731c6b6503eb44bf002c9441f227046c0645  content/certif
 bd6d7e70ae90db34858b3021c6630493a37e75d3283906cb2c5dec1eabbcf97c  content/certificates/maritime/2023-12_Ministry-of-Transport-and-Infrastructure_Amateur-Seamans-Certificate.pdf
 2ddb12fe670a12701bc5462ea164dd859b1d69e95414ca6e47236f753e26a340  content/certificates/maritime/2023-12_Ministry-of-Transport-and-Infrastructure_Short-Range-Radio-Operator-Certificate.pdf
 3e19b0279cea921aeef885a99b8a19600c5c49091823f7879ef7c2ca526fa839  content/certificates/professional/2025-10_Esri_GIS-Basics-Web-Course.pdf
-b1197fb0d55ce3fd05920b548ae59d528a76c670459c4ee3de5cec2f8fd1cc67  content/cv/Diyar-Ozturk-CV.pdf
+9e8df33e2a28dd8e028e3973f742fa415410f1094d168cc85cc7de47bb8e5eee  content/cv/Diyar-Ozturk-CV.pdf
 49bd3b6fffed7f35fdaf42d35c48933406afb961c0d2463609cc490fd327adeb  content/fieldwork/2025-05_UAV-nadir-image_Ayazaga-campus-1.jpg
 ad42d470f0d8c25b2934e429c258701b0b07d2caa3894865f1d10bda9e40526f  content/fieldwork/2025-05_UAV-nadir-image_Ayazaga-campus-2.jpg
 c90271c37273473e41a6a65f91f6ad8aff454178f319d58f32e2cfdbfb0a3ead  content/fieldwork/2025-05_UAV-nadir-image_Ayazaga-campus-3.jpg
@@ -272,9 +272,9 @@ a677d20e795f17c3b3ab9796d692f46366ebbe8912fff6c1f9529e7a373fa408  content/projec
 67e1a17dd2bed3d046817d6fa8d11518878439a09138371e5415a4fac6d79c54  content/projects/2026-12-ayazaga-digital-twin/10-control-points.png
 c966441eef4498e7175be462b3b2d3a2508b761acdbda72390bbaf1491bff72e  content/projects/2026-12-ayazaga-digital-twin/11-datum-shift.png
 b3562dc491e38c89223b1d571b3b7a125b5b43ed366dbde360a8b701a0228fff  content/projects/2026-12-ayazaga-digital-twin/12-solar-geometry.png
-43b36fadc1f0904f419526aeca2c4ebc3932dc1fed4164dddd7ece2dca25b994  content/projects/2026-12-ayazaga-digital-twin/13-reported-accuracies.png
-1ae0baf36b39a25809140b4f3fb4879c95cd51b023201f86dde2b64405efc3b1  content/projects/2026-12-ayazaga-digital-twin/14-work-plan.png
-cfe205d6c8d4b3e7c1c14f24a21e51036241aca22f3307f590b26ae98442f4f6  content/projects/2026-12-ayazaga-digital-twin/15-location-map.jpg
+225c43ca9de7d5b1b236674d85cc38707a82c064611c6b9e2cd785d7037498bb  content/projects/2026-12-ayazaga-digital-twin/13-reported-accuracies.png
+90b92c2f7fe8985982a6502789891d8fab27ef6862d43c901328be3a940690a5  content/projects/2026-12-ayazaga-digital-twin/14-work-plan.png
+bf40b16f50b8ca4dce7864e36d5043e8c253426e125e46350d527c540c52fe87  content/projects/2026-12-ayazaga-digital-twin/15-location-map.jpg
 8a734dccbb91bbf2c50fd7914cbc63f09b6fe464f9ad080c2918a0cdfa4e8f01  content/projects/2026-12-ayazaga-digital-twin/16-point-cloud.jpg
 058dc510f99678cc57edc0cffd7f92351f610af2f3d96ec4913534b84769cec9  content/projects/2026-12-ayazaga-digital-twin/17-building-search.jpg
 a61e7d374e7dd75053deb6f800a332ba2369b2fb42f40d4ed675fabc77d95f1f  content/projects/2026-12-ayazaga-digital-twin/18-control-point-overlay.jpg
@@ -287,7 +287,7 @@ e4206af11f846702ee305b2f55d63463aec33b8ec9a133007bf9244d7f86ca25  content/projec
 31a79e2bbe40caeacff2ad9a89a3ed5efcb079a7ce7481fe76b1109990221117  content/projects/2026-12-ayazaga-digital-twin/25-orthophoto-qgis.jpg
 ed9ca84e8ebbbde326866f521d2dd18577e98a10788c62cdb3b6bc3519d0c0de  content/projects/2026-12-ayazaga-digital-twin/26-camera-arrangements.png
 38bbd979c2a27b811dae077855051c9688f52bd8b7aed57e2f43f437f303ef7e  content/projects/2026-12-ayazaga-digital-twin/Thesis_Literature-Matrix_35-Sources.xlsx
-8661f1dba0e6ea1c273e487a9cade5b18d3f829aeeb956b2e364140e82b284d2  content/projects/2026-12-ayazaga-digital-twin/Thesis_Report-1_2026-12.pdf
+efa27cf09ad8169160411f4788875d511be7ab1a264d507135277eef6438b7da  content/projects/2026-12-ayazaga-digital-twin/Thesis_Report-1_2026-12.pdf
 e9fdbbd651e472299fc35e42687ad5ef3eb385e846284232ce20cabf91c49308  content/projects/2026-12-ayazaga-digital-twin/cover.jpg
 421442556e8691af8ef7079cd7eee70731a9b63af11e1041f5b24cd228f810b7  content/projects/2026-12-ayazaga-digital-twin/flight-simulator-demo.jpg
 123efbd3e00db0f490645fb536a9a2346170c58c420b22945ae253c7138eef6e  content/projects/2026-12-ayazaga-digital-twin/flight-simulator-demo.mp4
