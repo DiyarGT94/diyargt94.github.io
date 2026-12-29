@@ -159,8 +159,12 @@ def pdf_pages(path):
 
 
 def _key(path):
-    st = os.stat(path)
-    return hashlib.sha1(f"{rel(path)}|{st.st_size}|{int(st.st_mtime)}".encode()).hexdigest()[:14]
+    """Name of a preview: from the content of the file, so it is the same on every computer and changes only with the file."""
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()[:14]
 
 
 def _img_to_jpg(src, dst, size):

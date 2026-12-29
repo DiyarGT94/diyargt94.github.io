@@ -420,7 +420,7 @@
     {
       "name": "gt94-rtk",
       "text": "Geodazi: static points, RTK and network adjustment in the browser, checked against CSRS-PPP, AUSPOS and PROJ.",
-      "facts": "JavaScript, 27 tests",
+      "facts": "JavaScript, 33 tests",
       "page": "2026-12-rtk-gnss"
     },
     {

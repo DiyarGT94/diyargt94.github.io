@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T20:17:15+00:00",
+ "generated": "2026-12-29T21:15:32+00:00",
  "site": {
   "name": "Diyar Öztürk",
   "handle": "GT94",
@@ -422,7 +422,7 @@
    {
     "name": "gt94-rtk",
     "text": "Geodazi: static points, RTK and network adjustment in the browser, checked against CSRS-PPP, AUSPOS and PROJ.",
-    "facts": "JavaScript, 27 tests",
+    "facts": "JavaScript, 33 tests",
     "page": "2026-12-rtk-gnss"
    },
    {
@@ -550,7 +550,7 @@
    "body": "Once a building or an excavation has changed, nobody can go back and measure what it was. A digital twin keeps that record: dated, tied to a geodetic reference, and open to measurement in a browser from anywhere. The thesis asks how far photogrammetric products from UAV and close-range images can serve as its geometric core, how exterior and interior spaces can share one coordinate frame, and how the result can be delivered on the web. Istanbul Technical University's Ayazağa campus is the test field. The longer-term aim is the ancient city of Aspendos.\n\n![The study area: campus orthophoto, control points and pilot building](15-location-map.jpg)\n\n## What the prototype does\n\nThe CesiumJS prototype streams the June 2026 campus products — textured mesh, point cloud and orthophoto — as 3D Tiles and adds the tools a reviewer needs to test them: building search, coordinate read-out, three-dimensional distance, area and angle measurement, and walking, multirotor and fixed-wing modes for moving through the scene.\n\n![All 61 campus control points placed on the photogrammetric model after the correction](18-control-point-overlay.jpg)\n\n## An audit that moved 61 points by 252 km\n\nAuditing the prototype mattered as much as building it. The control-point layer had placed all 61 campus control points about 252 km to the west, because TUREF/TM30 coordinates had been read as UTM zone 35N. The coordinates themselves were right; only the zone they were read in was wrong. The read-out tool passed its own test: the Earth-centred coordinates it shows for a test pin were computed again independently, and the two agree to better than 1 mm.\n\n![The same coordinates read in two projections: 252 km apart](11-datum-shift.png)\n\nOne question is still open. The control file does not say whether its heights are orthometric or ellipsoidal, and in Istanbul the two differ by about 37 m. The report sets out what each possible result of a comparison with the model would mean, and new GNSS heights will settle it in the second semester.\n\n## Measuring a facade in the browser\n\nLength, height, angle and area of one facade of the Civil Engineering Faculty were measured one after the other, each with newly picked points, and then checked against each other.\n\n| Quantity | Result | Check |\n| --- | --- | --- |\n| Length and height | 36.076 m and 14.176 m | Polylines along the base and the edge |\n| True 3D area | 503.761 m² | Four-vertex polygon, triangle fan |\n| Rectangle from the two lengths | 511.413 m² | Polygon 1.50 % smaller |\n| Uncertainty of the rectangle | 1.94 m² | 5 cm per picked length |\n| Edge angle | 89.4004° | 0.60° from a right angle, 0.15 m over the height |\n| Mean storey height | 3.54 m | Four storeys below the parapet |\n\nThe polygon is 7.652 m² smaller than the rectangle. An uncertainty of 5 cm per side explains about a quarter of that. The rest comes from picking the corners separately: corners placed 8 cm inside the outline would account for all of it, so the two values agree closely. A twin should make this kind of statement by itself, next to every number it shows.\n\nThe storey height shows why the view matters too. The building card gives five storeys, and only the archived view showed that the measured line spans four. The next version will therefore store the picked points and the view with every result.\n\n![Length: 36.076 m](19-facade-length.jpg) ![Height: 14.176 m](20-facade-height.jpg)\n\n![True 3D area: 503.761 m²](21-facade-area-result.jpg) ![Edge angle: 89.4004°](22-facade-angle.jpg)\n\n## Planning the acquisitions\n\nPhotogrammetric theory was used to plan captures for a pilot building before anyone flies. Flight strips and facade strips follow the normal case, with parallel camera axes. The oblique images and those at building corners are convergent: their rays meet at a larger angle, they tie roofs to facades, and they strengthen the calibration of the camera.\n\n![Camera arrangements: normal and convergent case](26-camera-arrangements.png)\n\n| Block | Distance | Ground sampling distance | Depth precision, one pair |\n| --- | --- | --- | --- |\n| Nadir UAV | 80 m | 2.2 cm | 5.5 cm |\n| Oblique UAV, 45° | 113 m slant | 4.4 cm | — |\n| Facade, close range | 30 m | 0.82 cm | 1.4 cm |\n| Interior, terrestrial | 4 m | 0.11 cm | 0.18 cm |\n\nThe targets for the finished model follow from the accuracies reported in the literature: 5 cm in plan, 8 cm in height and 10 cm in 3D outside, 5 cm inside, all at independent check points.\n\n![Accuracies reported in the core sources; definitions and test conditions differ](13-reported-accuracies.png)\n\n## Sun, shadow and roof planes\n\nA twin that knows its latitude can also answer questions about light. At 41.10° N the sun culminates at 72.3° on 21 June, at about 49° at the equinoxes and at 25.5° on 21 December, so the 14.18 m facade measured above casts noon shadows of 4.5 m, 12.4 m and 29.8 m. The same computation schedules the UAV flights: the national regulation asks for a sun more than 30° high, which at noon holds from late January to mid-November. The small model under this text lets you try any day and hour.\n\n## From the campus to Aspendos\n\nThe campus is where the method is tested, not where it ends. It is meant for cultural heritage, in the first place at the ancient city of Aspendos near Antalya, where excavation and conservation are under way. A failed survey on the campus costs a day. At an excavation, a layer that has been removed cannot be surveyed again.\n\n| On the campus | At a heritage site |\n| --- | --- |\n| Facades and roofs from UAV and close-range images | Walls, vaults and the stage building of a theatre |\n| Rooms and corridors tied to the exterior | Vaulted passages, chambers and cisterns |\n| A courtyard surveyed at two dates | A trench or a wall before and after excavation, earthquake or repair |\n| Accuracy stated with every result | Survey drawings for conservation projects |\n| Search and measurement on the web | A virtual visit, and expert examination from a distance |\n\nThe report also lists what has to change there: portable targets, because nothing is glued or drilled into historic masonry; the consent of the excavation directorate; and a data model of monument, section and stone block instead of building, floor and room. One item repeats the 252 km lesson. The control points of Aspendos are given in TUREF/TM33 although the site lies closer to the central meridian of TM30. Read in the wrong zone they would move by about 267 km, so every coordinate file has to carry its EPSG code.\n\n## The plan for the second semester\n\nThis part is a plan, not a finished product. A computation tier behind the browser will keep indicative measurement on screen separate from computation on the original data. Six services are planned on top of it: a heritage record with dated models, a solar cadastre of roofs, shading by planned buildings and trees, daylight for property valuation, a 3D cadastre of floors and flats, and flight and survey planning. They support a first assessment; they replace neither a survey nor an official record.\n\n![Workflow from acquisition to the web twin](07-end-to-end-workflow.png)\n\nEight work packages cover fourteen weeks, with the Civil Engineering Faculty as the proposed pilot: at least five independent GNSS-RTK check points, exterior and interior capture, registration to 3 cm, a building–floor–room data model and an indicative solar cadastre of the pilot.\n\n![Work plan for spring 2027](14-work-plan.png)\n\nThe interactive model below is a lightweight version of the same survey: the photogrammetric surface model resampled to about 4 m with the orthophoto draped on it, at true vertical scale.\n\n> Report 1 in the Files panel covers the first semester. Report 2, the finished thesis, follows in spring 2027, after the fieldwork has tested the three hypotheses on the pilot building.",
    "cover": {
     "src": "content/projects/2026-12-ayazaga-digital-twin/cover.jpg",
-    "thumb": "data/thumbs/935adb1297c617-900.jpg",
+    "thumb": "data/thumbs/636ada876e8ac4-900.jpg",
     "size": [
      1700,
      833
@@ -559,7 +559,7 @@
    "images": [
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/01-campus-overview.jpg",
-     "thumb": "data/thumbs/2f9d6aeae61aa7-900.jpg",
+     "thumb": "data/thumbs/3fc1c5c7d96e57-900.jpg",
      "size": [
       1700,
       975
@@ -568,7 +568,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/02-walk-mode.jpg",
-     "thumb": "data/thumbs/dd3278704cddc4-900.jpg",
+     "thumb": "data/thumbs/6840afd7f70c1e-900.jpg",
      "size": [
       2000,
       1181
@@ -577,7 +577,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/03-facade-area-measurement.jpg",
-     "thumb": "data/thumbs/0ae8b4ad6cdaaa-900.jpg",
+     "thumb": "data/thumbs/cc2d325768d03a-900.jpg",
      "size": [
       2000,
       1181
@@ -586,7 +586,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/04-distance-measurement.jpg",
-     "thumb": "data/thumbs/49e7d8352f92b0-900.jpg",
+     "thumb": "data/thumbs/da9eca02c40c12-900.jpg",
      "size": [
       2000,
       1181
@@ -595,7 +595,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/05-coordinate-readout.jpg",
-     "thumb": "data/thumbs/38c2e664cd654e-900.jpg",
+     "thumb": "data/thumbs/2c4f8510ed3fe6-900.jpg",
      "size": [
       2000,
       1181
@@ -604,7 +604,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/06-first-person-view.jpg",
-     "thumb": "data/thumbs/ab43bf5d0e0d73-900.jpg",
+     "thumb": "data/thumbs/d45ac320c7beb0-900.jpg",
      "size": [
       2000,
       1181
@@ -613,7 +613,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/07-end-to-end-workflow.png",
-     "thumb": "data/thumbs/251662c610948a-900.jpg",
+     "thumb": "data/thumbs/dd6394372298e3-900.jpg",
      "size": [
       1883,
       766
@@ -622,7 +622,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/08-platform-architecture.png",
-     "thumb": "data/thumbs/43d2d3521c3446-900.jpg",
+     "thumb": "data/thumbs/f34989046a9f71-900.jpg",
      "size": [
       2000,
       1060
@@ -631,7 +631,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/10-control-points.png",
-     "thumb": "data/thumbs/1ee0f8321e4298-900.jpg",
+     "thumb": "data/thumbs/dd661c4bf0e6c9-900.jpg",
      "size": [
       1710,
       810
@@ -640,7 +640,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/11-datum-shift.png",
-     "thumb": "data/thumbs/784999dc100f3f-900.jpg",
+     "thumb": "data/thumbs/1103bc4040ced5-900.jpg",
      "size": [
       1611,
       727
@@ -649,7 +649,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/12-solar-geometry.png",
-     "thumb": "data/thumbs/8b0bf1ae045fb6-900.jpg",
+     "thumb": "data/thumbs/5cc9f6005a693f-900.jpg",
      "size": [
       1818,
       779
@@ -658,7 +658,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/13-reported-accuracies.png",
-     "thumb": "data/thumbs/b5a65d4f0a8e74-900.jpg",
+     "thumb": "data/thumbs/ae09b6a69cd986-900.jpg",
      "size": [
       1890,
       900
@@ -667,7 +667,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/14-work-plan.png",
-     "thumb": "data/thumbs/71f7410216a85d-900.jpg",
+     "thumb": "data/thumbs/e6a84a87dbe3bc-900.jpg",
      "size": [
       1606,
       677
@@ -676,7 +676,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/15-location-map.jpg",
-     "thumb": "data/thumbs/09fc3a35cc027e-900.jpg",
+     "thumb": "data/thumbs/742bedef222ea5-900.jpg",
      "size": [
       1606,
       1196
@@ -685,7 +685,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/16-point-cloud.jpg",
-     "thumb": "data/thumbs/bb3cdfc853921f-900.jpg",
+     "thumb": "data/thumbs/5969e71d36970d-900.jpg",
      "size": [
       1800,
       1129
@@ -694,7 +694,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/17-building-search.jpg",
-     "thumb": "data/thumbs/de004f5d82b643-900.jpg",
+     "thumb": "data/thumbs/f952e85e39ac5d-900.jpg",
      "size": [
       1800,
       1129
@@ -703,7 +703,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/18-control-point-overlay.jpg",
-     "thumb": "data/thumbs/201df2c968bf93-900.jpg",
+     "thumb": "data/thumbs/32d2db1d7c31bd-900.jpg",
      "size": [
       2200,
       1380
@@ -712,7 +712,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/19-facade-length.jpg",
-     "thumb": "data/thumbs/8f786d420aa489-900.jpg",
+     "thumb": "data/thumbs/346b7c01629d6b-900.jpg",
      "size": [
       1800,
       749
@@ -721,7 +721,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/20-facade-height.jpg",
-     "thumb": "data/thumbs/23fdd0c0078118-900.jpg",
+     "thumb": "data/thumbs/210b741c4e29c0-900.jpg",
      "size": [
       1800,
       749
@@ -730,7 +730,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/21-facade-area-result.jpg",
-     "thumb": "data/thumbs/7ef3333fecceb0-900.jpg",
+     "thumb": "data/thumbs/1591d8486898f0-900.jpg",
      "size": [
       1800,
       966
@@ -739,7 +739,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/22-facade-angle.jpg",
-     "thumb": "data/thumbs/eec67d12697af1-900.jpg",
+     "thumb": "data/thumbs/421827ad8b56c9-900.jpg",
      "size": [
       1800,
       881
@@ -748,7 +748,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/23-multirotor-mode.jpg",
-     "thumb": "data/thumbs/d094253e628a43-900.jpg",
+     "thumb": "data/thumbs/0f8c6565de0ae7-900.jpg",
      "size": [
       1800,
       1129
@@ -757,7 +757,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/24-fixed-wing-mode.jpg",
-     "thumb": "data/thumbs/174a62bd17727d-900.jpg",
+     "thumb": "data/thumbs/206c662091df36-900.jpg",
      "size": [
       1800,
       1138
@@ -766,7 +766,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/25-orthophoto-qgis.jpg",
-     "thumb": "data/thumbs/fb46ae6b99c8f7-900.jpg",
+     "thumb": "data/thumbs/63d98019c49e96-900.jpg",
      "size": [
       1800,
       1078
@@ -775,7 +775,7 @@
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/26-camera-arrangements.png",
-     "thumb": "data/thumbs/5ddf6d2f3f46c5-900.jpg",
+     "thumb": "data/thumbs/bb10c543ff2662-900.jpg",
      "size": [
       1818,
       896
@@ -792,7 +792,7 @@
      "bytes": 9944250,
      "kind": "report",
      "pages": 63,
-     "thumb": "data/thumbs/c18d4831adf213-420.jpg"
+     "thumb": "data/thumbs/d90227f20843e5-420.jpg"
     },
     {
      "src": "content/projects/2026-12-ayazaga-digital-twin/Thesis_Literature-Matrix_35-Sources.xlsx",
@@ -1250,6 +1250,7 @@
     "05-live-network.jpg",
     "06-field-plan.jpg",
     "07-phone-screens.jpg",
+    "08-goal.jpg",
     "Geodazi_ISTA-2025-358.pdf",
     "Geodazi_ISTA-2025-358.xlsx",
     "from-signal-to-coordinate.png"
@@ -1268,6 +1269,10 @@
      "u-blox F9P on a car roof: 93 % of the epochs fixed, and a median horizontal difference of 1 mm to RTKLIB"
     ],
     [
+     "Guided",
+     "Eight steps from a question to a report; each says what is missing and why a choice was made"
+    ],
+    [
      "Networks",
      "GNSS baselines, directions and distances, traverses, levelling, local geoid, datum transformation"
     ],
@@ -1281,7 +1286,7 @@
     ],
     [
      "Tested",
-     "27 automatic tests at every change, against CSRS-PPP, AUSPOS, PROJ and the test cases of the IERS"
+     "33 automatic tests at every change, against CSRS-PPP, AUSPOS, PROJ and the test cases of the IERS"
     ]
    ],
    "links": [
@@ -1314,10 +1319,10 @@
    "cv_order": 3,
    "cv_title": "Geodazi — GNSS and RTK software, in development",
    "cv_sub": "Personal project, written with Claude — diyargt94.github.io/apps/rtk",
-   "body": "A satellite receiver on its own knows its position to a few metres. The carrier wave under the signal could give millimetres, but only after the orbits, the clocks, the air, the tides of the solid Earth and the antenna have been dealt with. Services such as CSRS-PPP and AUSPOS do all of that behind a form: a file goes in, a report comes back. I wanted to see what happens in between, so I am building a program that does it on my own computer and shows every step.\n\n[Open the app](apps/rtk/) and press “Try the example day”. It loads a public recording of the ISTA station on ITU’s Ayazağa campus and solves it within seconds.\n\n## How close does it get?\n\nThe comparisons use the same observation files. Differences are in millimetres.\n\n| Comparison | East | North | Up |\n|---|---|---|---|\n| Geodazi − CSRS-PPP, one receiver, 24 hours | 0.8 | 0.5 | −4.3 |\n| Geodazi − AUSPOS, the same day | 1.0 | 3.4 | −11.6 |\n| CSRS-PPP − AUSPOS: how far the two services are apart | 0.2 | 2.9 | −7.3 |\n| Geodazi − RTKLIB, baseline of 3.3 km, one hour | 1.3 | −0.3 | −3.6 |\n| Geodazi − RTKLIB, receiver on a moving car, root mean square | 7.3 | 9.6 | 14.1 |\n\nThe first two rows are repeated by an automatic test at every change of the code. The program’s own page “Formulas and validation” holds the full list, including what shorter sessions cost: one hour of GPS instead of twenty-four leaves a scatter of 4 cm in the east and 3 cm in height.\n\n![How the solution settles over the day, and the zenith delay of the troposphere beside that of CSRS-PPP](03-convergence.jpg)\n\n## From one point to a network\n\n![The two paths from a signal to a coordinate](from-signal-to-coordinate.png)\n\nThe coordinate of one point is rarely the end. Geodazi carries it on to networks of GNSS baselines, directions and distances, to traverses and levelling, to a local geoid and to the Turkish datum. The observations of my [Geomatics Project III](project.html?p=2026-06-geomatics-project-20) come with it as an example, with the tests of the adjustment and the limits of the Turkish survey regulation.\n\nUnder a roof, where no satellite is visible, it carries coordinates in from two points outside with whatever is at hand, from a total station to a tape.\n\n## For the tractor\n\nIn a field the same mathematics has to run every second. A base stands on a known point and sends its observations through a closed network, encrypted and signed; the machine solves its own position from them. A second solution, started from nothing, has to find the same place before the machine gets permission to steer.\n\n![Rehearsal of the live network on real satellites: two machines follow their lines, two bases check each other](05-live-network.jpg)\n\nSo far the tractor moves in the computer only. Its path is calculated and laid over the real observations of a day, so the true position is known at every second. In 2,400 seconds with healthy data, and again with cycle slips that the receiver does not report, the position that was allowed to steer was never more than 1.3 cm off. With a faulty Doppler, 99 wrong positions appeared, and none of them got permission.\n\nThe limit is known too. With five times the usual noise the checks are not enough: 3 of 2,400 seconds got permission while the position was more than 10 cm off. That has to be solved before a machine is steered with it.\n\n## What is still missing\n\n- The NTRIP client that will fetch corrections from public reference stations\n- The phone app and the helper for the computer, which carry the live network; here they can only be rehearsed\n- Whole-number ambiguities in the solution for a single receiver\n- Tests in a real field, with a real machine\n\nI set the goals and check the results; the code is written together with Claude, Anthropic’s AI model. The search for the whole numbers is adapted from RTKLIB, and the tides of the solid Earth from the software of the IERS. The [repository](https://github.com/DiyarGT94/gt94-rtk) lists every source.",
+   "body": "A satellite receiver on its own knows its position to a few metres. The carrier wave under the signal could give millimetres, but only after the orbits, the clocks, the air, the tides of the solid Earth and the antenna have been dealt with. Services such as CSRS-PPP and AUSPOS do all of that behind a form: a file goes in, a report comes back. I wanted to see what happens in between, so I am building a program that does it on my own computer and shows every step.\n\n[Open the app](apps/rtk/) and press “Try the example day”. It loads a public recording of the ISTA station on ITU’s Ayazağa campus and leads through all eight steps; the computation itself takes seconds.\n\n## How close does it get?\n\nThe comparisons use the same observation files. Differences are in millimetres.\n\n| Comparison | East | North | Up |\n|---|---|---|---|\n| Geodazi − CSRS-PPP, one receiver, 24 hours | 0.8 | 0.5 | −4.3 |\n| Geodazi − AUSPOS, the same day | 1.0 | 3.4 | −11.6 |\n| CSRS-PPP − AUSPOS: how far the two services are apart | 0.2 | 2.9 | −7.3 |\n| Geodazi − RTKLIB, baseline of 3.3 km, one hour | 1.3 | −0.3 | −3.6 |\n| Geodazi − RTKLIB, receiver on a moving car, root mean square | 7.3 | 9.6 | 14.1 |\n\nThe first two rows are repeated by an automatic test at every change of the code. The program’s own page “Formulas and validation” holds the full list, including what shorter sessions cost: one hour of GPS instead of twenty-four leaves a scatter of 4 cm in the east and 3 cm in height.\n\n![How the solution settles over the day, and the zenith delay of the troposphere beside that of CSRS-PPP](03-convergence.jpg)\n\n## It says why at every step\n\n![The first step: what do you want to find?](08-goal.jpg) ![The last step: the coordinate, its point code and the report](02-static-point.jpg)\n\nThe program first asks what you want to find. It then matches the files, names the ones that are missing and where to get them, and explains each setting it chooses. At the end stands the coordinate with an answer to the question “Can the result be trusted?”, and a report of twelve pages.\n\nThe result also becomes a point code: 30 characters that carry the coordinate, its datum and epoch, its precision and the height of the antenna. Typed in at the base in the field, it sets the base up without copying numbers. A typing error is noticed; an automatic test tries all 930 ways to get one character wrong.\n\n## From one point to a network\n\n![The two paths from a signal to a coordinate](from-signal-to-coordinate.png)\n\nThe coordinate of one point is rarely the end. Geodazi carries it on to networks of GNSS baselines, directions and distances, to traverses and levelling, to a local geoid and to the Turkish datum. The observations of my [Geomatics Project III](project.html?p=2026-06-geomatics-project-20) come with it as an example, with the tests of the adjustment and the limits of the Turkish survey regulation.\n\nUnder a roof, where no satellite is visible, it carries coordinates in from two points outside with whatever is at hand, from a total station to a tape.\n\n## For the tractor\n\nIn a field the same mathematics has to run every second. A base stands on a known point and sends its observations through a closed network, encrypted and signed; the machine solves its own position from them. The estimated error has to stay under 6 cm, and three more checks stand between that position and the steering:\n\n- **A second solution**, started from nothing, has to find the same place.\n- **The machine’s own carrier phase** has to confirm how far the position moved since the last second.\n- **The base watches itself.** A push of 6 cm was noticed within two seconds in all 40 attempts with enough satellites, spread over the day. Every machine then loses its permission.\n\n![Rehearsal of the live network on real satellites: two machines follow their lines, two bases check each other](05-live-network.jpg)\n\nSo far the tractor moves in the computer only. Its path is calculated and laid over the real observations of a whole day, so the true position is known in each of 78,181 seconds.\n\n| The whole day with | Allowed to steer | Over 10 cm wrong | Largest error while allowed |\n|---|---|---|---|\n| Healthy data | 95.0 % | 0 | 3.9 cm |\n| Hidden cycle slips | 95.0 % | 0 | 2.8 cm |\n| A faulty Doppler | 38.3 % | 461 | 3.9 cm |\n\nNone of the 461 wrong positions got permission. An earlier version did allow one, 43 cm off, for a single second. The check with the carrier phase came out of that, and a test repeats this second at every change of the code.\n\nThe limits are known too. With three to five times the usual noise the base takes its own noise for a movement and stops the machines: safe, but no work gets done. Reflections and shade are not in the rehearsal at all.\n\n## What is still missing\n\n- The NTRIP client that will fetch corrections from public reference stations\n- The phone app and the helper for the computer, which carry the live network; here they can only be rehearsed\n- Whole-number ambiguities in the solution for a single receiver\n- Tests in a real field, with a real machine\n\nI set the goals and check the results; the code is written together with Claude, Anthropic’s AI model. The search for the whole numbers is adapted from RTKLIB, and the tides of the solid Earth from the software of the IERS. The [repository](https://github.com/DiyarGT94/gt94-rtk) lists every source.",
    "cover": {
     "src": "content/projects/2026-12-rtk-gnss/01-geodazi.jpg",
-    "thumb": "data/thumbs/74f334ad08faee-900.jpg",
+    "thumb": "data/thumbs/26b4855e65d2df-900.jpg",
     "size": [
      2002,
      1195
@@ -1326,25 +1331,25 @@
    "images": [
     {
      "src": "content/projects/2026-12-rtk-gnss/02-static-point.jpg",
-     "thumb": "data/thumbs/0b993899450660-900.jpg",
+     "thumb": "data/thumbs/cb3f02977e2269-900.jpg",
      "size": [
       2000,
       1250
      ],
-     "caption": "The coordinate of ISTA from 24 hours, with its standard deviations"
+     "caption": "The last of the eight steps: the coordinate of ISTA, its point code and the report in three formats"
     },
     {
      "src": "content/projects/2026-12-rtk-gnss/03-convergence.jpg",
-     "thumb": "data/thumbs/d6a5426822dd67-900.jpg",
+     "thumb": "data/thumbs/fb4e0724c60af0-900.jpg",
      "size": [
       2000,
-      1250
+      1187
      ],
      "caption": "How the solution settles, and the zenith delay beside the one from CSRS-PPP"
     },
     {
      "src": "content/projects/2026-12-rtk-gnss/04-gnss-network.jpg",
-     "thumb": "data/thumbs/e1c40472531734-900.jpg",
+     "thumb": "data/thumbs/b26750754c157d-900.jpg",
      "size": [
       2000,
       1250
@@ -1353,7 +1358,7 @@
     },
     {
      "src": "content/projects/2026-12-rtk-gnss/05-live-network.jpg",
-     "thumb": "data/thumbs/19802ae81f9941-900.jpg",
+     "thumb": "data/thumbs/5c8d13f9c710c6-900.jpg",
      "size": [
       2000,
       1250
@@ -1362,7 +1367,7 @@
     },
     {
      "src": "content/projects/2026-12-rtk-gnss/06-field-plan.jpg",
-     "thumb": "data/thumbs/9c05edea4c61d6-900.jpg",
+     "thumb": "data/thumbs/37bc6129d0dd47-900.jpg",
      "size": [
       2000,
       1250
@@ -1371,7 +1376,7 @@
     },
     {
      "src": "content/projects/2026-12-rtk-gnss/07-phone-screens.jpg",
-     "thumb": "data/thumbs/8c70dfcc1237d4-900.jpg",
+     "thumb": "data/thumbs/378cb5c24ed20d-900.jpg",
      "size": [
       2000,
       1333
@@ -1379,8 +1384,17 @@
      "caption": "The screens of the phone app, played back in the browser from the recorded day"
     },
     {
+     "src": "content/projects/2026-12-rtk-gnss/08-goal.jpg",
+     "thumb": "data/thumbs/79dd59822d77bb-900.jpg",
+     "size": [
+      2000,
+      1250
+     ],
+     "caption": "The first step: what do you want to find?"
+    },
+    {
      "src": "content/projects/2026-12-rtk-gnss/from-signal-to-coordinate.png",
-     "thumb": "data/thumbs/cd1091e43b4642-900.jpg",
+     "thumb": "data/thumbs/3014ee06ccfdaa-900.jpg",
      "size": [
       2310,
       1400
@@ -1392,19 +1406,19 @@
     {
      "src": "content/projects/2026-12-rtk-gnss/Geodazi_ISTA-2025-358.pdf",
      "name": "Geodazi_ISTA-2025-358.pdf",
-     "title": "Report written by the program for the example day (5 pages)",
+     "title": "Report written by the program for the example day (12 pages)",
      "ext": "PDF",
-     "bytes": 197513,
+     "bytes": 312322,
      "kind": "report",
-     "pages": 5,
-     "thumb": "data/thumbs/f9bea1a9b2a751-420.jpg"
+     "pages": 12,
+     "thumb": "data/thumbs/6f306e3e04b1e2-420.jpg"
     },
     {
      "src": "content/projects/2026-12-rtk-gnss/Geodazi_ISTA-2025-358.xlsx",
      "name": "Geodazi_ISTA-2025-358.xlsx",
      "title": "The same result as an Excel workbook",
      "ext": "XLSX",
-     "bytes": 9789,
+     "bytes": 111518,
      "kind": "sheet"
     }
    ],
@@ -1512,10 +1526,10 @@
    "cv_order": 2,
    "cv_title": "Urban growth and walking access to transit in western Ankara",
    "cv_sub": "Geomatics Engineering Design, group of six",
-   "body": "Do the areas built up between 2015 and 2025 in western Ankara lie within a 5, 10 or 15-minute walk of today's bus, metro and rail stops? Answering it needed two kinds of geomatics: remote sensing to find where the city grew, and network analysis to measure how far that growth sits from public transport.\n\n## Method\n\n- **Land cover** — Landsat 8/9 Collection 2 Level-2 scenes from the Microsoft Planetary Computer, combined into median composites for three epochs and two seasons, classified with a Random Forest (300 trees, 25 features) trained on pure ESA WorldCover 2020 cells. New built-up land is a 30 m cell that is non-built in 2015 and built in 2025, filtered with a probability rule and a minimum mapping unit of 0.45 ha.\n- **Access** — the OpenStreetMap walking network with 1,377 bus stops, 112 rail stops and the bus routes; stops snapped within 150 m, multi-source Dijkstra on the network, and a 30 m walking-time grid.\n- **Robustness** — three stop-data scenarios and three walking speeds. A gap counts as robust only if it appears in every scenario.\n\n![The workflow, with the quality check that sends the features back for revision](workflow.png)\n\n## Results\n\nOf the 23.2 km² of new built-up land, 49 % lies within a 15-minute walk of a mapped stop; for land that was already built up in 2015 the figure is 77 %. If every arterial road is assumed to have a stop, the new land reaches 90 %.\n\n- **Yenimahalle** is well served under every assumption: 86–95 % of its new land is within 15 minutes.\n- **Sincan** took 42 % of the growth and is limited by its data: 20 % with mapped stops, 84 % with the upper bound. OpenStreetMap holds 3.3 bus stops per built-up km² there, against 20.2 in Yenimahalle.\n- **2.4 km²** is outside the catchment in every case — the places where a feeder line or a new stop would matter first.\n- **Walking speed** changes the answer little: 1.0 to 1.4 m/s moves the share from 45.5 % to 52.5 %.\n\n![Where the city grew between 2015 and 2025](map-a-urban-growth.png) ![New built-up land coloured by its walking time to a stop](map-c-spatial-mismatch.png)\n\n![Results by district, by stop-data scenario and by walking speed](results-charts.png)\n\nClassification accuracy is reported against WorldCover, which itself has about 74 % global overall accuracy; the main confusions are bare ground with built-up land and with steppe vegetation. Adding spring images and the seasonal NDVI difference raised overall accuracy from 78 % to 83 %.\n\n## Reproducibility\n\nThe whole analysis runs from one command, in eight topics from the district boundaries to the poster maps. Thirteen automated tests check it, four of them on a made-up town that needs no internet, and a Colab notebook lets anyone repeat it. It is documented with ISO 19115-1 metadata and an ISO 19157 data-quality report.",
+   "body": "Do the areas built up between 2015 and 2025 in western Ankara lie within a 5, 10 or 15-minute walk of today's bus, metro and rail stops? Answering it needed two kinds of geomatics: remote sensing to find where the city grew, and network analysis to measure how far that growth sits from public transport.\n\n## Method\n\n- **Land cover** — Landsat 8/9 Collection 2 Level-2 scenes from the Microsoft Planetary Computer, combined into median composites for three epochs and two seasons, classified with a Random Forest (300 trees, 25 features) trained on pure ESA WorldCover 2020 cells. New built-up land is a 30 m cell that is non-built in 2015 and built in 2025, filtered with a probability rule and a minimum mapping unit of 0.45 ha.\n- **Access** — the OpenStreetMap walking network with 1,377 bus stops, 112 rail stops and the bus routes; stops snapped within 150 m, multi-source Dijkstra on the network, and a 30 m walking-time grid.\n- **Robustness** — three stop-data scenarios and three walking speeds. A gap counts as robust only if it appears in every scenario.\n\n![The workflow, with the quality check that sends the features back for revision](workflow.png)\n\n## Results\n\nOf the 23.2 km² of new built-up land, 49 % lies within a 15-minute walk of a mapped stop; for land that was already built up in 2015 the figure is 77 %. If every arterial road is assumed to have a stop, the new land reaches 90 %.\n\n- **Yenimahalle** is well served under every assumption: 86–95 % of its new land is within 15 minutes.\n- **Sincan** took 42 % of the growth and is limited by its data: 20 % with mapped stops, 84 % with the upper bound. OpenStreetMap holds 3.3 bus stops per built-up km² there, against 20.2 in Yenimahalle.\n- **2.4 km²** is outside the catchment in every case — the places where a feeder line or a new stop would matter first.\n- **Walking speed** changes the answer little: 1.0 to 1.4 m/s moves the share from 45.5 % to 52.5 %.\n\n![Where the city grew between 2015 and 2025](map-a-urban-growth.png) ![New built-up land coloured by its walking time to a stop](map-c-spatial-mismatch.png)\n\n![Results by district, by stop-data scenario and by walking speed](results-charts.png)\n\nClassification accuracy is reported against WorldCover, which itself has about 74 % global overall accuracy; the main confusions are bare ground with built-up land and with steppe vegetation. Adding spring images and the seasonal NDVI difference raised overall accuracy from 78 % to 83 %.\n\n## Reproducibility\n\nThe whole analysis runs from one command, in eight topics from the district boundaries to the poster maps. Thirteen automated tests check it, four of them on a made-up town that needs no internet, and a Colab notebook lets anyone repeat it. It is documented with ISO 19115-1 metadata and an ISO 19157 data-quality report.\n\nOn 27 December 2026 the study was repeated from nothing on GitHub’s servers, from the open data to the maps, in 1 hour and 49 minutes. It found 23.3 km² of new built-up land instead of 23.2, and the shares for every district came out the same. [See the run](https://github.com/DiyarGT94/ankara-urban-growth-walk-access/actions/runs/52119214464).",
    "cover": {
     "src": "content/projects/2026-12-ankara-urban-growth-walk-access/fig-01.jpg",
-    "thumb": "data/thumbs/be609bb4537f9e-900.jpg",
+    "thumb": "data/thumbs/336bce678c32af-900.jpg",
     "size": [
      1701,
      2123
@@ -1524,7 +1538,7 @@
    "images": [
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/cover.jpg",
-     "thumb": "data/thumbs/d9610a43bf51ef-900.jpg",
+     "thumb": "data/thumbs/cc154456560be2-900.jpg",
      "size": [
       1600,
       2263
@@ -1533,7 +1547,7 @@
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/data-model.png",
-     "thumb": "data/thumbs/05aae45b8ee345-900.jpg",
+     "thumb": "data/thumbs/4b0a24994e2664-900.jpg",
      "size": [
       2200,
       1117
@@ -1542,7 +1556,7 @@
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/map-a-urban-growth.png",
-     "thumb": "data/thumbs/315c39f9a5aecb-900.jpg",
+     "thumb": "data/thumbs/538efb5ad56132-900.jpg",
      "size": [
       1289,
       1588
@@ -1551,7 +1565,7 @@
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/map-b-walking-time.png",
-     "thumb": "data/thumbs/49c7ab93d89e93-900.jpg",
+     "thumb": "data/thumbs/a263225e690d71-900.jpg",
      "size": [
       1289,
       1585
@@ -1560,7 +1574,7 @@
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/map-c-spatial-mismatch.png",
-     "thumb": "data/thumbs/319a9a703a678f-900.jpg",
+     "thumb": "data/thumbs/70f7f9b740a82f-900.jpg",
      "size": [
       1289,
       1555
@@ -1569,7 +1583,7 @@
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/map-d-robustness.png",
-     "thumb": "data/thumbs/d1aa1b85498978-900.jpg",
+     "thumb": "data/thumbs/87561572582ddb-900.jpg",
      "size": [
       1289,
       1585
@@ -1578,7 +1592,7 @@
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/results-charts.png",
-     "thumb": "data/thumbs/8cc8f2a3336182-900.jpg",
+     "thumb": "data/thumbs/d00d4b4c773fc8-900.jpg",
      "size": [
       1801,
       1249
@@ -1587,7 +1601,7 @@
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/system-architecture.png",
-     "thumb": "data/thumbs/035510e8c3b5fe-900.jpg",
+     "thumb": "data/thumbs/02dde599299389-900.jpg",
      "size": [
       2000,
       1547
@@ -1596,7 +1610,7 @@
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/workflow.png",
-     "thumb": "data/thumbs/b4b81016248303-900.jpg",
+     "thumb": "data/thumbs/970ae5c90ebc4b-900.jpg",
      "size": [
       1700,
       1331
@@ -1613,7 +1627,7 @@
      "bytes": 14993799,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/a10ca5edc0ab57-420.jpg"
+     "thumb": "data/thumbs/31bd557d732b1d-420.jpg"
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/GEO403E_Jury-2_Slides.pdf",
@@ -1623,7 +1637,7 @@
      "bytes": 7960848,
      "kind": "report",
      "pages": 15,
-     "thumb": "data/thumbs/8e6d54c84e8350-420.jpg"
+     "thumb": "data/thumbs/0429894510bfad-420.jpg"
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/GEO403E_Data-Quality-Report_ISO-19157.pdf",
@@ -1633,7 +1647,7 @@
      "bytes": 152234,
      "kind": "report",
      "pages": 7,
-     "thumb": "data/thumbs/6cf961da21fb52-420.jpg"
+     "thumb": "data/thumbs/5aaaa671a8ada3-420.jpg"
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/GEO403E_References.pdf",
@@ -1643,7 +1657,7 @@
      "bytes": 54530,
      "kind": "report",
      "pages": 3,
-     "thumb": "data/thumbs/296498a647db24-420.jpg"
+     "thumb": "data/thumbs/4d1bdff8baf5ed-420.jpg"
     },
     {
      "src": "content/projects/2026-12-ankara-urban-growth-walk-access/GEO403E_Feature-Importance.csv",
@@ -2008,7 +2022,7 @@
    "body": "I hold the İHA-1 UAV pilot licence issued by Turkey's Directorate General of Civil Aviation (SHGM). For mapping, the drone is a measuring instrument: the flight plan fixes the ground sample distance and the image overlap, ground control ties the images to a coordinate system, and the processing chain turns the image block into orthophotos and surface models.\n\nThe nadir frames under *From the field* come from flights over Ayazağa campus. The campus model in my graduation thesis and the UAV block of Geomatics Project III are built from images of this kind.",
    "cover": {
     "src": "content/projects/2026-12-drone-mapping/cover.jpg",
-    "thumb": "data/thumbs/6fabc7ac49370d-900.jpg",
+    "thumb": "data/thumbs/ce5ab12be8ff77-900.jpg",
     "size": [
      1400,
      1006
@@ -2143,7 +2157,7 @@
    "body": "Geomatics Project III is ITU's capstone field course: a team establishes control on a real site, proves its accuracy and then uses it for mapping. We worked on our section of Ayazağa campus in spring 2026 and wrote three reports, on geodesy (58 pages), photogrammetry (81 pages) and remote sensing (44 pages). I led the team and wrote the individual section on the 3D model and flight simulation.\n\n## Geodesy: a C3-order network to BÖHHBÜY\n\n**Design and monumentation.** Candidate points were judged for intervisibility, access, ground stability and an open sky for GNSS, then monumented and documented with witness sketches.\n\n![The network on the campus orthophoto: GNSS baselines in green, direction observations in red](fig-network-on-orthophoto.jpg)\n\n**Instrument control.** The Wild T2 theodolite was checked before the field work, including the collimation and index-error tests in my spreadsheet below.\n\n**Observations.** Horizontal directions were observed with the T2 in four full sets, and the points were occupied with static GNSS in 30-minute sessions (receivers rated 2.5 mm + 0.1 ppm horizontally).\n\n**Computation.**\n- Six baselines from the reference stations ISTA and PALA, all with fixed ambiguities, were adjusted by least squares in TUREF. The C3 points came out with formal standard deviations of 0.2 to 0.3 mm (BÖHHBÜY Article 22).\n- The elevated point F223ISIK was fixed by a direction adjustment in ED50 from the network points F2232301 to F2232303: m₀ = ±25.95 cc and a point position error of 4.87 cm.\n- A local geoid from GNSS-levelling gave the orthometric heights of the new points, H = h − N.\n- ED50 coordinates were moved to TUREF with a four-parameter Helmert transformation on four common points.\n- The cost of the triangulation and field phase came to 370,331.10 TL before VAT, on the May 2026 İller Bankası unit prices.\n\n## Photogrammetry\n\n**Aerial.** The UAV images of the campus were processed in Agisoft Metashape. Alignment produced about 530,000 tie points; the ground control points (TUREF/TM30) were marked and the bundle adjustment re-run; the dense cloud reached about 229 million points; the DEM was built at 5 cm and the orthomosaic at about 2.5 cm per pixel. The mean reprojection error was 0.686 pixels, and the RMSE on the control points was 1.5 cm in X, 1.8 cm in Y and 4.5 cm in height, 5.1 cm in 3D.\n\n![Orthomosaic from our UAV images](aerial-orthomosaic.jpg) ![Digital elevation model](aerial-dem.jpg)\n\n**Terrestrial.** The Barça Academy façade was modelled from close-range photographs, from the point cloud to the textured model.\n\n![Barça Academy façade, textured model](facade-textured-oblique.jpg) ![Barça Academy façade, point cloud](facade-point-cloud.jpg)\n\n**My flight and route.** Each of us planned a UAV flight over a work zone. Mine was planned in QGroundControl; the TIN model, route alignment and longitudinal profile were then drawn from the surface.\n\n![My UAV flight plan](my-uav-flight-plan.jpg) ![My TIN model and route alignment](my-tin-model-and-route.jpg)\n\n## Remote sensing\n\nThe team compared Sentinel-2 L1C and L2A band values over campus, checked a Pléiades image against our UAV orthophoto at five common points, studied the spectral signatures of campus plants and classified land cover. Each member ran four classifiers on the same classes. My results: 93.8 % overall accuracy (κ = 0.917) with k-means in ESA SNAP, 91.3 % (κ = 0.883) with maximum likelihood, 91.3 % (κ = 0.883) with object-based classification of RGB + NIR in ArcGIS Pro, and 88.8 % (κ = 0.850) when GLCM texture was added.\n\n![Pléiades land cover: spectral bands alone against spectral bands plus texture](fig-pleiades-classification.png)\n\nMy individual section built a 3D model and flight simulation in ArcGIS Pro: a 5×5 median-filtered Sentinel-2 B4 image draped over the ASTER elevation model. The video is in the files.\n\n## The computations\n\nThe adjustment work is in our spreadsheets, and the figures here are drawn straight from them.\n\nA **local geoid** was fitted to nine GNSS-levelling points as a second-order polynomial surface by least squares (m₀ = ±0.82 mm with three degrees of freedom) and checked on two independent test points (+0.10 and −0.10 mm).\n\n![Local geoid from GNSS-levelling, fitted to nine points and checked on two](fig-geoid-surface.png)\n\n**Direction sets** observed with the Wild T2 were reduced and checked after measuring the collimation and index errors, and a new point was intersected from three stations with the orientation unknowns solved in the same adjustment.\n\n![Direction sets and the point solved from them](fig-direction-intersection.png)\n\nThe **datum transformation** from ED50 to TUREF used a four-parameter Helmert model on four common points: scale +4.4 ppm and rotation 4.1″. The report gives m₀ = ±7.07 cm; recomputing it while preparing this page showed that those residuals were numerical (the normal equations were built from uncentred coordinates) and that the centred solution fits to ±2.3 mm.\n\n![Helmert transformation: residuals before and after centring the coordinates](fig-helmert-residuals.png)",
    "cover": {
     "src": "content/projects/2026-06-geomatics-project-20/cover.jpg",
-    "thumb": "data/thumbs/fe3eb77e5dcda4-900.jpg",
+    "thumb": "data/thumbs/ee53bb14a4a877-900.jpg",
     "size": [
      1600,
      1228
@@ -2152,7 +2166,7 @@
    "images": [
     {
      "src": "content/projects/2026-06-geomatics-project-20/aerial-dem.jpg",
-     "thumb": "data/thumbs/b6625448ba15ef-900.jpg",
+     "thumb": "data/thumbs/c7f495ae59e0c3-900.jpg",
      "size": [
       1220,
       741
@@ -2161,7 +2175,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/aerial-dense-point-cloud.jpg",
-     "thumb": "data/thumbs/1221ac067a549d-900.jpg",
+     "thumb": "data/thumbs/b43899234089fc-900.jpg",
      "size": [
       1176,
       704
@@ -2170,7 +2184,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/aerial-orthomosaic.jpg",
-     "thumb": "data/thumbs/de44e310020a8d-900.jpg",
+     "thumb": "data/thumbs/10c75503ee63ae-900.jpg",
      "size": [
       1243,
       775
@@ -2179,7 +2193,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/aerial-textured-mesh.jpg",
-     "thumb": "data/thumbs/cf673361ce31db-900.jpg",
+     "thumb": "data/thumbs/409d36fa930668-900.jpg",
      "size": [
       1265,
       777
@@ -2188,7 +2202,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/facade-point-cloud.jpg",
-     "thumb": "data/thumbs/8d69dbb2311f4f-900.jpg",
+     "thumb": "data/thumbs/d8db1226e90001-900.jpg",
      "size": [
       1233,
       771
@@ -2197,7 +2211,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/facade-textured-front.jpg",
-     "thumb": "data/thumbs/1c49ed35d66a9b-900.jpg",
+     "thumb": "data/thumbs/5ef6aa4422afa0-900.jpg",
      "size": [
       999,
       625
@@ -2206,7 +2220,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/facade-textured-oblique.jpg",
-     "thumb": "data/thumbs/0cd930b3110d0c-900.jpg",
+     "thumb": "data/thumbs/b094cdacffd2b3-900.jpg",
      "size": [
       1174,
       735
@@ -2215,7 +2229,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/fig-01.jpg",
-     "thumb": "data/thumbs/d01ea08711abcf-900.jpg",
+     "thumb": "data/thumbs/cbff73eeffecaf-900.jpg",
      "size": [
       1599,
       1737
@@ -2224,7 +2238,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/fig-direction-intersection.png",
-     "thumb": "data/thumbs/9d88dc195f0bf5-900.jpg",
+     "thumb": "data/thumbs/806d10e5cbb8b0-900.jpg",
      "size": [
       1634,
       1064
@@ -2233,7 +2247,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/fig-geoid-surface.png",
-     "thumb": "data/thumbs/0a3be7e977af2c-900.jpg",
+     "thumb": "data/thumbs/d201de038aef4b-900.jpg",
      "size": [
       1634,
       1178
@@ -2242,7 +2256,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/fig-helmert-residuals.png",
-     "thumb": "data/thumbs/73ed085e383130-900.jpg",
+     "thumb": "data/thumbs/a877cdc8009514-900.jpg",
      "size": [
       1634,
       1140
@@ -2251,7 +2265,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/fig-network-on-orthophoto.jpg",
-     "thumb": "data/thumbs/8107312bc28e33-900.jpg",
+     "thumb": "data/thumbs/399ea79426657e-900.jpg",
      "size": [
       2280,
       1634
@@ -2260,7 +2274,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/fig-pleiades-classification.png",
-     "thumb": "data/thumbs/373257ece4ba10-900.jpg",
+     "thumb": "data/thumbs/556dbea73fb4cc-900.jpg",
      "size": [
       2295,
       782
@@ -2269,7 +2283,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/gcp-distribution.png",
-     "thumb": "data/thumbs/c40446730a76e2-900.jpg",
+     "thumb": "data/thumbs/ff103e7f0c90a7-900.jpg",
      "size": [
       2000,
       1535
@@ -2278,7 +2292,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/my-route-profile.jpg",
-     "thumb": "data/thumbs/e90eba34062d7e-900.jpg",
+     "thumb": "data/thumbs/bb80c81501d278-900.jpg",
      "size": [
       708,
       887
@@ -2287,7 +2301,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/my-tin-model-and-route.jpg",
-     "thumb": "data/thumbs/d238eb60667289-900.jpg",
+     "thumb": "data/thumbs/9ad0f58c801000-900.jpg",
      "size": [
       630,
       358
@@ -2296,7 +2310,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/my-uav-flight-plan.jpg",
-     "thumb": "data/thumbs/aa7be3c0c5b1dd-900.jpg",
+     "thumb": "data/thumbs/619167ef377781-900.jpg",
      "size": [
       1400,
       730
@@ -2305,7 +2319,7 @@
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/uav-flight-routes.png",
-     "thumb": "data/thumbs/19a23204be0dba-900.jpg",
+     "thumb": "data/thumbs/178daa2341de8b-900.jpg",
      "size": [
       2000,
       1500
@@ -2322,7 +2336,7 @@
      "bytes": 2351000,
      "kind": "report",
      "pages": 58,
-     "thumb": "data/thumbs/42b285b086bbe5-420.jpg"
+     "thumb": "data/thumbs/ab435b3fc906b1-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_Photogrammetry-Report_Team-23.pdf",
@@ -2332,7 +2346,7 @@
      "bytes": 11815354,
      "kind": "report",
      "pages": 81,
-     "thumb": "data/thumbs/8b7f46339cae20-420.jpg"
+     "thumb": "data/thumbs/d66856f616631f-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_Remote-Sensing-Report_Team-23.pdf",
@@ -2342,7 +2356,7 @@
      "bytes": 6032981,
      "kind": "report",
      "pages": 44,
-     "thumb": "data/thumbs/2720813a9b900a-420.jpg"
+     "thumb": "data/thumbs/a896544d9089c4-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_3D-Model-and-Flight-Simulation_D-Ozturk.pdf",
@@ -2352,7 +2366,7 @@
      "bytes": 1247879,
      "kind": "report",
      "pages": 8,
-     "thumb": "data/thumbs/fc7d8435ecb40f-420.jpg"
+     "thumb": "data/thumbs/2740df34983b01-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_Local-Geoid_GNSS-Levelling.xlsx",
@@ -2426,7 +2440,7 @@
      "bytes": 2389796,
      "kind": "report",
      "pages": 79,
-     "thumb": "data/thumbs/43e108dbeeb3e2-420.jpg"
+     "thumb": "data/thumbs/0e2083d9f382bf-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_GNSS-Baseline-Processing-Report.pdf",
@@ -2436,7 +2450,7 @@
      "bytes": 3945093,
      "kind": "report",
      "pages": 63,
-     "thumb": "data/thumbs/f5ccfa87c2f7ad-420.jpg"
+     "thumb": "data/thumbs/bbcdff37061d22-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_GNSS-Baselines-Summary.pdf",
@@ -2446,7 +2460,7 @@
      "bytes": 51183,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/20faec9967d8c5-420.jpg"
+     "thumb": "data/thumbs/8e5f04fc476290-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_Network-Adjustment-Report-1.pdf",
@@ -2456,7 +2470,7 @@
      "bytes": 316244,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/1d7d1d0b898412-420.jpg"
+     "thumb": "data/thumbs/517915f40f451d-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_Network-Adjustment-Report-2.pdf",
@@ -2466,7 +2480,7 @@
      "bytes": 294978,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/6692f5087f61d5-420.jpg"
+     "thumb": "data/thumbs/9d150909e339eb-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_Network-Adjustment-Report-3.pdf",
@@ -2476,7 +2490,7 @@
      "bytes": 272160,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/af749b5d147c7c-420.jpg"
+     "thumb": "data/thumbs/97d72a219db905-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_Point-Witness-Sketches.pdf",
@@ -2486,7 +2500,7 @@
      "bytes": 11595447,
      "kind": "report",
      "pages": 3,
-     "thumb": "data/thumbs/df0b384840868f-420.jpg"
+     "thumb": "data/thumbs/d4c7819c4c9b5a-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_Measurement-Sketch-1.pdf",
@@ -2496,7 +2510,7 @@
      "bytes": 964632,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/e8060062787868-420.jpg"
+     "thumb": "data/thumbs/15635fbd9c9b36-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_Measurement-Sketch-2.pdf",
@@ -2506,7 +2520,7 @@
      "bytes": 960660,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/890e21d1bda855-420.jpg"
+     "thumb": "data/thumbs/e1d79e43e0dfa4-420.jpg"
     },
     {
      "src": "content/projects/2026-06-geomatics-project-20/GP20_Network-Design-on-Orthophoto.pdf",
@@ -2516,7 +2530,7 @@
      "bytes": 4414678,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/e5b4f470185bed-420.jpg"
+     "thumb": "data/thumbs/253228a1fb09f0-420.jpg"
     }
    ],
    "models": [],
@@ -2629,7 +2643,7 @@
    "body": "Hamle helps a player understand their own games. Paste one from chess.com or lichess, and Stockfish evaluates every position inside the browser. The evaluations become winning chances, the drop in winning chances is the price of a move, and a rule-based generator turns that into sentences: why the move was good or bad, what to play instead, and what the opponent would have answered.\n\n## Who stands for whom\n\nIn Turkish the bishop is called *fil*, an elephant. The knight is *at*, a horse; the rook is *kale*, a fortress; the king is *şah*, a ruler. The figure sets take those names at their word.\n\n**Landmarks.** Hagia Sophia is the king and the Eiffel Tower the queen. Galata Tower, Big Ben and the Tower of Pisa hold the back rank, behind eight pyramids of Giza.\n\n**Soldiers.** A sultan and his general, siege towers on wheels, archers, cavalry and a line of spearmen.\n\n![The landmarks set, in white marble](09-landmarks.jpg)\n\n![The soldiers set](08-soldiers.jpg)\n\nThere is an animal set too, where the elephant really is an elephant, and two sets in the Staunton pattern: boxwood against ebony, and gold against obsidian. No 3D file is loaded for any of them. A small modelling kit builds each piece from lathes, cylinders and extruded outlines, and finishes the figures as white marble with gold leaf or as dark bronze. The border of the board is drawn after the tiles of Kütahya.\n\n![The Opera Game, Morphy 1858: the queen, here the Eiffel Tower, is sacrificed on b8 and the coach explains the mate](07-opera-game-landmarks.jpg)\n\n## Beyond the single move\n\nHamle also builds a style profile of the opponent and plays on in that style, so a critical moment can be replayed three ways: as the engine would, as this opponent probably would, and as it really happened. The player’s own mistakes become puzzles.\n\nThe technical report documents the architecture, the evaluation method and the tests. The software and the report were written with the help of AI assistants, as the report declares. None of it is surveying — but it is where I learnt how a complete piece of software is designed, tested and shipped.",
    "cover": {
     "src": "content/projects/2026-12-hamle-chess-coach/07-opera-game-landmarks.jpg",
-    "thumb": "data/thumbs/264a8780b87e74-900.jpg",
+    "thumb": "data/thumbs/8b31b89e22fd5b-900.jpg",
     "size": [
      2016,
      1260
@@ -2638,7 +2652,7 @@
    "images": [
     {
      "src": "content/projects/2026-12-hamle-chess-coach/01-game-review.jpg",
-     "thumb": "data/thumbs/ab6dfe62664ff9-900.jpg",
+     "thumb": "data/thumbs/3e017e43d1518f-900.jpg",
      "size": [
       1440,
       900
@@ -2647,7 +2661,7 @@
     },
     {
      "src": "content/projects/2026-12-hamle-chess-coach/02-home.jpg",
-     "thumb": "data/thumbs/74d24bf371e070-900.jpg",
+     "thumb": "data/thumbs/ecf8377589f295-900.jpg",
      "size": [
       1440,
       900
@@ -2656,7 +2670,7 @@
     },
     {
      "src": "content/projects/2026-12-hamle-chess-coach/03-opponent-profile.jpg",
-     "thumb": "data/thumbs/92bf2dc06ef3eb-900.jpg",
+     "thumb": "data/thumbs/e83314bc0ba30a-900.jpg",
      "size": [
       1440,
       900
@@ -2665,7 +2679,7 @@
     },
     {
      "src": "content/projects/2026-12-hamle-chess-coach/04-play-against-a-clone.jpg",
-     "thumb": "data/thumbs/e9446cf7e4c1c5-900.jpg",
+     "thumb": "data/thumbs/be00dae4c8a1e5-900.jpg",
      "size": [
       1440,
       900
@@ -2674,7 +2688,7 @@
     },
     {
      "src": "content/projects/2026-12-hamle-chess-coach/05-mobile.jpg",
-     "thumb": "data/thumbs/4c4c2af79692c5-900.jpg",
+     "thumb": "data/thumbs/16eb46913168ff-900.jpg",
      "size": [
       1800,
       743
@@ -2683,7 +2697,7 @@
     },
     {
      "src": "content/projects/2026-12-hamle-chess-coach/06-3d-studio.jpg",
-     "thumb": "data/thumbs/56a463147c9e4b-900.jpg",
+     "thumb": "data/thumbs/07159d68abedba-900.jpg",
      "size": [
       1440,
       900
@@ -2692,7 +2706,7 @@
     },
     {
      "src": "content/projects/2026-12-hamle-chess-coach/08-soldiers.jpg",
-     "thumb": "data/thumbs/e7598ce375b1f4-900.jpg",
+     "thumb": "data/thumbs/faf8550b2ff981-900.jpg",
      "size": [
       1800,
       569
@@ -2701,7 +2715,7 @@
     },
     {
      "src": "content/projects/2026-12-hamle-chess-coach/09-landmarks.jpg",
-     "thumb": "data/thumbs/363656c890d361-900.jpg",
+     "thumb": "data/thumbs/53b03dc0517e03-900.jpg",
      "size": [
       1800,
       569
@@ -2710,7 +2724,7 @@
     },
     {
      "src": "content/projects/2026-12-hamle-chess-coach/cover.jpg",
-     "thumb": "data/thumbs/b78d585dc1ad46-900.jpg",
+     "thumb": "data/thumbs/7ed6220b5bd417-900.jpg",
      "size": [
       1476,
       1416
@@ -2727,7 +2741,7 @@
      "bytes": 3669216,
      "kind": "report",
      "pages": 62,
-     "thumb": "data/thumbs/a14e722a4a0578-420.jpg"
+     "thumb": "data/thumbs/78614f14ae4d90-420.jpg"
     }
    ],
    "models": [],
@@ -2814,7 +2828,7 @@
    "body": "In autumn 2026 the Council of Higher Education (YÖK) ran the COP31 Academic Contribution and Project Proposals call, and my agri-tech concept was one of the projects accepted for ITU. I wrote the research report and the slides and presented the project myself on 10 November 2026 at the YÖK Pavilion in the COP31 Green Zone, Antalya. The project answers a simple question with geomatics tools: how can agriculture use less water, fertiliser and land while producing more, and prove it with data?\n\n## The problem\n\nAgriculture, forestry and other land use account for an estimated 13–21 % of global anthropogenic greenhouse-gas emissions (IPCC, 2022). Much of the waste comes from treating a field as uniform: water, fertiliser and pesticides are spread at one rate, although soil texture, moisture and crop vigour change within a few tens of metres.\n\n## The concept: one loop, five parts\n\n1. **Observe.** Sentinel-2 time series (13 spectral bands at 10–20 m, revisited every five days) map crop variability, with NDVI for greenness, NDRE for stress in dense canopies and SAVI where bare soil dominates; UAV multispectral flights resolve finer patterns.\n2. **Diagnose.** Apparent electrical conductivity read at two depths, terrain and ground truth separate shallow and deeper root-zone effects, so a weak patch is traced to soil texture, salinity or water-holding capacity rather than guessed from the canopy.\n3. **Act.** A GIS stack merges these layers into prescription maps, so drones and variable-rate machines act only where a problem was found.\n4. **Regenerate.** Cover crops, compost and agroforestry, with soil carbon tracked by the same monitoring.\n5. **A closed greenhouse module.** Root-zone sensors, climate control, rainwater harvesting and recirculating hydroponics.\n\nGeomatics holds the loop together: every observation, sample and action is georeferenced, so layers from different sensors can be compared cell by cell and the effect of an intervention can be checked where it happened.\n\n## The reports\n\nThe English project report sets out the components, the evidence behind them, a measurement plan for a two-season pilot and the open questions. It is a concept paper: no field measurements were made for it, and every number in it is tied to a source. It condenses the Turkish research report I submitted with the proposal in November 2026. The files also hold YÖK's acceptance and invitation letter and the slides as presented.",
    "cover": {
     "src": "content/projects/2026-11-cop31-agri-tech/cover.jpg",
-    "thumb": "data/thumbs/5a7d21768791ea-900.jpg",
+    "thumb": "data/thumbs/3472c9bd325014-900.jpg",
     "size": [
      1800,
      1013
@@ -2823,7 +2837,7 @@
    "images": [
     {
      "src": "content/projects/2026-11-cop31-agri-tech/slide-02-why-a-spatial-shift.jpg",
-     "thumb": "data/thumbs/e8fead318c63c6-900.jpg",
+     "thumb": "data/thumbs/3b332fbb269c98-900.jpg",
      "size": [
       1800,
       1013
@@ -2832,7 +2846,7 @@
     },
     {
      "src": "content/projects/2026-11-cop31-agri-tech/slide-03-satellite-time-series.jpg",
-     "thumb": "data/thumbs/63e051f77e429f-900.jpg",
+     "thumb": "data/thumbs/6d5022298b7bc8-900.jpg",
      "size": [
       1800,
       1013
@@ -2841,7 +2855,7 @@
     },
     {
      "src": "content/projects/2026-11-cop31-agri-tech/slide-04-pixel-level-intelligence.jpg",
-     "thumb": "data/thumbs/f087ea08ebab89-900.jpg",
+     "thumb": "data/thumbs/99d855b0f19a34-900.jpg",
      "size": [
       1800,
       1013
@@ -2850,7 +2864,7 @@
     },
     {
      "src": "content/projects/2026-11-cop31-agri-tech/slide-06-gis-prescription.jpg",
-     "thumb": "data/thumbs/bbe9f1c40b123b-900.jpg",
+     "thumb": "data/thumbs/268cc4a6373a24-900.jpg",
      "size": [
       1800,
       1013
@@ -2859,7 +2873,7 @@
     },
     {
      "src": "content/projects/2026-11-cop31-agri-tech/slide-09-water-recirculation.jpg",
-     "thumb": "data/thumbs/fe1db2259e6dcd-900.jpg",
+     "thumb": "data/thumbs/f6d3e27516f072-900.jpg",
      "size": [
       1800,
       1013
@@ -2868,7 +2882,7 @@
     },
     {
      "src": "content/projects/2026-11-cop31-agri-tech/slide-10-regeneration-loop.jpg",
-     "thumb": "data/thumbs/50b9e877580f13-900.jpg",
+     "thumb": "data/thumbs/de78779d106587-900.jpg",
      "size": [
       1800,
       1013
@@ -2885,7 +2899,7 @@
      "bytes": 992324,
      "kind": "report",
      "pages": 6,
-     "thumb": "data/thumbs/0e151d59d50155-420.jpg"
+     "thumb": "data/thumbs/6d4c4c47297109-420.jpg"
     },
     {
      "src": "content/projects/2026-11-cop31-agri-tech/COP31_Presentation-Slides_EN.pdf",
@@ -2895,7 +2909,7 @@
      "bytes": 5673003,
      "kind": "report",
      "pages": 11,
-     "thumb": "data/thumbs/2cdc573b977c83-420.jpg"
+     "thumb": "data/thumbs/a34217d3b217eb-420.jpg"
     },
     {
      "src": "content/projects/2026-11-cop31-agri-tech/COP31_Acceptance-and-Invitation-Letter_TR.pdf",
@@ -2905,7 +2919,7 @@
      "bytes": 350638,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/22db079bb2a2e7-420.jpg"
+     "thumb": "data/thumbs/51d7da44e465a1-420.jpg"
     }
    ],
    "models": [],
@@ -2989,7 +3003,7 @@
    "body": "A term homework for the Cadastre course, done in a pair. We took the registered areas and KML boundaries of three adjoining parcels from the TKGM Parcel Inquiry application, plotted them in Netcad 8.5 on the TM30 grid and worked through the full process: consolidation of the three parcels, a 30 m road strip measured at right angles to each segment of the northern frontage, and subdivision of the remaining land, with the frontage and depth of each new parcel checked against the planning rules. The appendices hold the A3 drawing sheets.",
    "cover": {
     "src": "content/projects/2026-12-parcelling-aksu/netcad-sheet-27.jpg",
-    "thumb": "data/thumbs/298bba11287934-900.jpg",
+    "thumb": "data/thumbs/e360d1f343a0b0-900.jpg",
     "size": [
      2858,
      2021
@@ -2998,7 +3012,7 @@
    "images": [
     {
      "src": "content/projects/2026-12-parcelling-aksu/netcad-sheet-19.jpg",
-     "thumb": "data/thumbs/b757a7b4ae022f-900.jpg",
+     "thumb": "data/thumbs/c4631461eaa45b-900.jpg",
      "size": [
       2858,
       2021
@@ -3007,7 +3021,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-aksu/netcad-sheet-20.jpg",
-     "thumb": "data/thumbs/996cbb906ea5f0-900.jpg",
+     "thumb": "data/thumbs/237b088133c525-900.jpg",
      "size": [
       2858,
       2021
@@ -3016,7 +3030,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-aksu/netcad-sheet-21.jpg",
-     "thumb": "data/thumbs/4538cdf5d8ca60-900.jpg",
+     "thumb": "data/thumbs/3c23f76ecc854c-900.jpg",
      "size": [
       2858,
       2021
@@ -3025,7 +3039,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-aksu/netcad-sheet-22.jpg",
-     "thumb": "data/thumbs/108aecb04a5ff2-900.jpg",
+     "thumb": "data/thumbs/4f594dba4f4550-900.jpg",
      "size": [
       2858,
       2021
@@ -3034,7 +3048,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-aksu/netcad-sheet-23.jpg",
-     "thumb": "data/thumbs/d70daf215cbd06-900.jpg",
+     "thumb": "data/thumbs/3436cfa68b76be-900.jpg",
      "size": [
       2858,
       2021
@@ -3043,7 +3057,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-aksu/netcad-sheet-24.jpg",
-     "thumb": "data/thumbs/a969f72ea2240a-900.jpg",
+     "thumb": "data/thumbs/dcfb7e3b4f08b8-900.jpg",
      "size": [
       2858,
       2021
@@ -3052,7 +3066,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-aksu/netcad-sheet-25.jpg",
-     "thumb": "data/thumbs/c11de2e808fa02-900.jpg",
+     "thumb": "data/thumbs/f331a1eef49573-900.jpg",
      "size": [
       2858,
       2021
@@ -3061,7 +3075,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-aksu/netcad-sheet-26.jpg",
-     "thumb": "data/thumbs/5a7e8ad456b71b-900.jpg",
+     "thumb": "data/thumbs/1ccfaae851f5d7-900.jpg",
      "size": [
       2858,
       2021
@@ -3070,7 +3084,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-aksu/netcad-sheet-28.jpg",
-     "thumb": "data/thumbs/beaa3227266509-900.jpg",
+     "thumb": "data/thumbs/789a241ba4ca29-900.jpg",
      "size": [
       2858,
       2021
@@ -3087,7 +3101,7 @@
      "bytes": 20850869,
      "kind": "report",
      "pages": 28,
-     "thumb": "data/thumbs/512c791739b1c6-420.jpg"
+     "thumb": "data/thumbs/cb59e9d6d02f2c-420.jpg"
     }
    ],
    "models": [],
@@ -3219,7 +3233,7 @@
    "body": "Both reports work with the same permanent station, ISTA in Istanbul, and with raw data downloaded from NASA CDDIS: daily RINEX observations at 30 s, IGS final precise orbits (SP3), broadcast navigation messages and meteorological files.\n\n**Navigation Systems and Methods (English).** For 20 January 2026 (day 020, GPS week 2402), four GPS epochs were solved separately from C1C and C2W code pseudoranges and then in joint four-epoch adjustments. The same day was processed with the Canadian CSRS-PPP service and with Geoscience Australia's AUSPOS. The two precise services agree to 4.35 mm in 3D, while the simplified code-only solutions differ from the reference by tens of metres — which is the point of the exercise: it shows why carrier-phase processing and precise products matter.\n\n**Geodetic Satellites (Turkish).** For 24 December 2025, the first four GPS records at 12:00 GPST gave a position 12.97 m from the ITRF2020 reference, mostly in the vertical (−11.75 m). Daily static solutions from AUSPOS and CSRS-PPP came within 6.8 cm and 6.6 cm. The report discusses why a satellite near the horizon inflates tropospheric and multipath errors, and why a single-epoch solution cannot drop that satellite and still solve for position and receiver clock.",
    "cover": {
     "src": "content/projects/2026-12-gnss-ista-station/cover.jpg",
-    "thumb": "data/thumbs/332018cc522099-900.jpg",
+    "thumb": "data/thumbs/d2aee9173c8582-900.jpg",
     "size": [
      1185,
      1516
@@ -3228,7 +3242,7 @@
    "images": [
     {
      "src": "content/projects/2026-12-gnss-ista-station/fig-01.jpg",
-     "thumb": "data/thumbs/40404e8dadba89-900.jpg",
+     "thumb": "data/thumbs/effed7db3e0f57-900.jpg",
      "size": [
       1597,
       1024
@@ -3237,7 +3251,7 @@
     },
     {
      "src": "content/projects/2026-12-gnss-ista-station/fig-02.jpg",
-     "thumb": "data/thumbs/4d9ca20909142b-900.jpg",
+     "thumb": "data/thumbs/faaba51551d093-900.jpg",
      "size": [
       1126,
       1441
@@ -3254,7 +3268,7 @@
      "bytes": 4555323,
      "kind": "report",
      "pages": 19,
-     "thumb": "data/thumbs/f85ceb3ab76fe3-420.jpg"
+     "thumb": "data/thumbs/ded8d95628c28f-420.jpg"
     },
     {
      "src": "content/projects/2026-12-gnss-ista-station/GEO415E_GNSS-Evaluation_ISTA_TR.pdf",
@@ -3264,7 +3278,7 @@
      "bytes": 2238123,
      "kind": "report",
      "pages": 14,
-     "thumb": "data/thumbs/f241e58d09e097-420.jpg"
+     "thumb": "data/thumbs/4df40c4ae45c88-420.jpg"
     },
     {
      "src": "content/projects/2026-12-gnss-ista-station/GEO413E_AUSPOS-Report_ISTA_2026-020.pdf",
@@ -3274,7 +3288,7 @@
      "bytes": 826919,
      "kind": "report",
      "pages": 7,
-     "thumb": "data/thumbs/b1096969a85160-420.jpg"
+     "thumb": "data/thumbs/9ceefd77a8d3b0-420.jpg"
     },
     {
      "src": "content/projects/2026-12-gnss-ista-station/GEO413E_CSRS-PPP-Report_ISTA_2026-020.pdf",
@@ -3284,7 +3298,7 @@
      "bytes": 2067073,
      "kind": "report",
      "pages": 7,
-     "thumb": "data/thumbs/12e3c5ba0352cb-420.jpg"
+     "thumb": "data/thumbs/7a1e2763f8d5d5-420.jpg"
     },
     {
      "src": "content/projects/2026-12-gnss-ista-station/GEO415E_AUSPOS-Report_ISTA_2025-358.pdf",
@@ -3294,7 +3308,7 @@
      "bytes": 827284,
      "kind": "report",
      "pages": 7,
-     "thumb": "data/thumbs/078b6d067d26dc-420.jpg"
+     "thumb": "data/thumbs/df7aef3a7a9982-420.jpg"
     },
     {
      "src": "content/projects/2026-12-gnss-ista-station/GEO415E_CSRS-PPP-Report_ISTA_2025-358.pdf",
@@ -3304,7 +3318,7 @@
      "bytes": 1917219,
      "kind": "report",
      "pages": 7,
-     "thumb": "data/thumbs/0dc8ea545ac220-420.jpg"
+     "thumb": "data/thumbs/f097af0661d470-420.jpg"
     },
     {
      "src": "content/projects/2026-12-gnss-ista-station/GEO413E_CSRS-PPP-Output.zip",
@@ -3419,7 +3433,7 @@
    "body": "*Toz duman* is what a dirt road looks like after the karts have gone by: dust and smoke. The game started as a question — how much of a racing game can be generated instead of drawn? — and ended with a festival.\n\n![Red Canyon, first lap](02-red-canyon.jpg) ![Glacier Peak: a drift charging its boost on the ice](03-glacier-peak.jpg)\n\n## Landscape from noise\n\nThe part closest to my own field is the ground. Each track starts from a centre line; the terrain around it is built from noise functions, flattened where the road passes and planted by rules, so that windmills stand in the meadow and cacti in the canyon. The endless road does this continuously: eleven regions follow one another, from the meadow over a mountain pass to the glacier, the harbour, the steppe and the volcano, and the next kilometre is generated while the last one is being forgotten.\n\n## The race\n\nDrifting charges a boost in three steps, eight items change the order, and every racer has a power of their own — the capybara brings a hot spring, the raccoon steals. Upgrades are visible: a stronger engine grows out of the kart, and its exhausts multiply. The music of each region and the engine sound are synthesised in the browser.\n\n![Volcano Island](04-volcano-island.jpg) ![Two players on one screen](08-split-screen.jpg)\n\nThe version here runs on a computer or a phone, alone or on a split screen. Racing against others on the same Wi-Fi needs the small server of the desktop package.",
    "cover": {
     "src": "content/projects/2026-12-tozduman-kart/01-title.jpg",
-    "thumb": "data/thumbs/873d3d52f9671c-900.jpg",
+    "thumb": "data/thumbs/42282e47f7e610-900.jpg",
     "size": [
      1600,
      900
@@ -3428,7 +3442,7 @@
    "images": [
     {
      "src": "content/projects/2026-12-tozduman-kart/02-red-canyon.jpg",
-     "thumb": "data/thumbs/995bbaccc6e8dc-900.jpg",
+     "thumb": "data/thumbs/ea1796328cd476-900.jpg",
      "size": [
       1280,
       720
@@ -3437,7 +3451,7 @@
     },
     {
      "src": "content/projects/2026-12-tozduman-kart/03-glacier-peak.jpg",
-     "thumb": "data/thumbs/60dfec286f8a57-900.jpg",
+     "thumb": "data/thumbs/a9c1dc45810f83-900.jpg",
      "size": [
       1280,
       720
@@ -3446,7 +3460,7 @@
     },
     {
      "src": "content/projects/2026-12-tozduman-kart/04-volcano-island.jpg",
-     "thumb": "data/thumbs/26e521ec6603b5-900.jpg",
+     "thumb": "data/thumbs/a1a24b025ab989-900.jpg",
      "size": [
       1280,
       720
@@ -3455,7 +3469,7 @@
     },
     {
      "src": "content/projects/2026-12-tozduman-kart/05-autumn-forest.jpg",
-     "thumb": "data/thumbs/708a76568d5789-900.jpg",
+     "thumb": "data/thumbs/d078da8effaccd-900.jpg",
      "size": [
       1280,
       720
@@ -3464,7 +3478,7 @@
     },
     {
      "src": "content/projects/2026-12-tozduman-kart/06-harbor-town.jpg",
-     "thumb": "data/thumbs/c2bdd5c38b690c-900.jpg",
+     "thumb": "data/thumbs/7f7b1ce1ce0a65-900.jpg",
      "size": [
       1280,
       720
@@ -3473,7 +3487,7 @@
     },
     {
      "src": "content/projects/2026-12-tozduman-kart/07-endless-road.jpg",
-     "thumb": "data/thumbs/32ba2ac9602281-900.jpg",
+     "thumb": "data/thumbs/737c6650d9c37a-900.jpg",
      "size": [
       1280,
       720
@@ -3482,7 +3496,7 @@
     },
     {
      "src": "content/projects/2026-12-tozduman-kart/08-split-screen.jpg",
-     "thumb": "data/thumbs/5544a5f0836b33-900.jpg",
+     "thumb": "data/thumbs/7422662945c8b8-900.jpg",
      "size": [
       1280,
       720
@@ -3491,7 +3505,7 @@
     },
     {
      "src": "content/projects/2026-12-tozduman-kart/09-racers.jpg",
-     "thumb": "data/thumbs/1226d51cbae01c-900.jpg",
+     "thumb": "data/thumbs/4eea7bf1012256-900.jpg",
      "size": [
       1280,
       720
@@ -3500,7 +3514,7 @@
     },
     {
      "src": "content/projects/2026-12-tozduman-kart/10-garage.jpg",
-     "thumb": "data/thumbs/49c66dcb47fd72-900.jpg",
+     "thumb": "data/thumbs/4c28c9439c9777-900.jpg",
      "size": [
       1280,
       720
@@ -3509,7 +3523,7 @@
     },
     {
      "src": "content/projects/2026-12-tozduman-kart/11-story-mode.jpg",
-     "thumb": "data/thumbs/be937a65a7c8ba-900.jpg",
+     "thumb": "data/thumbs/6663fc62fa2220-900.jpg",
      "size": [
       1280,
       720
@@ -3650,7 +3664,7 @@
    "body": "A global geopotential model describes the Earth's gravity field with spherical-harmonic coefficients; the higher the degree, the shorter the wavelengths it can represent. GOCO06s is built from satellite data only and stops at degree 300. EIGEN-6C4 combines satellite data with surface gravity and reaches degree 2190.\n\nGeoid heights from both models were computed with the ICGEM calculation service on the same 0.1° grid over Türkiye. The maps share almost identical regional patterns (correlation 0.9984), but the differences between them are spatially variable and reach metre scale. The weighted mean difference of 6 mm hides an RMS of about 38 cm: positive and negative deviations cancel in the regional average.\n\nThe report is careful about interpretation. The two grids differ not only in maximum degree but also in tide system (tide-free versus zero-tide), observations and estimation procedures, so the comparison describes agreement between the supplied model outputs — not the isolated effect of surface gravity data, and not absolute geoid accuracy.",
    "cover": {
     "src": "content/projects/2026-11-geopotential-models/cover.jpg",
-    "thumb": "data/thumbs/00292ebf0e463a-900.jpg",
+    "thumb": "data/thumbs/e5be2aee9f0f1f-900.jpg",
     "size": [
      1600,
      483
@@ -3659,7 +3673,7 @@
    "images": [
     {
      "src": "content/projects/2026-11-geopotential-models/fig-01.jpg",
-     "thumb": "data/thumbs/3bdfc681ae4c70-900.jpg",
+     "thumb": "data/thumbs/2190ca21e9307d-900.jpg",
      "size": [
       1600,
       625
@@ -3668,7 +3682,7 @@
     },
     {
      "src": "content/projects/2026-11-geopotential-models/fig-02.jpg",
-     "thumb": "data/thumbs/9f6d2a5c2271b1-900.jpg",
+     "thumb": "data/thumbs/8388054b49e2a8-900.jpg",
      "size": [
       1546,
       1100
@@ -3685,7 +3699,7 @@
      "bytes": 981427,
      "kind": "report",
      "pages": 10,
-     "thumb": "data/thumbs/45799da21b543f-420.jpg"
+     "thumb": "data/thumbs/39128cbb8d583f-420.jpg"
     }
    ],
    "models": [],
@@ -3832,7 +3846,7 @@
    "body": "Two assignments, one question: what does a sensor actually let you separate? The first keeps the sensor and changes the input bands; the second keeps the place and changes the sensor. Everything was done in ESA SNAP and finished in QGIS, and the resulting rasters are in the Files panel — they open in the page with coordinates and class names under the pointer.\n\n## Istanbul: three scenarios\n\nA 1000 × 1000 pixel subset around the Bosphorus was resampled and reprojected, explored with scatter plots, and extended with new bands: NDVI, Tasseled Cap greenness and the first two principal components. Between 10 and 15 training polygons per class went into a maximum likelihood classifier, and 60 separate pins — 15 per class, checked on high-resolution imagery — into the validation.\n\n| Scenario | Input bands | Overall accuracy | κ |\n| --- | --- | --- | --- |\n| A | RGB + NDVI + greenness | 86.7 % | 0.82 |\n| B | RGB only | 80.0 % | 0.73 |\n| C | RGB + PC1 + PC2 | 83.3 % | 0.78 |\n\n![Istanbul on 23 July 2022: natural colour, NDVI, and the land-cover map of scenario A](fig-istanbul-landsat8-land-cover.jpg)\n\nThe vegetation bands help most where RGB alone confuses forest, fields and built-up land; what stays difficult is bare soil against concrete. Four pins of sixty separate the best scenario from the worst, so the ranking is an indication, not a proof. Wetlands were dropped as a class: at 30 m the small patches dissolve into mixed pixels.\n\n## İznik: the same ground in light and in radar\n\nThe second assignment calibrates a Sentinel-1 image to σ⁰, converts it to decibels, compares Lee and Frost speckle filters at 3 × 3 and 5 × 5, and sets it against a Sentinel-2 image of the same spring. Reading both at the same five points shows why they disagree:\n\n| Point | VV | VH | Near-infrared reflectance |\n| --- | --- | --- | --- |\n| Water | −20.1 dB | −28.4 dB | 0.03 |\n| Forest | −17.3 dB | −19.5 dB | 0.19 |\n| Agricultural | −8.4 dB | −16.1 dB | 0.25 |\n| Wetland | −6.3 dB | −15.7 dB | 0.33 |\n| Artificial surface | −4.7 dB | −13.9 dB | 0.28 |\n\n![Lake İznik from Sentinel-2 and Sentinel-1, and the two land-cover maps](fig-iznik-optical-radar.jpg)\n\nBoth images were then classified with the same method, minimum distance. The lake comes out almost identically. On land the radar map breaks up: slopes facing the sensor are bright and slopes facing away are dark, so relief is mistaken for land cover, and two intensity bands are not enough to find a town.\n\n![Where the radar map puts each optical class](fig-optical-radar-agreement.png)\n\nThese areas were recounted for this page from the saved rasters, with the class codes stored in the SNAP products and the true size of each pixel. They replace the area table in section 6 of the report, which had read those codes in the wrong order. The conclusion holds and gets sharper: radar intensity alone maps water well and settlements poorly, and the two sensors are better combined than ranked.",
    "cover": {
     "src": "content/projects/2026-05-sar-and-optical-remote-sensing/cover.jpg",
-    "thumb": "data/thumbs/bfaea3378df5ac-900.jpg",
+    "thumb": "data/thumbs/d556fb7e7f9ec0-900.jpg",
     "size": [
      1600,
      1000
@@ -3841,7 +3855,7 @@
    "images": [
     {
      "src": "content/projects/2026-05-sar-and-optical-remote-sensing/fig-istanbul-landsat8-land-cover.jpg",
-     "thumb": "data/thumbs/91cb8b4ef7f131-900.jpg",
+     "thumb": "data/thumbs/79c78105e8f3a5-900.jpg",
      "size": [
       2600,
       990
@@ -3850,7 +3864,7 @@
     },
     {
      "src": "content/projects/2026-05-sar-and-optical-remote-sensing/fig-iznik-optical-radar.jpg",
-     "thumb": "data/thumbs/e545beddf561cc-900.jpg",
+     "thumb": "data/thumbs/9fe7ecd5a99d9f-900.jpg",
      "size": [
       1700,
       1853
@@ -3859,7 +3873,7 @@
     },
     {
      "src": "content/projects/2026-05-sar-and-optical-remote-sensing/fig-optical-radar-agreement.png",
-     "thumb": "data/thumbs/5f791d6be61462-900.jpg",
+     "thumb": "data/thumbs/cd1e87e2ae6773-900.jpg",
      "size": [
       1700,
       1201
@@ -3876,7 +3890,7 @@
      "bytes": 16289824,
      "kind": "report",
      "pages": 64,
-     "thumb": "data/thumbs/ac3e9604721dda-420.jpg"
+     "thumb": "data/thumbs/b43abd6bff4872-420.jpg"
     },
     {
      "src": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_HW2_SAR-Report.pdf",
@@ -3886,7 +3900,7 @@
      "bytes": 15427242,
      "kind": "report",
      "pages": 44,
-     "thumb": "data/thumbs/8ff48b5d38996c-420.jpg"
+     "thumb": "data/thumbs/03929b7387d1f1-420.jpg"
     },
     {
      "src": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Map.pdf",
@@ -3896,7 +3910,7 @@
      "bytes": 2973939,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/a90dd6f054d8a3-420.jpg"
+     "thumb": "data/thumbs/a9d1680390f3bf-420.jpg"
     },
     {
      "src": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Istanbul_Land-Cover_2022.tif",
@@ -3907,7 +3921,7 @@
      "kind": "raster",
      "preview": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Istanbul_Land-Cover_2022.tif.preview.png",
      "preview_img": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Istanbul_Land-Cover_2022.tif.preview.png",
-     "thumb": "data/thumbs/8aee929702624a-420.jpg",
+     "thumb": "data/thumbs/da92d895b51e9d-420.jpg",
      "geo": {
       "w": 1323,
       "h": 1001,
@@ -3962,7 +3976,7 @@
      "kind": "raster",
      "preview": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Istanbul_Landsat-8_Natural-Colour_2022.tif.preview.jpg",
      "preview_img": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Istanbul_Landsat-8_Natural-Colour_2022.tif.preview.jpg",
-     "thumb": "data/thumbs/4273b8b636cbe2-420.jpg",
+     "thumb": "data/thumbs/4a80ccf31de2d1-420.jpg",
      "geo": {
       "w": 1323,
       "h": 1001,
@@ -3983,7 +3997,7 @@
      "kind": "raster",
      "preview": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Istanbul_QGIS-Map-Layout.tif.preview.png",
      "preview_img": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Istanbul_QGIS-Map-Layout.tif.preview.png",
-     "thumb": "data/thumbs/cefa7187c6f5e1-420.jpg",
+     "thumb": "data/thumbs/9870a7b2b17f79-420.jpg",
      "geo": {
       "w": 3507,
       "h": 2480,
@@ -4004,7 +4018,7 @@
      "kind": "raster",
      "preview": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Iznik_Land-Cover_Sentinel-2_2020.tif.preview.png",
      "preview_img": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Iznik_Land-Cover_Sentinel-2_2020.tif.preview.png",
-     "thumb": "data/thumbs/66675d1ebd09e1-420.jpg",
+     "thumb": "data/thumbs/af973686c1af02-420.jpg",
      "geo": {
       "w": 2918,
       "h": 3078,
@@ -4059,7 +4073,7 @@
      "kind": "raster",
      "preview": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Iznik_Land-Cover_Sentinel-1_2020.tif.preview.png",
      "preview_img": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Iznik_Land-Cover_Sentinel-1_2020.tif.preview.png",
-     "thumb": "data/thumbs/646a88eff502ad-420.jpg",
+     "thumb": "data/thumbs/0dc29e04661169-420.jpg",
      "geo": {
       "w": 2999,
       "h": 2999,
@@ -4114,7 +4128,7 @@
      "kind": "raster",
      "preview": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Iznik_Sentinel-1_VV-Backscatter_20m.tif.preview.jpg",
      "preview_img": "content/projects/2026-05-sar-and-optical-remote-sensing/GEO310E_Iznik_Sentinel-1_VV-Backscatter_20m.tif.preview.jpg",
-     "thumb": "data/thumbs/6f4792978ec3a1-420.jpg",
+     "thumb": "data/thumbs/c7857a2c88f213-420.jpg",
      "geo": {
       "w": 1499,
       "h": 1499,
@@ -4197,7 +4211,7 @@
    "body": "The assignment simulates a real land-registry job inside a municipal area. Three adjoining cadastral parcels are first consolidated into one; the zoning plan then routes a road along the northern side, so a strip 30 m deep, measured perpendicular to the north frontage, is ceded to the public; the remaining land is subdivided into two building parcels that meet the minimum width and depth rules of the Planned Areas Zoning Regulation.\n\nThe file follows the process the way a licensed surveyor would document it: cadastral and ownership checks, the proposed layout and computations, and the drafts needed for municipal approval and land-registry registration. It was prepared by a two-student team.",
    "cover": {
     "src": "content/projects/2026-12-parcelling-haracci/netcad-sheet-17.jpg",
-    "thumb": "data/thumbs/b37f22cafa2654-900.jpg",
+    "thumb": "data/thumbs/13bcee202e1a70-900.jpg",
     "size": [
      2021,
      1429
@@ -4206,7 +4220,7 @@
    "images": [
     {
      "src": "content/projects/2026-12-parcelling-haracci/cover.jpg",
-     "thumb": "data/thumbs/0d427b8554b21b-900.jpg",
+     "thumb": "data/thumbs/94b33a618e82ac-900.jpg",
      "size": [
       1598,
       1934
@@ -4215,7 +4229,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-haracci/netcad-sheet-11.jpg",
-     "thumb": "data/thumbs/6e47d40113cf5e-900.jpg",
+     "thumb": "data/thumbs/23c88823263cb2-900.jpg",
      "size": [
       2021,
       1429
@@ -4224,7 +4238,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-haracci/netcad-sheet-12.jpg",
-     "thumb": "data/thumbs/926042c5485106-900.jpg",
+     "thumb": "data/thumbs/f4afedef30e371-900.jpg",
      "size": [
       2021,
       1429
@@ -4233,7 +4247,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-haracci/netcad-sheet-14.jpg",
-     "thumb": "data/thumbs/a0f6c5d439b85f-900.jpg",
+     "thumb": "data/thumbs/329daab2ca8cb2-900.jpg",
      "size": [
       2021,
       1429
@@ -4242,7 +4256,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-haracci/netcad-sheet-15.jpg",
-     "thumb": "data/thumbs/b6d7d4897183cb-900.jpg",
+     "thumb": "data/thumbs/33d846b59fdb2a-900.jpg",
      "size": [
       2021,
       1429
@@ -4251,7 +4265,7 @@
     },
     {
      "src": "content/projects/2026-12-parcelling-haracci/netcad-sheet-18.jpg",
-     "thumb": "data/thumbs/162328111094a7-900.jpg",
+     "thumb": "data/thumbs/b3c0341f731557-900.jpg",
      "size": [
       2021,
       1429
@@ -4268,7 +4282,7 @@
      "bytes": 2733919,
      "kind": "report",
      "pages": 25,
-     "thumb": "data/thumbs/71559ecde917fd-420.jpg"
+     "thumb": "data/thumbs/c3f89dc1e6ea46-420.jpg"
     }
    ],
    "models": [],
@@ -4398,7 +4412,7 @@
    "body": "The question is simple: if water rises around Istanbul’s lakes and streams, what is standing in the way? Over a run of lab assignments the same problem moved from a buffer drawn in QGIS to a spatial database that answers in SQL.\n\n## Drawing the zone\n\nTwo conditions have to hold at once. The ground must lie within 250 m of a water body, and it must be lower than 25 m, taken from the elevation model with the raster calculator and turned into polygons. Their intersection is the flood-prone zone. It is a screening rule, not a hydraulic model — it says where to look first, not how deep the water would be.\n\n![The flood-prone zone and the points of interest inside it, with the inner city enlarged below](fig-flood-zones-and-points.jpg)\n\nArea and exposure are different things. Arnavutköy has the most flood-prone ground, 12.4 km² around its lakes, and a single point of interest on it. Zeytinburnu has 0.28 km² and 63.\n\n## Asking the database\n\nThe layers went into PostGIS under one schema with spatial indexes, and each question became a query: which points lie within the zone, which roads cross it, which buildings are only partly covered, which settlements merely touch it. The same selections were made in QGIS and compared with the SQL results.\n\nOne result shows why a number needs a second look. The school query returned six rows for four schools, because two of them stand where two flood polygons overlap. A single word, `DISTINCT`, separates the two answers. The queries are in the Code section below.\n\n## A ranking that does not hold\n\nCounted by district, Beşiktaş comes first with 78 points. Going back to the data for this page showed why: 62 of those points surround a single water body of 55 m² — the size of a fountain basin, but stored in the map data like any lake.\n\n![Points inside the zone by district, before and after leaving out water bodies under 500 m²](fig-ranking-without-pools.png)\n\nWithout water bodies under 500 m² the zone loses 4 % of its area and 38 % of its points. Beşiktaş falls from 78 to 4 and Fatih from 18 to 2, while Zeytinburnu stays at 63 — on a stream bank. A minimum size for the water bodies belongs in the method.\n\nThe points, roads and water bodies are © OpenStreetMap contributors.",
    "cover": {
     "src": "content/projects/2026-04-istanbul-flood-exposure/cover.jpg",
-    "thumb": "data/thumbs/fee96e33ba1290-900.jpg",
+    "thumb": "data/thumbs/7a18e12820910e-900.jpg",
     "size": [
      1600,
      1000
@@ -4407,7 +4421,7 @@
    "images": [
     {
      "src": "content/projects/2026-04-istanbul-flood-exposure/fig-flood-zones-and-points.jpg",
-     "thumb": "data/thumbs/7db2a7878135a5-900.jpg",
+     "thumb": "data/thumbs/bc8ba7a9c1eb02-900.jpg",
      "size": [
       1980,
       2052
@@ -4416,7 +4430,7 @@
     },
     {
      "src": "content/projects/2026-04-istanbul-flood-exposure/fig-ranking-without-pools.png",
-     "thumb": "data/thumbs/174bce984222b3-900.jpg",
+     "thumb": "data/thumbs/ab6a80be2fab6e-900.jpg",
      "size": [
       1980,
       1152
@@ -4441,7 +4455,7 @@
      "bytes": 7284321,
      "kind": "report",
      "pages": 25,
-     "thumb": "data/thumbs/447c8ef2c9e546-420.jpg"
+     "thumb": "data/thumbs/66a65ecbabd747-420.jpg"
     },
     {
      "src": "content/projects/2026-04-istanbul-flood-exposure/GEO312E_Lab-1_Buffer-and-Clip.pdf",
@@ -4451,7 +4465,7 @@
      "bytes": 7341397,
      "kind": "report",
      "pages": 13,
-     "thumb": "data/thumbs/6abfb92714dbd4-420.jpg"
+     "thumb": "data/thumbs/f434fa8375ef8b-420.jpg"
     },
     {
      "src": "content/projects/2026-04-istanbul-flood-exposure/GEO312E_Lab-3_Topology-Check.pdf",
@@ -4461,7 +4475,7 @@
      "bytes": 2514464,
      "kind": "report",
      "pages": 7,
-     "thumb": "data/thumbs/a96d7d8d346ca9-420.jpg"
+     "thumb": "data/thumbs/992afddd364171-420.jpg"
     }
    ],
    "models": [],
@@ -4544,7 +4558,7 @@
    "body": "The task follows the travelling-salesman logic: a driver leaves the centre of the assigned grid cell, visits each selected customer once and returns. Customers and roads came from OpenStreetMap through QuickOSM, were clipped to a 35 km buffer and filtered in QGIS, and the routing was solved with ArcGIS Pro Network Analyst using road length as the impedance.\n\nThe interesting part was the failure. Every point of interest snapped to the network, yet the complete tour could not be solved because some OSM-derived road segments were not connected. Instead of hiding that, the report documents the connectivity problem and delivers a route for the reachable subset — the kind of data-quality issue that decides whether a network analysis can be trusted.",
    "cover": {
     "src": "content/projects/2026-06-routing-ankara-grid253/cover.jpg",
-    "thumb": "data/thumbs/37e2f6599c42de-900.jpg",
+    "thumb": "data/thumbs/1646f2884b7d4e-900.jpg",
     "size": [
      1591,
      1125
@@ -4553,7 +4567,7 @@
    "images": [
     {
      "src": "content/projects/2026-06-routing-ankara-grid253/fig-01.jpg",
-     "thumb": "data/thumbs/6cc02561a5f9d9-900.jpg",
+     "thumb": "data/thumbs/94dc1bd26b0589-900.jpg",
      "size": [
       1599,
       1188
@@ -4562,7 +4576,7 @@
     },
     {
      "src": "content/projects/2026-06-routing-ankara-grid253/fig-02.jpg",
-     "thumb": "data/thumbs/fa1a0f4f716c70-900.jpg",
+     "thumb": "data/thumbs/8ea22af3988805-900.jpg",
      "size": [
       1600,
       901
@@ -4571,7 +4585,7 @@
     },
     {
      "src": "content/projects/2026-06-routing-ankara-grid253/fig-03.jpg",
-     "thumb": "data/thumbs/4f5103e5665d7f-900.jpg",
+     "thumb": "data/thumbs/d05ad01c719d08-900.jpg",
      "size": [
       1600,
       677
@@ -4588,7 +4602,7 @@
      "bytes": 1410812,
      "kind": "report",
      "pages": 11,
-     "thumb": "data/thumbs/a53c011ca4ccc1-420.jpg"
+     "thumb": "data/thumbs/f02711347834ab-420.jpg"
     },
     {
      "src": "content/projects/2026-06-routing-ankara-grid253/GEO312E_Route-Map.pdf",
@@ -4598,7 +4612,7 @@
      "bytes": 856113,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/c6d637b768341a-420.jpg"
+     "thumb": "data/thumbs/02c83a497861cf-420.jpg"
     }
    ],
    "models": [],
@@ -4658,7 +4672,7 @@
    "body": "**Airborne LiDAR.** Eleven USGS LiDAR tiles over Baltimore Harbor were screened in CloudCompare and nine were kept for analysis — an area chosen for its mix of port infrastructure, high-rise buildings and open water. The report verifies the metadata, processes and merges the tiles, and maps elevation and return intensity in QGIS to read what each surface type reflects.\n\n**Close-range photogrammetry.** The second task builds a metric 3D model of an object only 10–15 cm across. A Samsung Galaxy S25 Ultra camera was calibrated and used at fixed focus, images were captured around the object, and Agisoft Metashape produced the point cloud and mesh before the model was scaled to real dimensions — a small exercise in why interior orientation decides metric accuracy.",
    "cover": {
     "src": "content/projects/2026-05-lidar-and-close-range-photogrammetry/cover.jpg",
-    "thumb": "data/thumbs/ed5a4d68a4c0ec-900.jpg",
+    "thumb": "data/thumbs/df1ce81df4ec8e-900.jpg",
     "size": [
      1595,
      985
@@ -4667,7 +4681,7 @@
    "images": [
     {
      "src": "content/projects/2026-05-lidar-and-close-range-photogrammetry/fig-01.jpg",
-     "thumb": "data/thumbs/e0437e294d2833-900.jpg",
+     "thumb": "data/thumbs/10a247d6024ee2-900.jpg",
      "size": [
       1596,
       985
@@ -4676,7 +4690,7 @@
     },
     {
      "src": "content/projects/2026-05-lidar-and-close-range-photogrammetry/fig-02.jpg",
-     "thumb": "data/thumbs/02c1ce426328d8-900.jpg",
+     "thumb": "data/thumbs/27bc4593b0f854-900.jpg",
      "size": [
       1598,
       847
@@ -4685,7 +4699,7 @@
     },
     {
      "src": "content/projects/2026-05-lidar-and-close-range-photogrammetry/fig-03.jpg",
-     "thumb": "data/thumbs/99b9a33ad98e10-900.jpg",
+     "thumb": "data/thumbs/8633787b895717-900.jpg",
      "size": [
       1598,
       847
@@ -4702,7 +4716,7 @@
      "bytes": 8559668,
      "kind": "report",
      "pages": 28,
-     "thumb": "data/thumbs/3625d82d5170d0-420.jpg"
+     "thumb": "data/thumbs/1fea435c97d726-420.jpg"
     },
     {
      "src": "content/projects/2026-05-lidar-and-close-range-photogrammetry/GEO306E_HW2_Close-Range-Object-Model.pdf",
@@ -4712,7 +4726,7 @@
      "bytes": 5724839,
      "kind": "report",
      "pages": 19,
-     "thumb": "data/thumbs/b1b95e6f40014f-420.jpg"
+     "thumb": "data/thumbs/848301e9cc1ea4-420.jpg"
     }
    ],
    "models": [],
@@ -4771,7 +4785,7 @@
    "body": "On 5 July 2026 I photographed the Patio de las Doncellas of the Real Alcázar of Seville with my phone and processed the set in Agisoft Metashape. The mesh above reconstructs a section of the lower arcade — arches, columns and the gallery floor — at about 46,500 triangles, reduced so it opens quickly in a browser.\n\nIt is a deliberately simple exercise: no ground control and a crowd moving through the courtyard, so the model is scaled only approximately. It shows what hand-held imagery can and cannot give for heritage documentation, a topic I would like to take further with proper control and scale bars.",
    "cover": {
     "src": "content/projects/2026-07-alcazar-seville/cover.jpg",
-    "thumb": "data/thumbs/e7d9146cef1df5-900.jpg",
+    "thumb": "data/thumbs/d575c08ab88ef8-900.jpg",
     "size": [
      1200,
      1600
@@ -4780,7 +4794,7 @@
    "images": [
     {
      "src": "content/projects/2026-07-alcazar-seville/01-patio-de-las-doncellas.jpg",
-     "thumb": "data/thumbs/9ec184226ce65f-900.jpg",
+     "thumb": "data/thumbs/aae8f3b73571f2-900.jpg",
      "size": [
       1500,
       2000
@@ -4789,7 +4803,7 @@
     },
     {
      "src": "content/projects/2026-07-alcazar-seville/02-arcade-and-sky.jpg",
-     "thumb": "data/thumbs/76ed5c2d540711-900.jpg",
+     "thumb": "data/thumbs/6cda25204d7f47-900.jpg",
      "size": [
       1500,
       2000
@@ -4798,7 +4812,7 @@
     },
     {
      "src": "content/projects/2026-07-alcazar-seville/03-courtyard-axis.jpg",
-     "thumb": "data/thumbs/9e1b9ee7d41bba-900.jpg",
+     "thumb": "data/thumbs/8a3cbc978f1775-900.jpg",
      "size": [
       1500,
       2000
@@ -4807,7 +4821,7 @@
     },
     {
      "src": "content/projects/2026-07-alcazar-seville/04-ceiling-detail.jpg",
-     "thumb": "data/thumbs/0391aef8152d22-900.jpg",
+     "thumb": "data/thumbs/52c2cc13ba9eb2-900.jpg",
      "size": [
       1500,
       2000
@@ -4901,7 +4915,7 @@
    "body": "An aerial survey is decided before the aircraft leaves the ground. This assignment starts from the product, a 1:5,000 map of an area eight kilometres long and five wide with two corners cut out, and works backwards to where each photograph has to be taken.\n\n![The block in plan and along one strip, redrawn from the AutoCAD file](fig-flight-plan-and-profile.png)\n\n## From map scale to exposure points\n\n| Quantity | How it follows | Value |\n| --- | --- | --- |\n| Image scale | 150 √5000 ≈ 10,607, rounded | 1:10,000 |\n| Flying height above ground | 156.15 mm × 10,000 | 1,561.5 m |\n| Side of one image on the ground | 23 cm × 10,000 | 2,300 m |\n| Base between exposures | 2,300 m × (1 − 0.60) | 920 m |\n| Distance between strips | 2,300 m × (1 − 0.40) | 1,380 m |\n| Ground covered by one image | 2,300 m × 2,300 m | 5.29 km² |\n| Ground covered by one stereo model | 1,380 m × 2,300 m | 3.17 km² |\n| New stereo ground per exposure | 920 m × 1,380 m | 1.27 km² |\n\n## What the drawing adds\n\nThe formula treats the block as a full rectangle and asks for 13 images in each of three strips, 39 in all. Drawn to scale, the outline needs fewer: the northern strip is shorter because both upper corners are missing, so the plan ends with 9, 11 and 11 exposures.\n\nChecked against the drawing’s own coordinates, these 31 images see 99.8 % of the area in stereo. What is missing is a sliver 15 m wide along the northern edge; moving the top strip slightly north would close it.",
    "cover": {
     "src": "content/projects/2025-12-photogrammetric-flight-plan/cover.jpg",
-    "thumb": "data/thumbs/51540a341d1ba0-900.jpg",
+    "thumb": "data/thumbs/01ecb842c4a334-900.jpg",
     "size": [
      1600,
      1000
@@ -4910,7 +4924,7 @@
    "images": [
     {
      "src": "content/projects/2025-12-photogrammetric-flight-plan/fig-flight-plan-and-profile.png",
-     "thumb": "data/thumbs/ba1f7feb88ee3d-900.jpg",
+     "thumb": "data/thumbs/dbc9ef08495f7c-900.jpg",
      "size": [
       1980,
       1728
@@ -4927,7 +4941,7 @@
      "bytes": 2789428,
      "kind": "report",
      "pages": 9,
-     "thumb": "data/thumbs/2c2248b7af5ad9-420.jpg"
+     "thumb": "data/thumbs/6e36b534544ea5-420.jpg"
     },
     {
      "src": "content/projects/2025-12-photogrammetric-flight-plan/GEO309E_Flight-Plan.dxf",
@@ -4938,7 +4952,7 @@
      "kind": "drawing",
      "preview": "content/projects/2025-12-photogrammetric-flight-plan/GEO309E_Flight-Plan.dxf.preview.svg",
      "preview_img": "content/projects/2025-12-photogrammetric-flight-plan/GEO309E_Flight-Plan.dxf.preview.png",
-     "thumb": "data/thumbs/7dba546f8157ad-420.jpg"
+     "thumb": "data/thumbs/82151d4dae0578-420.jpg"
     }
    ],
    "models": [],
@@ -5126,7 +5140,7 @@
    "body": "A thirty-day compulsory internship, from 3 August to 11 September 2026, with the surveying unit of DAP Yapı, a large Istanbul residential developer. I worked on two live sites: DAP Yeni Levent in Sarıyer, in its finishing stage, and DAP Ataşehir 173, still in the structural stage. I was the only surveying intern on both sites and worked inside the production team.\n\n## What I did\n\n- **Orientation.** Set up Leica TS07 and TS09 total stations and the Leica iCON iCB70 by free station and resection; by the end I oriented the instruments on my own.\n- **Stake-out.** Column-edge buffers 50 cm off the design lines, formwork offsets, ramp levels, curb lines, manhole covers and landscape planting points.\n- **As-built control.** Dense point grids on fresh concrete pours and asphalt layers, compared with the design heights; in the last weeks I ran as-built surveys alone.\n- **Slopes and cross-falls.** Computed with the iCON's onboard geometry tools and checked in AutoCAD and Netcad, with cut-and-fill volumes.\n- **Data.** Moved point lists and drawings between the instruments and CAD as TXT and DWG.\n\n![The iCON set up on the car-park ramp, to check its slope](photo-7-ramp-slope-computation.jpg) ![A minaret balcony, used as a distant known point for the resection](photo-2-resection-known-point.jpg)\n\nWe also discussed static GNSS network establishment, orthometric height systems, the geometric monitoring of tower cranes, staged foundation excavation (including elevator pits) and the levelling of steel-roof base plates.\n\n## Equipment and software\n\nLeica TS07, TS09, iCON iCB70 and Builder 505 total stations, a Hilti PR 30-HVS rotating laser, a Leica NA700 automatic level, a Sunny ALP 88 line laser and FOIF A90 and A60 Pro GNSS receivers. AutoCAD was the main drawing platform and Netcad the second.\n\n## Drawings from the site\n\nThe survey team worked from AutoCAD drawings (DWG) of each block and level: stake-out sheets with the axis grid, column, formwork and wall offsets, and as-built sheets with the levels read on fresh concrete. The 34 drawings from my internship period are in the Drawings section below. Each opens in the viewer in its CAD colours, with site coordinates under the pointer, and downloads as DXF.\n\n![Stake-out sheet: column offsets for block A1 at +79.50](fig-stake-out-block-a1.png) ![As-built sheet: levels read on the concrete of block A2 at +76.00](fig-as-built-block-a2.png)",
    "cover": {
     "src": "content/projects/2026-09-internship-dap-yapi/photo-1-leica-icon-resection.jpg",
-    "thumb": "data/thumbs/9d2aab2729a98b-900.jpg",
+    "thumb": "data/thumbs/42a81f1b271ef1-900.jpg",
     "size": [
      1500,
      2000
@@ -5135,7 +5149,7 @@
    "images": [
     {
      "src": "content/projects/2026-09-internship-dap-yapi/fig-as-built-block-a2.png",
-     "thumb": "data/thumbs/677ed01feb7b9d-900.jpg",
+     "thumb": "data/thumbs/e7894d1938c5e2-900.jpg",
      "size": [
       1500,
       1125
@@ -5144,7 +5158,7 @@
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/fig-stake-out-block-a1.png",
-     "thumb": "data/thumbs/00af02fe8b68be-900.jpg",
+     "thumb": "data/thumbs/30ecd6afd977fa-900.jpg",
      "size": [
       1500,
       1125
@@ -5153,7 +5167,7 @@
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/photo-2-resection-known-point.jpg",
-     "thumb": "data/thumbs/99fc792e1a6b24-900.jpg",
+     "thumb": "data/thumbs/d6b4cca8a8ee20-900.jpg",
      "size": [
       1500,
       2000
@@ -5162,7 +5176,7 @@
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/photo-3-laser-level.jpg",
-     "thumb": "data/thumbs/48e14e59838759-900.jpg",
+     "thumb": "data/thumbs/d0cd84201c45b9-900.jpg",
      "size": [
       1500,
       2000
@@ -5171,7 +5185,7 @@
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/photo-4-ts09.jpg",
-     "thumb": "data/thumbs/615355d2c408ed-900.jpg",
+     "thumb": "data/thumbs/acd3a751646711-900.jpg",
      "size": [
       1500,
       2000
@@ -5180,7 +5194,7 @@
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/photo-5-curb-stake-out.jpg",
-     "thumb": "data/thumbs/a2aa9fd5d063c6-900.jpg",
+     "thumb": "data/thumbs/d269d027774277-900.jpg",
      "size": [
       1500,
       1400
@@ -5189,7 +5203,7 @@
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/photo-6-levels-for-asphalt.jpg",
-     "thumb": "data/thumbs/05e528a7442d98-900.jpg",
+     "thumb": "data/thumbs/e4a80740a60890-900.jpg",
      "size": [
       1500,
       2000
@@ -5198,7 +5212,7 @@
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/photo-7-ramp-slope-computation.jpg",
-     "thumb": "data/thumbs/7a26f7dfb4e9e2-900.jpg",
+     "thumb": "data/thumbs/8a7a72bdd24730-900.jpg",
      "size": [
       1500,
       2000
@@ -5215,7 +5229,7 @@
      "bytes": 526612,
      "kind": "report",
      "pages": 36,
-     "thumb": "data/thumbs/96d8c1d29069c5-420.jpg"
+     "thumb": "data/thumbs/9c061bd1eed6cc-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/B_BLOK_72.00_7600_RAMPA_APL.dxf",
@@ -5226,7 +5240,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/B_BLOK_72.00_7600_RAMPA_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/B_BLOK_72.00_7600_RAMPA_APL.dxf.preview.png",
-     "thumb": "data/thumbs/0f6dbf6b61c110-420.jpg"
+     "thumb": "data/thumbs/3f44a0f1b8d7bb-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1BLOK_90.00_93.15_KOLON_OFSET_APL.dxf",
@@ -5237,7 +5251,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1BLOK_90.00_93.15_KOLON_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1BLOK_90.00_93.15_KOLON_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/95d8fbc5b57308-420.jpg"
+     "thumb": "data/thumbs/7fbc00ff44f6cd-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1BLOK_93.15_KALIP_KOLON_OFSET_APL.dxf",
@@ -5248,7 +5262,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1BLOK_93.15_KALIP_KOLON_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1BLOK_93.15_KALIP_KOLON_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/9cc1c7e4868851-420.jpg"
+     "thumb": "data/thumbs/43340cd8edccfd-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/B_BLOK_7900_KOLON_OFSET.dxf",
@@ -5259,7 +5273,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/B_BLOK_7900_KOLON_OFSET.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/B_BLOK_7900_KOLON_OFSET.dxf.preview.png",
-     "thumb": "data/thumbs/a2272166116a0f-420.jpg"
+     "thumb": "data/thumbs/422aad037a9e30-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/B_BLOK_8300_KOLON_OFSET_APL.dxf",
@@ -5270,7 +5284,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/B_BLOK_8300_KOLON_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/B_BLOK_8300_KOLON_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/8aaea49d0a27a7-420.jpg"
+     "thumb": "data/thumbs/17341062ac06df-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_ZK_93_15_KOLON_OFSET_APL.dxf",
@@ -5281,7 +5295,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_ZK_93_15_KOLON_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_ZK_93_15_KOLON_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/71d5df30d0d865-420.jpg"
+     "thumb": "data/thumbs/939636df2ea4ec-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_KOLON_OFSET_1NKv6NK_96_30-99_45-102_60-105_75-108_90-112_05.dxf",
@@ -5292,7 +5306,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_KOLON_OFSET_1NKv6NK_96_30-99_45-102_60-105_75-108_90-112_05.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_KOLON_OFSET_1NKv6NK_96_30-99_45-102_60-105_75-108_90-112_05.dxf.preview.png",
-     "thumb": "data/thumbs/16ff922589742d-420.jpg"
+     "thumb": "data/thumbs/ef3f7fba35e16b-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_4BK_7950_KOLON_OFSET.dxf",
@@ -5303,7 +5317,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_4BK_7950_KOLON_OFSET.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_4BK_7950_KOLON_OFSET.dxf.preview.png",
-     "thumb": "data/thumbs/f226f72f512e30-420.jpg"
+     "thumb": "data/thumbs/4d87ea660bd080-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/B_BLOK_2BK_8300_KALIP_APL.dxf",
@@ -5314,7 +5328,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/B_BLOK_2BK_8300_KALIP_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/B_BLOK_2BK_8300_KALIP_APL.dxf.preview.png",
-     "thumb": "data/thumbs/bb5475a0f234ec-420.jpg"
+     "thumb": "data/thumbs/bf288e4710f111-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7600_KALIP_APL.dxf",
@@ -5325,7 +5339,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7600_KALIP_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7600_KALIP_APL.dxf.preview.png",
-     "thumb": "data/thumbs/54fc95234fa530-420.jpg"
+     "thumb": "data/thumbs/5797d7c2c4f471-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7600_OFSET_APL.dxf",
@@ -5336,7 +5350,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7600_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7600_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/70a2cc08cf35b2-420.jpg"
+     "thumb": "data/thumbs/d7f087c4f043ad-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1BLOK_11520_KALIP_APL.dxf",
@@ -5347,7 +5361,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1BLOK_11520_KALIP_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1BLOK_11520_KALIP_APL.dxf.preview.png",
-     "thumb": "data/thumbs/b8278b8c0f4133-420.jpg"
+     "thumb": "data/thumbs/55cc4f7c66e4e2-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1BLOK_11520_OFSET_APL.dxf",
@@ -5358,7 +5372,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1BLOK_11520_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1BLOK_11520_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/549129534c64b4-420.jpg"
+     "thumb": "data/thumbs/20f6972c0787df-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1BLOK_118.35_KALIP_APL.dxf",
@@ -5369,7 +5383,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1BLOK_118.35_KALIP_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1BLOK_118.35_KALIP_APL.dxf.preview.png",
-     "thumb": "data/thumbs/27144bb741ab3e-420.jpg"
+     "thumb": "data/thumbs/5d54182bed3326-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1BLOK_11835_OFSET_APL.dxf",
@@ -5380,7 +5394,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1BLOK_11835_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1BLOK_11835_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/485f38572ef4ec-420.jpg"
+     "thumb": "data/thumbs/4084f371e263d6-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/B_BLOK_8650_KALIP_APL.dxf",
@@ -5391,7 +5405,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/B_BLOK_8650_KALIP_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/B_BLOK_8650_KALIP_APL.dxf.preview.png",
-     "thumb": "data/thumbs/c1c718dfcc5327-420.jpg"
+     "thumb": "data/thumbs/7c8c59c06ae72b-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/B_BLOK_8650_OFSET_APL.dxf",
@@ -5402,7 +5416,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/B_BLOK_8650_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/B_BLOK_8650_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/f1352a72604167-420.jpg"
+     "thumb": "data/thumbs/2af4a3520dfce2-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_7950_TOPUK_APL.dxf",
@@ -5413,7 +5427,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_7950_TOPUK_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_7950_TOPUK_APL.dxf.preview.png",
-     "thumb": "data/thumbs/f055e4ca2f2fea-420.jpg"
+     "thumb": "data/thumbs/ab3d9d46635bb4-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_9630_BTN_UST_OKUMALARI.dxf",
@@ -5424,7 +5438,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_9630_BTN_UST_OKUMALARI.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_9630_BTN_UST_OKUMALARI.dxf.preview.png",
-     "thumb": "data/thumbs/de55115dfaa209-420.jpg"
+     "thumb": "data/thumbs/f604453581e0a3-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7950_KALIP_OFSET_APL.dxf",
@@ -5435,7 +5449,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7950_KALIP_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7950_KALIP_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/d4aeedaa61f6bb-420.jpg"
+     "thumb": "data/thumbs/ff7b806059f8cb-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_DUVAR_APL.dxf",
@@ -5446,7 +5460,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_DUVAR_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_DUVAR_APL.dxf.preview.png",
-     "thumb": "data/thumbs/f0b547e7b5c30d-420.jpg"
+     "thumb": "data/thumbs/088d258c4eb005-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7950_KAROT_DELIK.dxf",
@@ -5457,7 +5471,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7950_KAROT_DELIK.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7950_KAROT_DELIK.dxf.preview.png",
-     "thumb": "data/thumbs/def9e8dab9d1e9-420.jpg"
+     "thumb": "data/thumbs/c8f0ac68366507-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_TEMEL_ALIMI.dxf",
@@ -5468,7 +5482,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_TEMEL_ALIMI.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_TEMEL_ALIMI.dxf.preview.png",
-     "thumb": "data/thumbs/7a037ede18170a-420.jpg"
+     "thumb": "data/thumbs/13a992f2796e31-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/B_BLOK_7250_TEMEL_BTN_ALIM.dxf",
@@ -5479,7 +5493,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/B_BLOK_7250_TEMEL_BTN_ALIM.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/B_BLOK_7250_TEMEL_BTN_ALIM.dxf.preview.png",
-     "thumb": "data/thumbs/ffad0ed47be953-420.jpg"
+     "thumb": "data/thumbs/b9595cc1bf3f76-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7600_BTN_ALIM.dxf",
@@ -5490,7 +5504,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7600_BTN_ALIM.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7600_BTN_ALIM.dxf.preview.png",
-     "thumb": "data/thumbs/17fa210b845dfd-420.jpg"
+     "thumb": "data/thumbs/cd22ef9366de9b-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/B_BLOK_7600_BTN_ALM.dxf",
@@ -5501,7 +5515,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/B_BLOK_7600_BTN_ALM.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/B_BLOK_7600_BTN_ALM.dxf.preview.png",
-     "thumb": "data/thumbs/aa850941160a63-420.jpg"
+     "thumb": "data/thumbs/af112fc9db0665-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_8300_KALIP_APL_KAROT_DELIKLI.dxf",
@@ -5512,7 +5526,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_8300_KALIP_APL_KAROT_DELIKLI.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_8300_KALIP_APL_KAROT_DELIKLI.dxf.preview.png",
-     "thumb": "data/thumbs/68fe03c6de30fd-420.jpg"
+     "thumb": "data/thumbs/17f4300c181b6c-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_8300_OFSET_APL_KAROT_DELIKLI.dxf",
@@ -5523,7 +5537,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_8300_OFSET_APL_KAROT_DELIKLI.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_8300_OFSET_APL_KAROT_DELIKLI.dxf.preview.png",
-     "thumb": "data/thumbs/71d15e1b9c7899-420.jpg"
+     "thumb": "data/thumbs/0263fede987f02-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_8615_10190_KALIP_APL.dxf",
@@ -5534,7 +5548,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_8615_10190_KALIP_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_8615_10190_KALIP_APL.dxf.preview.png",
-     "thumb": "data/thumbs/776a8a2f16b759-420.jpg"
+     "thumb": "data/thumbs/79a268b6d60b6b-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_1BK_90_00_BETON_ALIM.dxf",
@@ -5545,7 +5559,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_1BK_90_00_BETON_ALIM.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A1_BLOK_1BK_90_00_BETON_ALIM.dxf.preview.png",
-     "thumb": "data/thumbs/e8e5ea070ddaf4-420.jpg"
+     "thumb": "data/thumbs/a4b2ad1ec19d2c-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/B_BLOK_9000_KALIP_APL.dxf",
@@ -5556,7 +5570,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/B_BLOK_9000_KALIP_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/B_BLOK_9000_KALIP_APL.dxf.preview.png",
-     "thumb": "data/thumbs/11b9d92e7ac5e1-420.jpg"
+     "thumb": "data/thumbs/9247b12498a2d4-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/B_BLOK_9000_OFSET_APL.dxf",
@@ -5567,7 +5581,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/B_BLOK_9000_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/B_BLOK_9000_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/a6da51e203911e-420.jpg"
+     "thumb": "data/thumbs/62c398f80f422d-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_8615_10190_OFSET_APL.dxf",
@@ -5578,7 +5592,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_8615_10190_OFSET_APL.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_8615_10190_OFSET_APL.dxf.preview.png",
-     "thumb": "data/thumbs/6f9a9df6af521a-420.jpg"
+     "thumb": "data/thumbs/18446c9545c621-420.jpg"
     },
     {
      "src": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7950_BTN_ALIM.dxf",
@@ -5589,7 +5603,7 @@
      "kind": "drawing",
      "preview": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7950_BTN_ALIM.dxf.preview.svg",
      "preview_img": "content/projects/2026-09-internship-dap-yapi/A2_BLOK_7950_BTN_ALIM.dxf.preview.png",
-     "thumb": "data/thumbs/133bd5b7cb823f-420.jpg"
+     "thumb": "data/thumbs/fdc6cedb1c6fad-420.jpg"
     }
    ],
    "models": [],
@@ -5665,7 +5679,7 @@
    "body": "Large-scale mapping is where surveying becomes something other people can use. This term project takes the points measured along the campus road and turns them into a sheet that follows the conventions of a 1:1000 map.\n\n![The complete sheet, with grid crosses every 100 m and contours every metre](campus-map-1-1000.png)\n\nThe planimetry comes first: buildings, kerbs, walls, stairs and paths, joined point by point on separate layers. Trees, lamps and benches take their symbols at true positions. The heights are triangulated into contours at one metre, with every fifth line heavier and labelled, and the contours stop where a building or a wall interrupts the ground. Spot heights fill in what contours cannot say.\n\n![Around ITU Nova, at reading size](campus-map-detail.png)\n\nThe same corner of the campus returns three times on this site: as this map, as the [control network of Geomatics Project III](project.html?p=2026-06-geomatics-project-20) and as the [digital twin of the thesis](project.html?p=2026-12-ayazaga-digital-twin).",
    "cover": {
     "src": "content/projects/2025-06-campus-map-netcad/cover.jpg",
-    "thumb": "data/thumbs/c0c8b0ff800c3d-900.jpg",
+    "thumb": "data/thumbs/7a43172a2fcd36-900.jpg",
     "size": [
      1600,
      1000
@@ -5674,7 +5688,7 @@
    "images": [
     {
      "src": "content/projects/2025-06-campus-map-netcad/campus-map-1-1000.png",
-     "thumb": "data/thumbs/3cc225b5d53c04-900.jpg",
+     "thumb": "data/thumbs/c90f648505d4b9-900.jpg",
      "size": [
       3286,
       1934
@@ -5683,7 +5697,7 @@
     },
     {
      "src": "content/projects/2025-06-campus-map-netcad/campus-map-detail.png",
-     "thumb": "data/thumbs/3853ca3bc49f94-900.jpg",
+     "thumb": "data/thumbs/36c0abeed83998-900.jpg",
      "size": [
       1667,
       1057
@@ -5700,7 +5714,7 @@
      "bytes": 4067345,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/54ea4e93239c8a-420.jpg"
+     "thumb": "data/thumbs/3aca4c28c52254-420.jpg"
     },
     {
      "src": "content/projects/2025-06-campus-map-netcad/GEO216E_Campus-Map_1-1000.ncz",
@@ -5711,7 +5725,7 @@
      "kind": "drawing",
      "preview": "content/projects/2025-06-campus-map-netcad/GEO216E_Campus-Map_1-1000.ncz.preview.png",
      "preview_img": "content/projects/2025-06-campus-map-netcad/GEO216E_Campus-Map_1-1000.ncz.preview.png",
-     "thumb": "data/thumbs/b4f2aa36f71167-420.jpg"
+     "thumb": "data/thumbs/87e31dc512c21d-420.jpg"
     }
    ],
    "models": [],
@@ -5798,7 +5812,7 @@
    "body": "Geomatics Project II is the first full field course in ITU's geomatics programme. From March to June 2025 our team surveyed a strip of Ayazağa campus, from the first reconnaissance to a costed map product, working to BÖHHBÜY, the Turkish regulation for large-scale maps. I led the team.\n\n## Field work\n\n**Stations and sketches.** We placed the traverse stations where the total station could see its neighbours, buildings and trees would not block GNSS signals and the ground was firm, marked them with concrete nails and tied each to two or three reference marks measured by steel tape. Every station has a reference sketch, and each of us drew a site sketch of the whole area on A3 paper, oriented to north, with buildings, walls, trees, poles, signs, manholes and stairs.\n\n**Instrument checks.** Before any measurement we tested the instruments: the total station for horizontal and vertical collimation in two faces (mean error 0.0006 grad), and the automatic level with the two-peg test, where the two height differences agreed to 2 mm.\n\n**Traverse and heights.** Traverse sides were measured in both directions and the misclosure was checked against the BÖHHBÜY limits. Height differences between stations came from trigonometric levelling, forward and back, with the difference kept inside the tolerance.\n\n**Detail points.** We measured details by network RTK on the İSKİ-UKSB CORS network with centimetre-level corrections. Where buildings blocked the signal, we switched to the total station with a prism over traverse point P1003.\n\n**Stake-out, profiles and cross-sections.** Design points were set out from station 1013 by angle and distance, after reducing each distance from the map projection to the ground: 31.880 m on the grid became 31.878 m to set out. Along a 10 m wide road, 430 m long, we staked profile points every 5 to 15 m on both sides and levelled them from the centreline, repeating each height transfer to keep the error small.\n\n## Office work\n\n- Traverse and triangulation points were plotted in Netcad and the map sheet was drawn with BÖHHBÜY symbols.\n- Static GNSS data were converted to RINEX and processed in Trimble Business Center with precise IGS orbits, holding the ISTA permanent station fixed in the network adjustment.\n- Detail points from GNSS and from the total station were merged into one Netcad drawing.\n- A triangulated model of the route in Netcad's Netsurf module gave the longitudinal profile, the cross-sections and the cut-and-fill areas and volumes against the design grade.\n- The cost estimate used the İller Bankası and HKMO unit prices: 453,995.45 TL of work, 544,794.54 TL with tax and 653,753.45 TL with a 20 % contractor margin.\n\n## Daily reports\n\nEach field day has a dated report with its coordinator, tasks, timings and problems, from the equipment briefing on 14 March 2025 to the last levelling on 2 June 2025. I coordinated the field day of 21 March 2025 and drew the site sketch shown here.",
    "cover": {
     "src": "content/projects/2025-06-geomatics-project-10/cover.jpg",
-    "thumb": "data/thumbs/32c682ac2bf1da-900.jpg",
+    "thumb": "data/thumbs/451446a9e217c6-900.jpg",
     "size": [
      1595,
      2330
@@ -5807,7 +5821,7 @@
    "images": [
     {
      "src": "content/projects/2025-06-geomatics-project-10/fig-01.jpg",
-     "thumb": "data/thumbs/34e78a0b99459a-900.jpg",
+     "thumb": "data/thumbs/7f1f4cce08ba79-900.jpg",
      "size": [
       1596,
       2279
@@ -5816,7 +5830,7 @@
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/fig-02.jpg",
-     "thumb": "data/thumbs/f9f229d11923d7-900.jpg",
+     "thumb": "data/thumbs/03b108f3518f5e-900.jpg",
      "size": [
       1595,
       2164
@@ -5825,7 +5839,7 @@
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/fig-03.jpg",
-     "thumb": "data/thumbs/677d9bc6775e1e-900.jpg",
+     "thumb": "data/thumbs/32a92d55515c36-900.jpg",
      "size": [
       1598,
       2261
@@ -5834,7 +5848,7 @@
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/gp10-collimation-test.jpg",
-     "thumb": "data/thumbs/99804c0d69e2fb-900.jpg",
+     "thumb": "data/thumbs/5f611a8365d9b4-900.jpg",
      "size": [
       1132,
       1800
@@ -5843,7 +5857,7 @@
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/gp10-map-sheet.png",
-     "thumb": "data/thumbs/b39a98208a9be6-900.jpg",
+     "thumb": "data/thumbs/54cc721bfa1a2c-900.jpg",
      "size": [
       1712,
       2246
@@ -5852,7 +5866,7 @@
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/gp10-profile.jpg",
-     "thumb": "data/thumbs/c17a88c00524b9-900.jpg",
+     "thumb": "data/thumbs/71f8199033d588-900.jpg",
      "size": [
       1438,
       1080
@@ -5861,7 +5875,7 @@
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/gp10-site-sketch.jpg",
-     "thumb": "data/thumbs/292733d5aa816c-900.jpg",
+     "thumb": "data/thumbs/5ad935d4af2410-900.jpg",
      "size": [
       1343,
       1800
@@ -5870,7 +5884,7 @@
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/gp10-stakeout-computation.jpg",
-     "thumb": "data/thumbs/5ca73a643217c7-900.jpg",
+     "thumb": "data/thumbs/995827693fb895-900.jpg",
      "size": [
       1255,
       1800
@@ -5879,7 +5893,7 @@
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/gp10-stakeout-layout.jpg",
-     "thumb": "data/thumbs/82134a8464d8eb-900.jpg",
+     "thumb": "data/thumbs/e85af33e355231-900.jpg",
      "size": [
       1252,
       1800
@@ -5888,7 +5902,7 @@
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/gp10-traverse-sketch.jpg",
-     "thumb": "data/thumbs/4949804d982d7f-900.jpg",
+     "thumb": "data/thumbs/2fe687a0ffd5c3-900.jpg",
      "size": [
       1252,
       1800
@@ -5897,7 +5911,7 @@
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/gp10-two-peg-test.jpg",
-     "thumb": "data/thumbs/a26c4088f8749c-900.jpg",
+     "thumb": "data/thumbs/e6e3accfec0a0f-900.jpg",
      "size": [
       1247,
       1800
@@ -5914,7 +5928,7 @@
      "bytes": 6100041,
      "kind": "report",
      "pages": 71,
-     "thumb": "data/thumbs/87420ade92a764-420.jpg"
+     "thumb": "data/thumbs/9a63061f490b70-420.jpg"
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/GP10_Map-Sheet_1-700.pdf",
@@ -5924,7 +5938,7 @@
      "bytes": 399824,
      "kind": "report",
      "pages": 1,
-     "thumb": "data/thumbs/ad1dfb617a9198-420.jpg"
+     "thumb": "data/thumbs/f1a2f7477ea25b-420.jpg"
     },
     {
      "src": "content/projects/2025-06-geomatics-project-10/GP10_Netcad-Map-Sheet.ncz",
@@ -6007,7 +6021,7 @@
    "body": "**One distance, measured a hundred times.** A 100 m line was measured 100 times. Sorted into classes centred on zero, the true errors roughly follow a normal curve. The rms error is ±4.70 mm, and the mean absolute error (3.87 mm) and the probable error (3.0 mm) are close to the 0.80 m and 0.67 m that a normal distribution predicts. That is the classical check that the errors are random rather than systematic.\n\n**Error propagation.** A point is set out from a known station by an angle and a 100 m distance. The ±4.70 mm distance error and a ±14.1 cc angle (two directions of ±10 cc each) propagate to ±3.6 mm in x, ±3.7 mm in y and ±5.2 mm in position. To reach the ±2 cc of a Wild TC2000 with a ±10 cc instrument, a direction has to be measured (10 / 2)² = 25 times.\n\n**A GNSS baseline network.** Five baselines connect four stations, and each comes with its own 3 × 3 covariance matrix. With station 3 held fixed, the Earth-centred X, Y, Z coordinates of stations 5, 7 and 9 were estimated by weighted least squares: 15 observations, 9 unknowns, 6 degrees of freedom. Both triangles fail to close by 30–34 mm, mostly in the Y component, and the adjustment puts the largest correction (27.7 mm) on the 5–9 baseline, the one with the weakest a-priori precision. The a-posteriori standard deviation of unit weight is ±16.5 mm.\n\nRe-running the adjustment in Python from the numbers in the report gives the same corrections, residuals and coordinate precisions to a hundredth of a millimetre.",
    "cover": {
     "src": "content/projects/2025-05-error-theory-adjustment/cover.jpg",
-    "thumb": "data/thumbs/c7695f66ea529a-900.jpg",
+    "thumb": "data/thumbs/520b2892226c82-900.jpg",
     "size": [
      1800,
      1000
@@ -6016,7 +6030,7 @@
    "images": [
     {
      "src": "content/projects/2025-05-error-theory-adjustment/fig-error-distribution.png",
-     "thumb": "data/thumbs/eb782a81395689-900.jpg",
+     "thumb": "data/thumbs/4511f4209dbee9-900.jpg",
      "size": [
       1634,
       988
@@ -6025,7 +6039,7 @@
     },
     {
      "src": "content/projects/2025-05-error-theory-adjustment/fig-gnss-network-adjustment.png",
-     "thumb": "data/thumbs/196eefd062221c-900.jpg",
+     "thumb": "data/thumbs/1935cf3eb40518-900.jpg",
      "size": [
       1870,
       1101
@@ -6042,7 +6056,7 @@
      "bytes": 1443358,
      "kind": "report",
      "pages": 21,
-     "thumb": "data/thumbs/22abcaea79b41e-420.jpg"
+     "thumb": "data/thumbs/67d93a94fc415a-420.jpg"
     },
     {
      "src": "content/projects/2025-05-error-theory-adjustment/GEO204E_Error-Distribution-and-Adjustment.xlsx",
@@ -6115,7 +6129,7 @@
    "body": "Each student received a unique LiDAR frame and a project elevation. From the points I built a triangulated irregular network and contour lines, derived slope and aspect, ran visibility analyses, and computed the cut-and-fill volume needed to bring a 20 × 20 m housing plot to its design level — the steps of a real digital terrain evaluation in engineering practice.",
    "cover": {
     "src": "content/projects/2025-05-terrain-modelling/fig-01.jpg",
-    "thumb": "data/thumbs/e60931075fe186-900.jpg",
+    "thumb": "data/thumbs/8134d6862a06b8-900.jpg",
     "size": [
      1598,
      1199
@@ -6124,7 +6138,7 @@
    "images": [
     {
      "src": "content/projects/2025-05-terrain-modelling/cover.jpg",
-     "thumb": "data/thumbs/f47c09dc8d8fbd-900.jpg",
+     "thumb": "data/thumbs/db4ad569378cd0-900.jpg",
      "size": [
       1598,
       1198
@@ -6133,7 +6147,7 @@
     },
     {
      "src": "content/projects/2025-05-terrain-modelling/fig-02.jpg",
-     "thumb": "data/thumbs/f39c5b9358f4eb-900.jpg",
+     "thumb": "data/thumbs/b7a081406ec478-900.jpg",
      "size": [
       1598,
       1199
@@ -6150,7 +6164,7 @@
      "bytes": 6214291,
      "kind": "report",
      "pages": 15,
-     "thumb": "data/thumbs/5940ff4538b488-420.jpg"
+     "thumb": "data/thumbs/795e1400a9a13f-420.jpg"
     },
     {
      "src": "content/projects/2025-05-terrain-modelling/GEO327E_Frame-Spreadsheets.zip",
@@ -6245,7 +6259,7 @@
    "body": "Three assignments follow satellite images through the processing chain, from the file as delivered to a map with classes. The rasters are in the Files panel and open in the page with their map coordinates.\n\n## Correction\n\nA five-band Landsat image of Avcılar from 1993 arrived without coordinates. It was tied to UTM zone 35N with ground control points in QGIS, keeping the residual below half a pixel, and resampled with nearest neighbour, bilinear and cubic convolution to compare what each does to the values.\n\nThe histograms then gave the radiometric correction. No surface in the scene is perfectly black, yet band 1 starts at 55 counts: that is light scattered by the air, strongest in the blue. Subtracting each band's minimum — 55, 18, 14, 9 and 0 — brings dark water back to zero.\n\n![Avcılar in 1993: as delivered, georeferenced, and the band histograms with their offsets](fig-avcilar-1993-correction.jpg)\n\n## Enhancement\n\nA Landsat 8 subset of 1000 × 1000 pixels was used for point and neighbourhood operations: brightness, thresholding, negation, linear and non-linear contrast stretching, mean and median filters against noise, and sharpening, Laplacian and directional filters for edges, each with statistics and profiles before and after.\n\n## Classification\n\nThe same subset was classified without and with training data. k-means grouped the pixels into 15 spectral clusters that were then merged by hand into the five CORINE level-1 classes; minimum distance used training areas from the start.\n\n![The northern Bosphorus on 1 April 2016: natural colour, near-infrared composite and k-means clusters](fig-landsat8-2016-kmeans.jpg)\n\nThe cluster map explains why the supervised result was better on land. Seven of the fifteen clusters went to the sea, which fills 60 % of the subset: haze and glint over open water vary more, to the algorithm, than a village differs from a field.",
    "cover": {
     "src": "content/projects/2025-01-landsat-image-processing/cover.jpg",
-    "thumb": "data/thumbs/1a622501365cd2-900.jpg",
+    "thumb": "data/thumbs/98a771c2ccdabf-900.jpg",
     "size": [
      1600,
      1000
@@ -6254,7 +6268,7 @@
    "images": [
     {
      "src": "content/projects/2025-01-landsat-image-processing/fig-avcilar-1993-correction.jpg",
-     "thumb": "data/thumbs/791e3e9a49c5e9-900.jpg",
+     "thumb": "data/thumbs/2e1a2021cfd08b-900.jpg",
      "size": [
       2600,
       1034
@@ -6263,7 +6277,7 @@
     },
     {
      "src": "content/projects/2025-01-landsat-image-processing/fig-kmeans-landsat8-2016.png",
-     "thumb": "data/thumbs/f0af825dbf4b6d-900.jpg",
+     "thumb": "data/thumbs/7a022748247143-900.jpg",
      "size": [
       1000,
       1000
@@ -6272,7 +6286,7 @@
     },
     {
      "src": "content/projects/2025-01-landsat-image-processing/fig-landsat8-2016-kmeans.jpg",
-     "thumb": "data/thumbs/f3debf47ea69a7-900.jpg",
+     "thumb": "data/thumbs/9111c8181bccfe-900.jpg",
      "size": [
       2600,
       946
@@ -6289,7 +6303,7 @@
      "bytes": 4887976,
      "kind": "report",
      "pages": 18,
-     "thumb": "data/thumbs/fc22692be70e1d-420.jpg"
+     "thumb": "data/thumbs/c6ddbeb5697f5a-420.jpg"
     },
     {
      "src": "content/projects/2025-01-landsat-image-processing/GEO313E_HW2_Report.pdf",
@@ -6299,7 +6313,7 @@
      "bytes": 9345441,
      "kind": "report",
      "pages": 18,
-     "thumb": "data/thumbs/6893c4ddd0e739-420.jpg"
+     "thumb": "data/thumbs/1e41d121d62722-420.jpg"
     },
     {
      "src": "content/projects/2025-01-landsat-image-processing/GEO313E_HW3_Image-Classification.pdf",
@@ -6309,7 +6323,7 @@
      "bytes": 6409149,
      "kind": "report",
      "pages": 19,
-     "thumb": "data/thumbs/36ebe7a5e71d87-420.jpg"
+     "thumb": "data/thumbs/f2951b9d29008e-420.jpg"
     },
     {
      "src": "content/projects/2025-01-landsat-image-processing/GEO313E_Avcilar-1993_Landsat-TM_5-Bands.tif",
@@ -6320,7 +6334,7 @@
      "kind": "raster",
      "preview": "content/projects/2025-01-landsat-image-processing/GEO313E_Avcilar-1993_Landsat-TM_5-Bands.tif.preview.jpg",
      "preview_img": "content/projects/2025-01-landsat-image-processing/GEO313E_Avcilar-1993_Landsat-TM_5-Bands.tif.preview.jpg",
-     "thumb": "data/thumbs/3829311dfa3647-420.jpg",
+     "thumb": "data/thumbs/218053845c91b0-420.jpg",
      "geo": {
       "w": 450,
       "h": 550
@@ -6335,7 +6349,7 @@
      "kind": "raster",
      "preview": "content/projects/2025-01-landsat-image-processing/GEO313E_Avcilar-1993_Georeferenced_UTM35N.tif.preview.jpg",
      "preview_img": "content/projects/2025-01-landsat-image-processing/GEO313E_Avcilar-1993_Georeferenced_UTM35N.tif.preview.jpg",
-     "thumb": "data/thumbs/d6855069af894e-420.jpg",
+     "thumb": "data/thumbs/035e8a56de1b9f-420.jpg",
      "geo": {
       "w": 542,
       "h": 618,
@@ -6356,7 +6370,7 @@
      "kind": "raster",
      "preview": "content/projects/2025-01-landsat-image-processing/GEO313E_Landsat-8_Natural-Colour_2016.tif.preview.jpg",
      "preview_img": "content/projects/2025-01-landsat-image-processing/GEO313E_Landsat-8_Natural-Colour_2016.tif.preview.jpg",
-     "thumb": "data/thumbs/34f048e81fbb4a-420.jpg",
+     "thumb": "data/thumbs/2e844ac8a3c1a3-420.jpg",
      "geo": {
       "w": 1000,
       "h": 1000,
@@ -6377,7 +6391,7 @@
      "kind": "raster",
      "preview": "content/projects/2025-01-landsat-image-processing/GEO313E_K-Means_15-Clusters_2016.tif.preview.png",
      "preview_img": "content/projects/2025-01-landsat-image-processing/GEO313E_K-Means_15-Clusters_2016.tif.preview.png",
-     "thumb": "data/thumbs/444cb3292cabf4-420.jpg",
+     "thumb": "data/thumbs/239e3c40140aed-420.jpg",
      "geo": {
       "w": 1000,
       "h": 1000,
@@ -6443,7 +6457,7 @@
    "body": "As Türkiye's population ages, the share of people aged 65 and over grows faster than the healthcare infrastructure around them. The project asks whether twelve central and northern provinces — Aksaray, Çorum, Karaman, Kastamonu, Kayseri, Kırıkkale, Kırşehir, Konya, Nevşehir, Niğde, Sinop and Tokat — have enough hospital capacity for their elderly residents during a potential crisis, and maps the answer province by province.",
    "cover": {
     "src": "content/projects/2026-01-gis-term-project/cover.jpg",
-    "thumb": "data/thumbs/482c2f66e285ae-900.jpg",
+    "thumb": "data/thumbs/9bbcbd7467b4eb-900.jpg",
     "size": [
      1598,
      1031
@@ -6452,7 +6466,7 @@
    "images": [
     {
      "src": "content/projects/2026-01-gis-term-project/fig-01.jpg",
-     "thumb": "data/thumbs/4409ee73a8ec98-900.jpg",
+     "thumb": "data/thumbs/8fee681c338096-900.jpg",
      "size": [
       1594,
       1151
@@ -6461,7 +6475,7 @@
     },
     {
      "src": "content/projects/2026-01-gis-term-project/fig-02.jpg",
-     "thumb": "data/thumbs/e27856299b5b71-900.jpg",
+     "thumb": "data/thumbs/c53dbf018184a1-900.jpg",
      "size": [
       1598,
       1168
@@ -6478,7 +6492,7 @@
      "bytes": 2944997,
      "kind": "report",
      "pages": 22,
-     "thumb": "data/thumbs/879c3d41411544-420.jpg"
+     "thumb": "data/thumbs/57b5db3df145cf-420.jpg"
     }
    ],
    "models": [],
@@ -6534,7 +6548,7 @@
    "body": "Our group measured target points 2 and 17. Two stations, A and B, were set on a 10 m baseline with a clear line of sight to both targets, and complete sets of horizontal and vertical angles were observed from each station. The positions and heights of the inaccessible points follow by forward intersection and trigonometric heighting. The report keeps the hand-written field book and computations.",
    "cover": {
     "src": "content/projects/2025-12-special-surveying/cover.jpg",
-    "thumb": "data/thumbs/32faea3dcdd2bf-900.jpg",
+    "thumb": "data/thumbs/2468040e877bbe-900.jpg",
     "size": [
      1598,
      2240
@@ -6543,7 +6557,7 @@
    "images": [
     {
      "src": "content/projects/2025-12-special-surveying/fig-01.jpg",
-     "thumb": "data/thumbs/086cc84ffc9db0-900.jpg",
+     "thumb": "data/thumbs/a1b455db6f24cd-900.jpg",
      "size": [
       1598,
       2239
@@ -6552,7 +6566,7 @@
     },
     {
      "src": "content/projects/2025-12-special-surveying/fig-02.jpg",
-     "thumb": "data/thumbs/bc26cce8242cee-900.jpg",
+     "thumb": "data/thumbs/2b5a4d7f04339c-900.jpg",
      "size": [
       1598,
       2213
@@ -6569,7 +6583,7 @@
      "bytes": 1316146,
      "kind": "report",
      "pages": 5,
-     "thumb": "data/thumbs/a4922303f12dc2-420.jpg"
+     "thumb": "data/thumbs/d83764e4816c50-420.jpg"
     }
    ],
    "models": [],
@@ -6631,7 +6645,7 @@
      "bytes": 278603,
      "kind": "report",
      "pages": 6,
-     "thumb": "data/thumbs/270849f11b549d-420.jpg"
+     "thumb": "data/thumbs/cdaa2ec52ca2d4-420.jpg"
     }
    ],
    "models": [],
@@ -6721,7 +6735,7 @@
    "body": "The object is a painted tabletop souvenir of Budapest: Buda Castle on its hill above the Danube, with the Chain Bridge in front. We followed the standard close-range workflow — calibration, orientation, dense reconstruction, texturing and metric validation — in Agisoft Metashape Professional 2.3.2.\n\nThe camera's interior orientation came from 15 chessboard images and was fixed for the 92 object images taken at the same resolution; 13 further images at a lower resolution were processed as a separate, self-calibrated sensor group. The report also shows why the metre-level check-point discrepancies in the processing report come from an obsolete smartphone-GNSS georeference rather than from the reconstruction.\n\nTeam project of four students. The presentation is on 29 December 2026.",
    "cover": {
     "src": "content/projects/2026-12-chain-bridge-close-range/fig-02.jpg",
-    "thumb": "data/thumbs/87f1469a34e34c-900.jpg",
+    "thumb": "data/thumbs/2ce85941f55883-900.jpg",
     "size": [
      1599,
      727
@@ -6730,7 +6744,7 @@
    "images": [
     {
      "src": "content/projects/2026-12-chain-bridge-close-range/fig-04.jpg",
-     "thumb": "data/thumbs/a90f07120b410f-900.jpg",
+     "thumb": "data/thumbs/678b9633d7c877-900.jpg",
      "size": [
       1147,
       1570
@@ -6739,7 +6753,7 @@
     },
     {
      "src": "content/projects/2026-12-chain-bridge-close-range/fig-05-textured-model.jpg",
-     "thumb": "data/thumbs/403d3166a2df60-900.jpg",
+     "thumb": "data/thumbs/64b3f30f8107c7-900.jpg",
      "size": [
       1486,
       693
@@ -6748,7 +6762,7 @@
     },
     {
      "src": "content/projects/2026-12-chain-bridge-close-range/fig-06-cameras-and-tie-points.jpg",
-     "thumb": "data/thumbs/82da99feaf469d-900.jpg",
+     "thumb": "data/thumbs/14d841a65ce92d-900.jpg",
      "size": [
       1486,
       693
@@ -6757,7 +6771,7 @@
     },
     {
      "src": "content/projects/2026-12-chain-bridge-close-range/fig-07-calibration-chessboard.jpg",
-     "thumb": "data/thumbs/356231a8fa3f64-900.jpg",
+     "thumb": "data/thumbs/e698740ee4e0f6-900.jpg",
      "size": [
       1505,
       710
@@ -6766,7 +6780,7 @@
     },
     {
      "src": "content/projects/2026-12-chain-bridge-close-range/fig-08-markers-and-scale-bars.jpg",
-     "thumb": "data/thumbs/f43ce8c455aff3-900.jpg",
+     "thumb": "data/thumbs/960e07b15f5f0a-900.jpg",
      "size": [
       1600,
       637
@@ -6775,7 +6789,7 @@
     },
     {
      "src": "content/projects/2026-12-chain-bridge-close-range/fig-09-scale-distance-ruler.jpg",
-     "thumb": "data/thumbs/d921d234e87c5a-900.jpg",
+     "thumb": "data/thumbs/38399e24cbe0ad-900.jpg",
      "size": [
       1600,
       1200
@@ -6792,7 +6806,7 @@
      "bytes": 3582794,
      "kind": "report",
      "pages": 19,
-     "thumb": "data/thumbs/79e06162bb345a-420.jpg"
+     "thumb": "data/thumbs/51d0f632d071c9-420.jpg"
     },
     {
      "src": "content/projects/2026-12-chain-bridge-close-range/GEO429_Metashape-Processing-Report.pdf",
@@ -6802,7 +6816,7 @@
      "bytes": 928983,
      "kind": "report",
      "pages": 10,
-     "thumb": "data/thumbs/f00c64f36ae334-420.jpg"
+     "thumb": "data/thumbs/ce0adfdc9cdf89-420.jpg"
     }
    ],
    "models": [],
@@ -6826,7 +6840,7 @@
    "note": "",
    "src": "content/certificates/professional/2025-10_Esri_GIS-Basics-Web-Course.pdf",
    "ext": "PDF",
-   "thumb": "data/thumbs/c197279ca3cf53-640.jpg"
+   "thumb": "data/thumbs/89f5ee768daad5-640.jpg"
   },
   {
    "group": "professional",
@@ -6850,7 +6864,7 @@
    "note": "",
    "src": "content/certificates/maritime/2023-12_Ministry-of-Transport-and-Infrastructure_Amateur-Seamans-Certificate.pdf",
    "ext": "PDF",
-   "thumb": "data/thumbs/ab15dce4cad23d-640.jpg"
+   "thumb": "data/thumbs/2e7de02b225845-640.jpg"
   },
   {
    "path": "content/certificates/maritime/2023-12_Ministry-of-Transport-and-Infrastructure_Short-Range-Radio-Operator-Certificate.pdf",
@@ -6862,7 +6876,7 @@
    "note": "Valid until December 2028.",
    "src": "content/certificates/maritime/2023-12_Ministry-of-Transport-and-Infrastructure_Short-Range-Radio-Operator-Certificate.pdf",
    "ext": "PDF",
-   "thumb": "data/thumbs/728cf6279c4577-640.jpg"
+   "thumb": "data/thumbs/799949bc826f96-640.jpg"
   },
   {
    "path": "content/certificates/maritime/2023-10_Turkish-Sailing-Federation_Amateur-Seamanship-Practical-Training.jpg",
@@ -6874,7 +6888,7 @@
    "note": "",
    "src": "content/certificates/maritime/2023-10_Turkish-Sailing-Federation_Amateur-Seamanship-Practical-Training.jpg",
    "ext": "JPG",
-   "thumb": "data/thumbs/386e8bceac019f-640.jpg"
+   "thumb": "data/thumbs/a3c2cd87cd2704-640.jpg"
   },
   {
    "path": "content/certificates/disaster-preparedness/2023-09_AFAD_Knots-Used-in-Search-and-Rescue.pdf",
@@ -6886,7 +6900,7 @@
    "note": "",
    "src": "content/certificates/disaster-preparedness/2023-09_AFAD_Knots-Used-in-Search-and-Rescue.pdf",
    "ext": "PDF",
-   "thumb": "data/thumbs/c74c1513c61780-640.jpg"
+   "thumb": "data/thumbs/c9d162a7c6cf63-640.jpg"
   },
   {
    "path": "content/certificates/disaster-preparedness/2023-09_AFAD_Leadership.pdf",
@@ -6898,7 +6912,7 @@
    "note": "",
    "src": "content/certificates/disaster-preparedness/2023-09_AFAD_Leadership.pdf",
    "ext": "PDF",
-   "thumb": "data/thumbs/f74498209b463c-640.jpg"
+   "thumb": "data/thumbs/cfb9b9327068fd-640.jpg"
   },
   {
    "path": "content/certificates/disaster-preparedness/2023-09_AFAD_Personal-Stress-Management.pdf",
@@ -6910,7 +6924,7 @@
    "note": "",
    "src": "content/certificates/disaster-preparedness/2023-09_AFAD_Personal-Stress-Management.pdf",
    "ext": "PDF",
-   "thumb": "data/thumbs/9b0a5d1f4e4892-640.jpg"
+   "thumb": "data/thumbs/f27ef068f3edc7-640.jpg"
   },
   {
    "path": "content/certificates/disaster-preparedness/2023-08_AFAD_Disaster-Risk-Reduction.pdf",
@@ -6922,7 +6936,7 @@
    "note": "",
    "src": "content/certificates/disaster-preparedness/2023-08_AFAD_Disaster-Risk-Reduction.pdf",
    "ext": "PDF",
-   "thumb": "data/thumbs/5c4b8c1ff0ecf8-640.jpg"
+   "thumb": "data/thumbs/a43ee155ff2e7a-640.jpg"
   },
   {
    "path": "content/certificates/disaster-preparedness/2023-08_AFAD_Understanding-Disaster-Risks.pdf",
@@ -6934,7 +6948,7 @@
    "note": "",
    "src": "content/certificates/disaster-preparedness/2023-08_AFAD_Understanding-Disaster-Risks.pdf",
    "ext": "PDF",
-   "thumb": "data/thumbs/6617ac3da4ca95-640.jpg"
+   "thumb": "data/thumbs/3d9a2396ee5cbc-640.jpg"
   },
   {
    "path": "content/certificates/disaster-preparedness/2023-03_AFAD_Disaster-Awareness-for-Individuals-and-Families.pdf",
@@ -6946,14 +6960,14 @@
    "note": "",
    "src": "content/certificates/disaster-preparedness/2023-03_AFAD_Disaster-Awareness-for-Individuals-and-Families.pdf",
    "ext": "PDF",
-   "thumb": "data/thumbs/84b0407bef6ec1-640.jpg"
+   "thumb": "data/thumbs/a3de9896ca6766-640.jpg"
   }
  ],
  "fieldwork": [
   {
    "name": "2025-05_UAV-nadir-image_Ayazaga-campus-1.jpg",
    "src": "content/fieldwork/2025-05_UAV-nadir-image_Ayazaga-campus-1.jpg",
-   "thumb": "data/thumbs/7b2aa4df7c72a7-900.jpg",
+   "thumb": "data/thumbs/10a1cf5cd33efa-900.jpg",
    "size": [
     2200,
     1648
@@ -6964,7 +6978,7 @@
   {
    "name": "2025-05_UAV-nadir-image_Ayazaga-campus-2.jpg",
    "src": "content/fieldwork/2025-05_UAV-nadir-image_Ayazaga-campus-2.jpg",
-   "thumb": "data/thumbs/8e8da1d92fb86b-900.jpg",
+   "thumb": "data/thumbs/c7f15f61382a35-900.jpg",
    "size": [
     2200,
     1648
@@ -6975,7 +6989,7 @@
   {
    "name": "2025-05_UAV-nadir-image_Ayazaga-campus-3.jpg",
    "src": "content/fieldwork/2025-05_UAV-nadir-image_Ayazaga-campus-3.jpg",
-   "thumb": "data/thumbs/d0ea3a160ace4b-900.jpg",
+   "thumb": "data/thumbs/88198230c28c7e-900.jpg",
    "size": [
     2200,
     1648
@@ -6986,7 +7000,7 @@
   {
    "name": "2025-05_UAV-nadir-image_Ayazaga-campus-4.jpg",
    "src": "content/fieldwork/2025-05_UAV-nadir-image_Ayazaga-campus-4.jpg",
-   "thumb": "data/thumbs/a45d69a7c72dfe-900.jpg",
+   "thumb": "data/thumbs/319834bdb028cf-900.jpg",
    "size": [
     2200,
     1648
@@ -7011,7 +7025,7 @@
   {
    "name": "gt94-rtk",
    "text": "Geodazi: static points, RTK and network adjustment in the browser, checked against CSRS-PPP, AUSPOS and PROJ.",
-   "facts": "JavaScript, 27 tests",
+   "facts": "JavaScript, 33 tests",
    "page": "2026-12-rtk-gnss"
   },
   {

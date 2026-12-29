@@ -14,6 +14,7 @@ KEYS = [("GitHub token", rb"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{4
 PHONE = re.compile(r"(?<![\d.,])(?:\+90[\s.-]?|0)\(?5\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?![\d.,]\d)")
 STUDENT = re.compile(r"(?<![\d.,])0[1-9]0(?:1[5-9]|2[0-9])\d{4}(?![\d.,]*\d)")        # faculty, 0, year, serial
 ID = re.compile(r"(?<![\d.,+-])[1-9]\d{10}(?![\d.,]*\d)")
+DIGEST = re.compile(r"(?<![0-9A-Za-z])(?=[0-9]*[a-f])[0-9a-f]{12,128}(?![0-9A-Za-z])")   # a checksum can hold any run of digits by chance
 VENDOR = re.compile(r"(^|/)(vendor|lib|dist|node_modules)/|\.bundle\.js$|game\.js$")
 
 
@@ -23,6 +24,7 @@ def national_id(n):
 
 
 def personal(text):
+    text = DIGEST.sub("", text)
     out = [("phone number", m.group()) for m in PHONE.finditer(text)] + [("student number", m.group()) for m in STUDENT.finditer(text)]
     return out + [("national ID number", m.group()) for m in ID.finditer(text) if national_id(m.group())]
 

@@ -89,3 +89,5 @@ Classification accuracy is reported against WorldCover, which itself has about 7
 ## Reproducibility
 
 The whole analysis runs from one command, in eight topics from the district boundaries to the poster maps. Thirteen automated tests check it, four of them on a made-up town that needs no internet, and a Colab notebook lets anyone repeat it. It is documented with ISO 19115-1 metadata and an ISO 19157 data-quality report.
+
+On 27 December 2026 the study was repeated from nothing on GitHub’s servers, from the open data to the maps, in 1 hour and 49 minutes. It found 23.3 km² of new built-up land instead of 23.2, and the shares for every district came out the same. [See the run](https://github.com/DiyarGT94/ankara-urban-growth-walk-access/actions/runs/52119214464).
