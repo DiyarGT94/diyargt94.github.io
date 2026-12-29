@@ -30,10 +30,11 @@ captions:
   - fig-09-scale-distance-ruler.jpg | Measuring a scale distance between markers on the object with a ruler
 files:
   - GEO429_Team7_Close-Range-Photogrammetry-Report.pdf | Term project report
+  - GEO429_Team7_Term-Presentation.pdf | Term presentation (8 slides)
   - GEO429_Metashape-Processing-Report.pdf | Agisoft Metashape processing report (15 December 2026): cameras, tie points, markers, scale bars, dense cloud and mesh
 ---
 The object is a painted tabletop souvenir of Budapest: Buda Castle on its hill above the Danube, with the Chain Bridge in front. We followed the standard close-range workflow — calibration, orientation, dense reconstruction, texturing and metric validation — in Agisoft Metashape Professional 2.3.2.
 
 The camera's interior orientation came from 15 chessboard images and was fixed for the 92 object images taken at the same resolution; 13 further images at a lower resolution were processed as a separate, self-calibrated sensor group. The report also shows why the metre-level check-point discrepancies in the processing report come from an obsolete smartphone-GNSS georeference rather than from the reconstruction.
 
-Team project of four students. The presentation is on 29 December 2026.
+Team project of four students. The slides were prepared for the term presentation of 29 December 2026.

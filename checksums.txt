@@ -299,6 +299,7 @@ baf300ec0ae4bf247e7c0ec611bf72f82a28d359b5b6891d292be0cb4617c5be  content/projec
 641e12ea4552d15c451bfafa4f8557b0a6d31b1a712b428d9ab6c85d71229cfd  content/projects/2026-12-ayazaga-digital-twin/terrain/terrain.json
 77954bb74c2ece3a469741a2468f44cefad4e3f5c370ff197fd554c137f2c01b  content/projects/2026-12-chain-bridge-close-range/GEO429_Metashape-Processing-Report.pdf
 abe4f47f73c3e665ded7486c32e068909af4ce31efbd75f6f9e925a3f3182bb4  content/projects/2026-12-chain-bridge-close-range/GEO429_Team7_Close-Range-Photogrammetry-Report.pdf
+df34cd70325c9bfb6a23a453f3fe4d5883b6d212cc0542300bfa72a0e1476ac6  content/projects/2026-12-chain-bridge-close-range/GEO429_Team7_Term-Presentation.pdf
 e53354d869a4f751c5b41715984e44f6c6adfacd9c794019cc765ae63b7d3b50  content/projects/2026-12-chain-bridge-close-range/cover.jpg
 bc5d02ad434fccf430752633c0236b6dd744c571ddb9b0e715f90c48fe78931a  content/projects/2026-12-chain-bridge-close-range/fig-01.jpg
 1ddf87561041cfe0d78a9ce20e79713df14aa81faa49412c984e536a823a59e1  content/projects/2026-12-chain-bridge-close-range/fig-02.jpg

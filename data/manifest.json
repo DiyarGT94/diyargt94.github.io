@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T21:15:32+00:00",
+ "generated": "2026-12-29T21:21:29+00:00",
  "site": {
   "name": "Diyar Öztürk",
   "handle": "GT94",
@@ -6683,6 +6683,7 @@
    "files": [
     "GEO429_Metashape-Processing-Report.pdf",
     "GEO429_Team7_Close-Range-Photogrammetry-Report.pdf",
+    "GEO429_Team7_Term-Presentation.pdf",
     "fig-02.jpg",
     "fig-04.jpg",
     "fig-05-textured-model.jpg",
@@ -6732,7 +6733,7 @@
    "cv_order": 99,
    "cv_title": "",
    "cv_sub": "",
-   "body": "The object is a painted tabletop souvenir of Budapest: Buda Castle on its hill above the Danube, with the Chain Bridge in front. We followed the standard close-range workflow — calibration, orientation, dense reconstruction, texturing and metric validation — in Agisoft Metashape Professional 2.3.2.\n\nThe camera's interior orientation came from 15 chessboard images and was fixed for the 92 object images taken at the same resolution; 13 further images at a lower resolution were processed as a separate, self-calibrated sensor group. The report also shows why the metre-level check-point discrepancies in the processing report come from an obsolete smartphone-GNSS georeference rather than from the reconstruction.\n\nTeam project of four students. The presentation is on 29 December 2026.",
+   "body": "The object is a painted tabletop souvenir of Budapest: Buda Castle on its hill above the Danube, with the Chain Bridge in front. We followed the standard close-range workflow — calibration, orientation, dense reconstruction, texturing and metric validation — in Agisoft Metashape Professional 2.3.2.\n\nThe camera's interior orientation came from 15 chessboard images and was fixed for the 92 object images taken at the same resolution; 13 further images at a lower resolution were processed as a separate, self-calibrated sensor group. The report also shows why the metre-level check-point discrepancies in the processing report come from an obsolete smartphone-GNSS georeference rather than from the reconstruction.\n\nTeam project of four students. The slides were prepared for the term presentation of 29 December 2026.",
    "cover": {
     "src": "content/projects/2026-12-chain-bridge-close-range/fig-02.jpg",
     "thumb": "data/thumbs/2ce85941f55883-900.jpg",
@@ -6807,6 +6808,16 @@
      "kind": "report",
      "pages": 19,
      "thumb": "data/thumbs/51d0f632d071c9-420.jpg"
+    },
+    {
+     "src": "content/projects/2026-12-chain-bridge-close-range/GEO429_Team7_Term-Presentation.pdf",
+     "name": "GEO429_Team7_Term-Presentation.pdf",
+     "title": "Term presentation (8 slides)",
+     "ext": "PDF",
+     "bytes": 1696739,
+     "kind": "report",
+     "pages": 8,
+     "thumb": "data/thumbs/2d9091d91b4bee-420.jpg"
     },
     {
      "src": "content/projects/2026-12-chain-bridge-close-range/GEO429_Metashape-Processing-Report.pdf",
